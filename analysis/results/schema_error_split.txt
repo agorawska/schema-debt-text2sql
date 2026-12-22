@@ -1,0 +1,12 @@
+{'misplaced column': 339, 'non-existent column': 180, 'non-existent table': 56}
+alia {'misplaced column': 170, 'non-existent column': 63, 'non-existent table': 16}
+bielik {'non-existent column': 40, 'misplaced column': 24, 'non-existent table': 4}
+devstral {'non-existent column': 4, 'misplaced column': 3}
+eurollm {'non-existent table': 28, 'misplaced column': 112, 'non-existent column': 42}
+mistral-large {'misplaced column': 2, 'non-existent column': 1}
+pllum {'non-existent column': 30, 'misplaced column': 28, 'non-existent table': 8}
+after a schema error: large no schema error 9
+after a schema error: large other schema error 1
+after a schema error: self-hosted no schema error 108
+after a schema error: self-hosted other schema error 170
+after a schema error: self-hosted same reference 164

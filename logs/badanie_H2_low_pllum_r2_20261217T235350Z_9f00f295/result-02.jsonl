@@ -1,0 +1,1 @@
+{"columns": ["COUNT(DISTINCT T1.user_id)", "city_name"]}

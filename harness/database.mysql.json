@@ -1,0 +1,8 @@
+{
+  "dialect": "mysql",
+  "statement_timeout_ms": 100000,
+  "fetch_wall_seconds": 180,
+  "preview_rows": 20,
+  "max_result_rows": 1000000,
+  "max_result_bytes": 100000000
+}

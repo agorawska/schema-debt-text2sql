@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+run.lock
+# written by the tools
+.synthetic/
+logs_excluded/
+logs_export_*/
+logs_*backup*.tar.gz
+.idea/
+.DS_Store
+tools/ddl/removed_lines.txt
+paper/

@@ -1,0 +1,11 @@
+{"columns": ["course_id", "course_name", "total_quizzes", "passed_quizzes", "passed_fraction"]}
+[2, "Kurs projektowy 2", 2111, {"type": "decimal", "value": "1225"}, {"type": "decimal", "value": "0.5803"}]
+[3, "Kurs projektowy 3", 2357, {"type": "decimal", "value": "1386"}, {"type": "decimal", "value": "0.5880"}]
+[4, "Kurs projektowy 4", 2445, {"type": "decimal", "value": "1407"}, {"type": "decimal", "value": "0.5755"}]
+[6, "Kurs projektowy 6", 2004, {"type": "decimal", "value": "1114"}, {"type": "decimal", "value": "0.5559"}]
+[7, "Kurs projektowy 7", 2633, {"type": "decimal", "value": "1535"}, {"type": "decimal", "value": "0.5830"}]
+[8, "Kurs projektowy 8", 2815, {"type": "decimal", "value": "1689"}, {"type": "decimal", "value": "0.6000"}]
+[10, "Kurs projektowy 10", 2539, {"type": "decimal", "value": "1515"}, {"type": "decimal", "value": "0.5967"}]
+[11, "Kurs projektowy 11", 2374, {"type": "decimal", "value": "1355"}, {"type": "decimal", "value": "0.5708"}]
+[13, "Kurs projektowy 13", 2079, {"type": "decimal", "value": "1180"}, {"type": "decimal", "value": "0.5676"}]
+[101, "Kurs ambasadorski", 652, {"type": "decimal", "value": "380"}, {"type": "decimal", "value": "0.5828"}]

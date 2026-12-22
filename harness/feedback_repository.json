@@ -1,0 +1,718 @@
+{
+  "contexts": [
+    {
+      "id": "CTX-054",
+      "feedback_type": "Business-context feedback",
+      "topic": "Authentication",
+      "error_description": "Incorrect interpretation of Facebook authentication",
+      "annotations": {
+        "annotation_1": "Users can authenticate using multiple methods. Check whether Facebook is one of them.",
+        "annotation_2": "A user may have multiple login methods, including Facebook. Identify users who use Facebook to log in.",
+        "annotation_3": "Facebook authentication should be considered regardless of whether a user has other login methods."
+      }
+    },
+    {
+      "id": "CTX-023",
+      "feedback_type": "Business-context feedback",
+      "topic": "Authentication",
+      "error_description": "Incorrect interpretation of SSO authentication",
+      "annotations": {
+        "annotation_1": "A user can authenticate using multiple SSO methods.",
+        "annotation_2": "A single user may have multiple SSO authentication methods.",
+        "annotation_3": "Multiple SSO authentication methods can be associated with the same user."
+      }
+    },
+    {
+      "id": "CTX-049",
+      "feedback_type": "Business-context feedback",
+      "topic": "Courses & quizzes",
+      "error_description": "Incorrect inclusion of inactive courses",
+      "annotations": {
+        "annotation_1": "Only active courses should be considered.",
+        "annotation_2": "Make sure that the results include only active courses.",
+        "annotation_3": "A course must be active to be included in the results."
+      }
+    },
+    {
+      "id": "CTX-015",
+      "feedback_type": "Business-context feedback",
+      "topic": "Courses & quizzes",
+      "error_description": "Incorrect interpretation of e-learning completion",
+      "annotations": {
+        "annotation_1": "The e-learning course must be completed.",
+        "annotation_2": "Only consider e-learning courses that have been completed.",
+        "annotation_3": "Make sure that the e-learning course is fully completed."
+      }
+    },
+    {
+      "id": "CTX-051",
+      "feedback_type": "Business-context feedback",
+      "topic": "Courses & quizzes",
+      "error_description": "Counting quiz questions or answers instead of quizzes",
+      "annotations": {
+        "annotation_1": "Quiz statistics should be based on quizzes, not on individual quiz questions.",
+        "annotation_2": "Count quizzes, not the questions they contain.",
+        "annotation_3": "The results should represent quizzes, not the number of questions answered within them."
+      },
+      "previous_annotations": {
+        "note": "Revised on 2026-12-23: the word 'completed' contradicted CTX-027 and CTX-048, which count all created quizzes, as does the reference query of M3.",
+        "error_description": "Incorrect interpretation of quiz completion statistics",
+        "annotation_1": "Quiz completion statistics should be based on completed quizzes, not individual quiz questions.",
+        "annotation_2": "Only completed quizzes should be counted, rather than the questions they contain.",
+        "annotation_3": "The results should represent completed quizzes, not the number of questions answered within them."
+      }
+    },
+    {
+      "id": "CTX-027",
+      "feedback_type": "Business-context feedback",
+      "topic": "Courses & quizzes",
+      "error_description": "Incorrect interpretation of quiz counts",
+      "annotations": {
+        "annotation_1": "All quizzes refer to quizzes that have been created, not quizzes that have been completed.",
+        "annotation_2": "Only consider created quizzes, regardless of whether they have been completed.",
+        "annotation_3": "The total number of quizzes should be based on quiz creation, not quiz completion."
+      }
+    },
+    {
+      "id": "CTX-048",
+      "feedback_type": "Business-context feedback",
+      "topic": "Courses & quizzes",
+      "error_description": "Incorrect interpretation of total quiz counts",
+      "annotations": {
+        "annotation_1": "The total number of quizzes should include all quizzes, regardless of whether they were passed.",
+        "annotation_2": "Passed quizzes represent only a subset of all quizzes associated with a course.",
+        "annotation_3": "The total quiz count should be independent of quiz completion results."
+      }
+    },
+    {
+      "id": "CTX-050",
+      "feedback_type": "Business-context feedback",
+      "topic": "Courses & quizzes",
+      "error_description": "Incorrect relationship between quizzes and course stages",
+      "annotations": {
+        "annotation_1": "A quiz belongs to a specific stage within a specific course.",
+        "annotation_2": "Course stages are not independent of courses. The same stage identifier may occur in multiple courses.",
+        "annotation_3": "Quizzes must be associated with the stages of their respective courses, not with stages belonging to other courses."
+      }
+    },
+    {
+      "id": "CTX-057",
+      "feedback_type": "Business-context feedback",
+      "topic": "Editions & finalists",
+      "error_description": "Incorrect assumptions about edition dates",
+      "annotations": {
+        "annotation_1": "Edition dates are explicitly defined in the database and should not be assumed.",
+        "annotation_2": "Do not estimate or assume edition dates. Use the dates stored in the database.",
+        "annotation_3": "The start and end dates of each edition should be determined from the database, not inferred."
+      }
+    },
+    {
+      "id": "CTX-055",
+      "feedback_type": "Business-context feedback",
+      "topic": "Editions & finalists",
+      "error_description": "Incorrect filtering by edition",
+      "annotations": {
+        "annotation_1": "Only projects from the 2023/2024 edition should be considered.",
+        "annotation_2": "Make sure that the results include only data from the 2023/2024 edition.",
+        "annotation_3": "The results should be restricted to the 2023/2024 edition."
+      }
+    },
+    {
+      "id": "CTX-002",
+      "feedback_type": "Business-context feedback",
+      "topic": "Editions & finalists",
+      "error_description": "Incorrect interpretation of edition",
+      "annotations": {
+        "annotation_1": "A project is considered part of an edition if it was completed between the edition's start and end dates.",
+        "annotation_2": "A project is considered part of an edition when it is completed within that edition's timeframe.",
+        "annotation_3": "A project belongs to an edition if it was completed between the edition's start and end dates."
+      }
+    },
+    {
+      "id": "CTX-001",
+      "feedback_type": "Business-context feedback",
+      "topic": "Editions & finalists",
+      "error_description": "Incorrect interpretation of finalist",
+      "annotations": {
+        "annotation_1": "A finalist is a person who was an active member of a completed project.",
+        "annotation_2": "By 'finalist', I mean a person who was an active member of a completed project.",
+        "annotation_3": "All students who were active members of a completed project are considered finalists."
+      }
+    },
+    {
+      "id": "CTX-056",
+      "feedback_type": "Business-context feedback",
+      "topic": "Editions & finalists",
+      "error_description": "Incorrect interpretation of finalist status",
+      "annotations": {
+        "annotation_1": "Finalist status is not related to a project's participation in a competition.",
+        "annotation_2": "Being a finalist does not depend on whether a project participates in a competition.",
+        "annotation_3": "A person's finalist status is independent of their project's participation in competitions."
+      }
+    },
+    {
+      "id": "CTX-058",
+      "feedback_type": "Business-context feedback",
+      "topic": "Editions & finalists",
+      "error_description": "Incorrect interpretation of finalist status",
+      "annotations": {
+        "annotation_1": "Finalist status is determined solely by participation in a project.",
+        "annotation_2": "A person's finalist status depends only on whether they participated in a project.",
+        "annotation_3": "Participation in a project is the only criterion for determining finalist status."
+      }
+    },
+    {
+      "id": "CTX-016",
+      "feedback_type": "Business-context feedback",
+      "topic": "Editions & finalists",
+      "error_description": "Incorrect project-edition relationship",
+      "annotations": {
+        "annotation_1": "A project's edition is determined solely by its completion date falling within the edition's date range.",
+        "annotation_2": "Project participation in an edition depends only on whether the project was completed between the edition's start and end dates.",
+        "annotation_3": "The edition to which a project belongs is determined exclusively by its completion date."
+      }
+    },
+    {
+      "id": "CTX-036",
+      "feedback_type": "Business-context feedback",
+      "topic": "Notifications",
+      "error_description": "Incorrect filtering of notification types",
+      "annotations": {
+        "annotation_1": "Notifications of all types should be counted.",
+        "annotation_2": "Make sure that the count includes all notification types.",
+        "annotation_3": "All notifications should be considered, regardless of their type."
+      }
+    },
+    {
+      "id": "CTX-010",
+      "feedback_type": "Business-context feedback",
+      "topic": "Notifications",
+      "error_description": "Incorrect interpretation of notification status",
+      "annotations": {
+        "annotation_1": "A notification is considered seen ('saw') when the notification list is opened, but read ('viewed') only when explicitly acknowledged.",
+        "annotation_2": "Seeing a notification ('saw') means opening the notification list, while reading it ('read') means marking it as 'viewed'.",
+        "annotation_3": "Do not confuse 'saw' with 'viewed'. A notification is seen when the list is opened, but it is read only when explicitly marked as viewed."
+      }
+    },
+    {
+      "id": "CTX-041",
+      "feedback_type": "Business-context feedback",
+      "topic": "Partner programs",
+      "error_description": "Incorrect interpretation of partner program participation",
+      "annotations": {
+        "annotation_1": "Joining the partner program must be accepted by a moderator.",
+        "annotation_2": "Only consider participation in the partner program that has been accepted.",
+        "annotation_3": "A project can only join the partner program after their participation has been accepted by a moderator."
+      }
+    },
+    {
+      "id": "CTX-052",
+      "feedback_type": "Business-context feedback",
+      "topic": "Partner programs",
+      "error_description": "Incorrect interpretation of partner program relationships",
+      "annotations": {
+        "annotation_1": "A project's participation in a partner program is not determined by its association with a specific user.",
+        "annotation_2": "Partner programs are independent of individual users associated with a project.",
+        "annotation_3": "A project's participation in a partner program is defined separately from its relationships with individual users."
+      }
+    },
+    {
+      "id": "CTX-013",
+      "feedback_type": "Business-context feedback",
+      "topic": "Partner programs",
+      "error_description": "Project must remain active in the partner program",
+      "annotations": {
+        "annotation_1": "The project must still be active in the partner program.",
+        "annotation_2": "Only consider projects that are currently active in the partner program.",
+        "annotation_3": "Make sure that the project remains active in the partner program."
+      }
+    },
+    {
+      "id": "CTX-040",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "Incorrect aggregation of teachers and students",
+      "annotations": {
+        "annotation_1": "Teachers and students should be counted separately.",
+        "annotation_2": "Make sure that the results include separate counts for teachers and students.",
+        "annotation_3": "The number of teachers and the number of students should be calculated independently."
+      }
+    },
+    {
+      "id": "CTX-012",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "Incorrect identification of teachers",
+      "annotations": {
+        "annotation_1": "Teacher status is explicitly defined for each user and should not be inferred from role names.",
+        "annotation_2": "Do not assume role names to identify teachers. Teacher status is stored separately for each user.",
+        "annotation_3": "A user's teacher status is determined by an explicit attribute, not by checking role names."
+      }
+    },
+    {
+      "id": "CTX-059",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "Incorrect inclusion of inactive project members",
+      "annotations": {
+        "annotation_1": "A participant's project membership must be active.",
+        "annotation_2": "Only participants with active project membership should be considered.",
+        "annotation_3": "Make sure that the participant's membership in the project is active."
+      }
+    },
+    {
+      "id": "CTX-063",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "Withdrawn: no active annotations",
+      "annotations": {},
+      "previous_annotations": {
+        "note": "Withdrawn on 2026-12-23 as invalid: project supervisors (projects_keepers) have no active status, so the context cannot be satisfied. It was never used in the study.",
+        "error_description": "Incorrect inclusion of inactive project supervisors",
+        "annotation_1": "A teacher must be an active project supervisor.",
+        "annotation_2": "Only teachers who are active project supervisors should be considered.",
+        "annotation_3": "Make sure that the teacher's project supervisor status is active."
+      }
+    },
+    {
+      "id": "CTX-042",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "Incorrect inclusion of students in teacher counts",
+      "annotations": {
+        "annotation_1": "Only teachers should be counted, not students.",
+        "annotation_2": "Make sure that the count includes teachers only and excludes students.",
+        "annotation_3": "Count only users who are teachers, without including students."
+      }
+    },
+    {
+      "id": "CTX-053",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "Incorrect interpretation of Olympiad participants",
+      "annotations": {
+        "annotation_1": "Participants are students who are registered users of the platform.",
+        "annotation_2": "Only students who are platform users should be considered participants.",
+        "annotation_3": "The results should represent student users of the platform."
+      }
+    },
+    {
+      "id": "CTX-022",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "Incorrect interpretation of program participation",
+      "annotations": {
+        "annotation_1": "Participation in the program is not dependent on creating or carrying out a project.",
+        "annotation_2": "A user can participate in the program without creating or working on a project.",
+        "annotation_3": "Program participation should not be determined by whether a user has created or participated in a project."
+      }
+    },
+    {
+      "id": "CTX-032",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "Incorrect interpretation of project roles",
+      "annotations": {
+        "annotation_1": "A project supervisor (teacher), mentor, and project owner are three independent roles within a project.",
+        "annotation_2": "The roles of project supervisor (teacher), mentor, and project owner are distinct and should not be treated as interchangeable.",
+        "annotation_3": "Being a project supervisor (teacher), mentor, or project owner does not imply holding any of the other roles."
+      }
+    },
+    {
+      "id": "CTX-028",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "Incorrect interpretation of project supervisor status",
+      "annotations": {
+        "annotation_1": "A teacher must be accepted by the project team members to become a project supervisor.",
+        "annotation_2": "A teacher can only become a project supervisor after being accepted by the project team members.",
+        "annotation_3": "Being a project supervisor requires acceptance from the project team members."
+      }
+    },
+    {
+      "id": "CTX-021",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "Incorrect interpretation of student location",
+      "annotations": {
+        "annotation_1": "A student's location is determined by the location of their school.",
+        "annotation_2": "The city associated with a student is the city where their school is located.",
+        "annotation_3": "Use the location of the student's school to determine the student's city."
+      }
+    },
+    {
+      "id": "CTX-019",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "Incorrect interpretation of student participation",
+      "annotations": {
+        "annotation_1": "Only users associated with a school should be counted, not the school's total student population.",
+        "annotation_2": "The number of participating students should be determined by counting individual users, not by using the school's total student count.",
+        "annotation_3": "Count distinct users who participate in the initiative, rather than all students enrolled at the school."
+      }
+    },
+    {
+      "id": "CTX-017",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "Incorrect interpretation of team membership",
+      "annotations": {
+        "annotation_1": "Team membership is determined solely by whether a person participated in a course as part of the project.",
+        "annotation_2": "A person belongs to a project team only if they participated in a course within that project.",
+        "annotation_3": "Project team membership depends exclusively on a person's participation in a course associated with the project."
+      }
+    },
+    {
+      "id": "CTX-020",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "teacher",
+      "annotations": {
+        "annotation_1": "Only students should be counted, not teachers.",
+        "annotation_2": "Make sure that the count includes students only and excludes teachers.",
+        "annotation_3": "Count only users who are students, without including teachers."
+      }
+    },
+    {
+      "id": "CTX-011",
+      "feedback_type": "Business-context feedback",
+      "topic": "People & membership",
+      "error_description": "User must be active",
+      "annotations": {
+        "annotation_1": "The user must be active.",
+        "annotation_2": "Only consider users who are active.",
+        "annotation_3": "Make sure that the user is active."
+      }
+    },
+    {
+      "id": "CTX-039",
+      "feedback_type": "Business-context feedback",
+      "topic": "Points & awards",
+      "error_description": "Incorrect comparison of awarded and total projects",
+      "annotations": {
+        "annotation_1": "Compare the number of projects that have received awards with the total number of projects.",
+        "annotation_2": "The number of awarded projects should be compared against the total project count.",
+        "annotation_3": "Make sure that the results compare awarded projects with all projects, regardless of award status."
+      }
+    },
+    {
+      "id": "CTX-029",
+      "feedback_type": "Business-context feedback",
+      "topic": "Points & awards",
+      "error_description": "Incorrect inclusion of inactive point categories",
+      "annotations": {
+        "annotation_1": "Only active point categories should be counted.",
+        "annotation_2": "Only active point categories are considered valid.",
+        "annotation_3": "Make sure that only active point categories are taken into account."
+      }
+    },
+    {
+      "id": "CTX-031",
+      "feedback_type": "Business-context feedback",
+      "topic": "Points & awards",
+      "error_description": "Incorrect interpretation of awarded project counts",
+      "annotations": {
+        "annotation_1": "Only projects that have received awards should be counted, not the awards themselves.",
+        "annotation_2": "The number of awarded projects is different from the total number of awards received.",
+        "annotation_3": "Each awarded project should be counted only once, regardless of how many awards it has received."
+      }
+    },
+    {
+      "id": "CTX-047",
+      "feedback_type": "Business-context feedback",
+      "topic": "Points & awards",
+      "error_description": "Incorrect interpretation of point categories",
+      "annotations": {
+        "annotation_1": "Point categories group individual point types, and the results should be based on categories rather than types.",
+        "annotation_2": "Point types belong to broader point categories. Only the categories should be considered in the results.",
+        "annotation_3": "The results should represent point categories, not individual point types."
+      }
+    },
+    {
+      "id": "CTX-030",
+      "feedback_type": "Business-context feedback",
+      "topic": "Points & awards",
+      "error_description": "Incorrect interpretation of project point awards",
+      "annotations": {
+        "annotation_1": "A project can receive points multiple times in different categories.",
+        "annotation_2": "Points can be awarded to the same project multiple times, with each award treated independently.",
+        "annotation_3": "Each point award represents a separate instance of points being assigned to a project within a specific category."
+      }
+    },
+    {
+      "id": "CTX-037",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Incorrect filtering of projects by completion status",
+      "annotations": {
+        "annotation_1": "All projects should be considered, not only completed ones.",
+        "annotation_2": "Make sure that the results include both completed and uncompleted projects.",
+        "annotation_3": "Project inclusion should not depend on whether the project has been completed."
+      }
+    },
+    {
+      "id": "CTX-044",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Incorrect interpretation of current project stage",
+      "annotations": {
+        "annotation_1": "Each project can have only one current stage at a time.",
+        "annotation_2": "The current stage indicates which stage a project is in at present.",
+        "annotation_3": "Only one stage per project can be marked as current, representing the project's present stage."
+      }
+    },
+    {
+      "id": "CTX-026",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Incorrect interpretation of duplicated project data",
+      "annotations": {
+        "annotation_1": "Some project information is duplicated, but data from the 'project_data' table is more reliable.",
+        "annotation_2": "When project information is duplicated, prefer the data stored in the 'project_data' table.",
+        "annotation_3": "Project information may appear in multiple places. The 'project_data' table should be treated as the more reliable source."
+      }
+    },
+    {
+      "id": "CTX-033",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Incorrect interpretation of project stage entry dates",
+      "annotations": {
+        "annotation_1": "A project may enter the same stage multiple times in different form contexts, but only the first entry date should be considered.",
+        "annotation_2": "The same project stage can occur in different form contexts, such as editing or review. The earliest entry date is the relevant one.",
+        "annotation_3": "A project can have multiple records for the same stage, depending on the form context. Only the earliest stage entry date should be taken into account."
+      }
+    },
+    {
+      "id": "CTX-034",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Incorrect interpretation of project stage relationships",
+      "annotations": {
+        "annotation_1": "A project stage is not associated with any course ID.",
+        "annotation_2": "Project stages are independent of course identifiers.",
+        "annotation_3": "A project's stage should not be determined by or linked to a course ID."
+      }
+    },
+    {
+      "id": "CTX-025",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Incorrect interpretation of project stages",
+      "annotations": {
+        "annotation_1": "Every project has four stages: initiation, planning, execution, and closing.",
+        "annotation_2": "Each project consists of four stages: initiation, planning, execution, and closing.",
+        "annotation_3": "The four stages of a project are initiation, planning, execution, and closing."
+      }
+    },
+    {
+      "id": "CTX-008",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Incorrect interpretation of project visibility",
+      "annotations": {
+        "annotation_1": "Project visibility is not related to project activity.",
+        "annotation_2": "The visibility of a project does not determine whether it is active.",
+        "annotation_3": "Do not use project visibility to determine project activity."
+      }
+    },
+    {
+      "id": "CTX-024",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Incorrect interpretation of stage names and slugs",
+      "annotations": {
+        "annotation_1": "Stage names are in Polish, while stage slugs are in English.",
+        "annotation_2": "The names of stages are stored in Polish, whereas their slugs are in English.",
+        "annotation_3": "Make sure that stage names are interpreted as Polish terms and stage slugs as English terms."
+      }
+    },
+    {
+      "id": "CTX-043",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Incorrect use of historical project data",
+      "annotations": {
+        "annotation_1": "Historical project records should not be used to determine current project relationships.",
+        "annotation_2": "Project relationships should be based on current project data rather than historical records.",
+        "annotation_3": "Historical project data may not accurately represent the relationships between projects and other entities."
+      }
+    },
+    {
+      "id": "CTX-035",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Missing project metrics",
+      "annotations": {
+        "annotation_1": "Project metrics are required, including beneficiary count, budget, media results, and social media reach.",
+        "annotation_2": "Make sure to include all project metrics: beneficiary count, budget, media results, and social media reach.",
+        "annotation_3": "The results should include project metrics such as beneficiary count, budget, media results, and social media reach."
+      }
+    },
+    {
+      "id": "CTX-003",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Only counting project owners",
+      "annotations": {
+        "annotation_1": "You counted only project owners. Count all students who were active members of the project.",
+        "annotation_2": "Don't count only project owners; count all active student members of the project.",
+        "annotation_3": "Count not only project owners but all active members of each project."
+      }
+    },
+    {
+      "id": "CTX-004",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Project must be active",
+      "annotations": {
+        "annotation_1": "The project must be active.",
+        "annotation_2": "Only consider projects that are active.",
+        "annotation_3": "Make sure that the project is active."
+      }
+    },
+    {
+      "id": "CTX-005",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Project must be completed",
+      "annotations": {
+        "annotation_1": "The project must be completed.",
+        "annotation_2": "Only consider projects that have been completed.",
+        "annotation_3": "Make sure that the project is completed."
+      }
+    },
+    {
+      "id": "CTX-007",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Project must be of type 'project'",
+      "annotations": {
+        "annotation_1": "The project must be of type 'project'.",
+        "annotation_2": "Only consider projects that are of type 'project'.",
+        "annotation_3": "Make sure that the project is of type 'project'."
+      }
+    },
+    {
+      "id": "CTX-006",
+      "feedback_type": "Business-context feedback",
+      "topic": "Projects & stages",
+      "error_description": "Project must not be completed",
+      "annotations": {
+        "annotation_1": "The project must not be completed.",
+        "annotation_2": "Only consider projects that have not been completed.",
+        "annotation_3": "Make sure that the project is not completed."
+      }
+    },
+    {
+      "id": "CTX-061",
+      "feedback_type": "Structural feedback",
+      "topic": "Projects & stages",
+      "error_description": "Incorrect aggregation of project metrics",
+      "annotations": {
+        "annotation_1": "Project metrics should be presented separately rather than combined into a single total.",
+        "annotation_2": "Do not sum project metrics. Report each metric individually.",
+        "annotation_3": "Make sure that each project metric is reported independently, without combining their values."
+      }
+    },
+    {
+      "id": "CTX-062",
+      "feedback_type": "Structural feedback",
+      "topic": "SQL & reporting",
+      "error_description": "Incorrect aggregation by region",
+      "annotations": {
+        "annotation_1": "The results should be broken down by voivodeship.",
+        "annotation_2": "Make sure that the results are presented separately for each voivodeship.",
+        "annotation_3": "The data should be aggregated at the voivodeship level."
+      }
+    },
+    {
+      "id": "CTX-038",
+      "feedback_type": "Structural feedback",
+      "topic": "SQL & reporting",
+      "error_description": "Incorrect aggregation of results",
+      "annotations": {
+        "annotation_1": "The results should be aggregated rather than presented for each individual entity.",
+        "annotation_2": "Make sure that the data is aggregated instead of being reported separately for each entity.",
+        "annotation_3": "The query should return aggregated results, not individual entity-level records."
+      }
+    },
+    {
+      "id": "CTX-045",
+      "feedback_type": "Structural feedback",
+      "topic": "SQL & reporting",
+      "error_description": "Incorrect approximation of date-based results",
+      "annotations": {
+        "annotation_1": "The result should be exact and based on the dates stored in the database, without approximation.",
+        "annotation_2": "Do not approximate the result. Use the exact dates recorded in the database.",
+        "annotation_3": "Make sure that the result reflects the precise dates stored in the database rather than estimated values."
+      }
+    },
+    {
+      "id": "CTX-046",
+      "feedback_type": "Structural feedback",
+      "topic": "SQL & reporting",
+      "error_description": "Incorrect calculation of average values",
+      "annotations": {
+        "annotation_1": "The result should represent the average value.",
+        "annotation_2": "Make sure that the result includes the average rather than the total.",
+        "annotation_3": "Calculate the average value instead of returning individual values."
+      }
+    },
+    {
+      "id": "CTX-018",
+      "feedback_type": "Structural feedback",
+      "topic": "SQL & reporting",
+      "error_description": "Incorrect counting of distinct entities",
+      "annotations": {
+        "annotation_1": "Only distinct entities should be counted.",
+        "annotation_2": "Make sure that each entity is counted only once.",
+        "annotation_3": "The count should include unique entities only, without duplicates."
+      }
+    },
+    {
+      "id": "CTX-060",
+      "feedback_type": "Structural feedback",
+      "topic": "SQL & reporting",
+      "error_description": "Incorrect handling of duplicate records",
+      "annotations": {
+        "annotation_1": "The database may contain duplicate records. Make sure they are excluded from the results.",
+        "annotation_2": "Some records in the database may be duplicated and should not be counted multiple times.",
+        "annotation_3": "Ensure that duplicate records do not affect the results."
+      }
+    },
+    {
+      "id": "CTX-009",
+      "feedback_type": "Structural feedback",
+      "topic": "SQL & reporting",
+      "error_description": "Incorrect table join",
+      "annotations": {
+        "annotation_1": "The query contains an incorrect join between tables.",
+        "annotation_2": "At least one table join in the query is incorrect.",
+        "annotation_3": "The query uses an incorrect relationship between tables."
+      }
+    },
+    {
+      "id": "CTX-014",
+      "feedback_type": "Structural feedback",
+      "topic": "SQL & reporting",
+      "error_description": "No changes made to the SQL query",
+      "annotations": {
+        "annotation_1": "The SQL query is identical to the previous version. No changes have been made.",
+        "annotation_2": "The new SQL query is the same as the previous one. Please revise it.",
+        "annotation_3": "You have not modified the SQL query. It remains unchanged from your previous response."
+      }
+    },
+    {
+      "id": "CTX-064",
+      "feedback_type": "Structural feedback",
+      "topic": "SQL & reporting",
+      "error_description": "Using names instead of identifiers",
+      "annotations": {
+        "annotation_1": "Use identifiers instead of names when identifying entities.",
+        "annotation_2": "An entity should be identified using its ID rather than its name.",
+        "annotation_3": "Make sure that entities are matched by their identifiers instead of their names."
+      }
+    }
+  ]
+}

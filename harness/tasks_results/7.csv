@@ -1,0 +1,2 @@
+COUNT(DISTINCT u.user_id)
+84

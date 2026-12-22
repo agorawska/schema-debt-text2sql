@@ -1,0 +1,32 @@
+{
+  "trial_id": "d7a77df5-64fa-49bd-9306-7958ef8d229c",
+  "model": "pllum",
+  "task": "M1_low",
+  "repetition": 1,
+  "status": "failed_budget",
+  "phase": "FINISHED",
+  "turn_count": 5,
+  "errors": {
+    "syntactic": 1,
+    "semantic": 4
+  },
+  "repeated_sql_turns": [],
+  "initial_valid_sql": true,
+  "initial_ex": false,
+  "final_ex": false,
+  "initial_compiled": true,
+  "final_compiled": true,
+  "metric_complete": true,
+  "seed": 1614109430,
+  "sampling": {
+    "temperature": 0.05,
+    "top_p": 0.9
+  },
+  "expected_results": [
+    "9.csv"
+  ],
+  "final_matched_expected": null,
+  "final_auto_match": false,
+  "final_result_evaluation_source": "operator_after_mismatch",
+  "generation_warnings": []
+}

@@ -1,0 +1,18 @@
+voivodeship_name,COUNT(c.city_id)
+dolnośląskie,6
+kujawsko-pomorskie,4
+lubelskie,5
+lubuskie,2
+mazowieckie,7
+małopolskie,4
+opolskie,3
+podkarpackie,4
+podlaskie,3
+pomorskie,5
+śląskie,19
+świętokrzyskie,3
+szkoła zagraniczna,1
+warmińsko-mazurskie,3
+wielkopolskie,7
+zachodniopomorskie,4
+łódzkie,5

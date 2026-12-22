@@ -1,0 +1,14 @@
+{
+  "T1_low": {
+    "dialect": "mysql",
+    "ddl_file": "../simplified_ddl.sql",
+    "system_prompt_file": "../prompts/mysql57.txt",
+    "prompt": "How many ongoing projects are there in every topic?"
+  },
+  "T1_high": {
+    "dialect": "mysql",
+    "ddl_file": "../simplified_ddl.sql",
+    "system_prompt_file": "../prompts/mysql57.txt",
+    "prompt": "How many active and incomplete projects of type 'project' are there, grouped by topic name?"
+  }
+}

@@ -1,0 +1,3 @@
+{"columns": ["supervising_teacher_status", "total_completed_projects", "projects_with_prizes", "prize_rate"]}
+["With Teacher", 654, 137, {"type": "decimal", "value": "0.2095"}]
+["Without Teacher", 702, 172, {"type": "decimal", "value": "0.2450"}]

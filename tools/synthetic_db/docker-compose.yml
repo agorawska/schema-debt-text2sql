@@ -1,0 +1,27 @@
+# Synthetic replication database: Percona Server 5.7.44 with the production
+# server settings; the dump is imported on the first start.
+#   docker compose -f tools/synthetic_db/docker-compose.yml up -d
+# Connect: 127.0.0.1:${SYNTH_PORT:-8212}, user root, password ${SYNTH_DB_PASSWORD:-synth}, database zwzt_synth.
+services:
+  synth-db:
+    image: percona/percona-server:5.7.44
+    platform: linux/amd64
+    environment:
+      MYSQL_ROOT_PASSWORD: ${SYNTH_DB_PASSWORD:-synth}
+      MYSQL_DATABASE: zwzt_synth
+    command:
+      - --sql-mode=ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION
+      - --character-set-server=latin1
+      - --collation-server=latin1_swedish_ci
+      - --lower-case-table-names=0
+    ports:
+      - "127.0.0.1:${SYNTH_PORT:-8212}:3306"
+    volumes:
+      - ./zwzt_synth.sql.gz:/docker-entrypoint-initdb.d/zwzt_synth.sql.gz:ro
+      - synth-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -uroot -p$$MYSQL_ROOT_PASSWORD -e 'SELECT 1 FROM zwzt_synth.voivodeships LIMIT 1'"]
+      interval: 5s
+      retries: 60
+volumes:
+  synth-data:

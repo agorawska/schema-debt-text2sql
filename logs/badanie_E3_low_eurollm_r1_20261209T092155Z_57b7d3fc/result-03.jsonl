@@ -1,0 +1,2 @@
+{"columns": ["is_teacher", "count_read_by_teachers", "count_read_by_students"]}
+[{"type": "decimal", "value": "0"}, {"type": "decimal", "value": "0"}, {"type": "decimal", "value": "0"}]

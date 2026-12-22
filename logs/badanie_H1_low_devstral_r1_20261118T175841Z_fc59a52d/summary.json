@@ -1,0 +1,29 @@
+{
+  "trial_id": "b7cb60f6-f962-4393-be71-fd23f5001779",
+  "model": "devstral",
+  "task": "H1_low",
+  "repetition": 1,
+  "status": "success",
+  "phase": "FINISHED",
+  "turn_count": 4,
+  "errors": {
+    "syntactic": 1,
+    "semantic": 2
+  },
+  "repeated_sql_turns": [],
+  "initial_valid_sql": false,
+  "initial_ex": false,
+  "final_ex": true,
+  "initial_compiled": null,
+  "final_compiled": true,
+  "metric_complete": true,
+  "seed": 1604756616,
+  "sampling": {
+    "temperature": 0.05,
+    "top_p": 0.9
+  },
+  "expected_result": "harness/tasks_results/5.csv",
+  "final_auto_match": true,
+  "final_result_evaluation_source": "expected_result",
+  "generation_warnings": []
+}

@@ -1,0 +1,17 @@
+voivodeship_name,SUM(pd.project_budget),SUM(pd.project_beneficiary),SUM(pd.project_media_articles_execution),SUM(pd.project_communication_reach)
+dolnośląskie,1058269,41339,1328,1938877
+kujawsko-pomorskie,628842,23067,702,1270633
+lubelskie,417657,17622,433,840722
+lubuskie,279373,8862,352,629737
+mazowieckie,1079228,37914,1410,2466960
+małopolskie,836401,27869,929,1876048
+opolskie,455838,19311,668,718504
+podkarpackie,489408,20660,703,1177938
+podlaskie,754492,21990,986,1260233
+pomorskie,494714,23655,591,1238594
+śląskie,2091601,85661,2615,4411444
+świętokrzyskie,487451,16741,694,1136560
+warmińsko-mazurskie,438060,15179,507,729181
+wielkopolskie,1041928,28962,1190,1689943
+zachodniopomorskie,773749,29651,912,1536684
+łódzkie,569914,29450,884,1620834

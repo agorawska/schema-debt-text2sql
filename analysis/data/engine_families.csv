@@ -1,0 +1,18 @@
+source,code,family,rationale
+mysql,1054,SCHEMA,unknown column
+mysql,1146,SCHEMA,unknown table
+mysql,1064,SYNTAX,syntax error
+mysql,1052,SYNTAX,ambiguous column (missing qualifier)
+mysql,1066,SYNTAX,ambiguous table alias
+mysql,1582,SYNTAX,wrong number of function arguments
+mysql,1221,SYNTAX,UNION with ORDER BY
+mysql,3141,SYNTAX,invalid JSON argument
+mysql,1111,AGG,invalid use of an aggregate function
+mysql,1055,AGG,column outside GROUP BY (only_full_group_by)
+mysql,1056,AGG,grouping by a disallowed expression
+mysql,3024,TIMEOUT,100 s execution limit exceeded
+validator,unclosed_fence,GEN,unclosed markdown code block
+validator,multiple_blocks,GEN,several SQL blocks
+validator,statement_count,GEN,several statements
+validator,parser_error:no_sql,GEN,response without SQL
+validator,parser_error:sql,SYNTAX,SQL not parsable locally

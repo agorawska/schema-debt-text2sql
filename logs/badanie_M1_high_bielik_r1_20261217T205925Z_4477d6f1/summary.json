@@ -1,0 +1,35 @@
+{
+  "trial_id": "81c5ee65-389f-4a03-acf5-5113f7b613f3",
+  "model": "bielik",
+  "task": "M1_high",
+  "repetition": 1,
+  "status": "failed_budget",
+  "phase": "FINISHED",
+  "turn_count": 7,
+  "errors": {
+    "syntactic": 3,
+    "semantic": 4
+  },
+  "repeated_sql_turns": [
+    5,
+    6
+  ],
+  "initial_valid_sql": false,
+  "initial_ex": false,
+  "final_ex": false,
+  "initial_compiled": false,
+  "final_compiled": true,
+  "metric_complete": true,
+  "seed": 1028991610,
+  "sampling": {
+    "temperature": 0.05,
+    "top_p": 0.9
+  },
+  "expected_results": [
+    "9.csv"
+  ],
+  "final_matched_expected": null,
+  "final_auto_match": false,
+  "final_result_evaluation_source": "operator_after_mismatch",
+  "generation_warnings": []
+}

@@ -1,0 +1,2 @@
+{"columns": ["AVG(DATEDIFF(T3.stage_created_at, T2.stage_created_at))"]}
+[{"type": "decimal", "value": "38.2887"}]

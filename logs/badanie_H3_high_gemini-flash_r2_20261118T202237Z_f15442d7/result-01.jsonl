@@ -1,0 +1,2 @@
+{"columns": ["COUNT(DISTINCT t.id)"]}
+[84]

@@ -1,0 +1,1 @@
+SELECT p.id, COUNT(DISTINCT pp.project_id) FROM partners p INNER JOIN project_partners pp ON p.id = pp.partner_id INNER JOIN projects p2 on pp.project_id = p2.project_id WHERE pp.active = true AND moderation_status = 'accepted' AND p2.project_type = 'project' AND p2.project_active = true GROUP BY p.id;

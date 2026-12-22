@@ -1,0 +1,36 @@
+{
+  "trial_id": "3a95f2f5-4ee5-4f88-9480-68131fda8eba",
+  "model": "alia",
+  "task": "E3_low",
+  "repetition": 3,
+  "status": "failed_budget",
+  "phase": "FINISHED",
+  "turn_count": 7,
+  "errors": {
+    "syntactic": 4,
+    "semantic": 3
+  },
+  "repeated_sql_turns": [
+    7
+  ],
+  "initial_valid_sql": false,
+  "initial_ex": false,
+  "final_ex": false,
+  "initial_compiled": false,
+  "final_compiled": false,
+  "metric_complete": true,
+  "seed": 335022239,
+  "sampling": {
+    "temperature": 0.05,
+    "top_p": 0.9
+  },
+  "expected_results": [
+    "3.csv",
+    "3_alt_1.csv",
+    "3_alt_2.csv"
+  ],
+  "final_matched_expected": null,
+  "final_auto_match": null,
+  "final_result_evaluation_source": null,
+  "generation_warnings": []
+}

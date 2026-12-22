@@ -1,0 +1,134 @@
+== overall
+alia           succ 0/72 0.0% turns 4.26 turnsS 0.00 syn 3.79 sem 0.47 cfg3 0 cfg1 0 | valid1 13 EX1 0 MRR 0/72 endsyn 67/72
+bielik         succ 31/72 43.1% turns 4.12 turnsS 2.90 syn 1.92 sem 1.78 cfg3 6 cfg1 15 | valid1 22 EX1 7 MRR 24/65 endsyn 19/41
+devstral       succ 70/72 97.2% turns 2.10 turnsS 2.00 syn 0.22 sem 0.90 cfg3 22 cfg1 24 | valid1 62 EX1 25 MRR 45/47 endsyn 0/2
+eurollm        succ 8/72 11.1% turns 4.33 turnsS 1.50 syn 3.18 sem 1.04 cfg3 2 cfg1 4 | valid1 21 EX1 6 MRR 2/66 endsyn 53/64
+mistral-large  succ 66/72 91.7% turns 1.96 turnsS 1.77 syn 0.08 sem 0.96 cfg3 22 cfg1 22 | valid1 68 EX1 31 MRR 35/41 endsyn 0/6
+pllum          succ 33/72 45.8% turns 3.83 turnsS 2.15 syn 1.29 sem 2.08 cfg3 8 cfg1 14 | valid1 50 EX1 11 MRR 22/61 endsyn 15/39
+claude         succ 72/72 100.0% turns 1.53 turnsS 1.53 syn 0.00 sem 0.53 cfg3 24 cfg1 24 | valid1 72 EX1 39 MRR 33/33 endsyn 0/0
+gemini-flash   succ 72/72 100.0% turns 1.58 turnsS 1.58 syn 0.00 sem 0.58 cfg3 24 cfg1 24 | valid1 72 EX1 36 MRR 36/36 endsyn 0/0
+== succ@k
+alia [0, 0, 0, 0, 0, 0, 0]
+bielik [7, 11, 17, 30, 31, 31, 31]
+devstral [25, 52, 64, 69, 70, 70, 70]
+eurollm [6, 6, 8, 8, 8, 8, 8]
+mistral-large [31, 53, 63, 66, 66, 66, 66]
+pllum [11, 24, 29, 31, 32, 33, 33]
+claude [39, 67, 72, 72, 72, 72, 72]
+gemini-flash [36, 66, 72, 72, 72, 72, 72]
+== per task (of 6), low/high
+alia E1:0 E2:0 E3:0 E4:0 M1:0 M2:0 M3:0 M4:0 H1:0 H2:0 H3:0 H4:0 | low 0 high 0 | first low 0 high 0 | turns low 4.50 high 4.03
+bielik E1:6 E2:3 E3:3 E4:6 M1:0 M2:4 M3:5 M4:0 H1:0 H2:1 H3:1 H4:2 | low 16 high 15 | first low 3 high 4 | turns low 4.31 high 3.94
+devstral E1:6 E2:6 E3:6 E4:6 M1:5 M2:6 M3:6 M4:6 H1:6 H2:6 H3:6 H4:5 | low 34 high 36 | first low 6 high 19 | turns low 2.58 high 1.61
+eurollm E1:6 E2:0 E3:0 E4:0 M1:0 M2:0 M3:0 M4:0 H1:0 H2:0 H3:2 H4:0 | low 4 high 4 | first low 3 high 3 | turns low 4.39 high 4.28
+mistral-large E1:6 E2:6 E3:6 E4:6 M1:0 M2:6 M3:6 M4:6 H1:6 H2:6 H3:6 H4:6 | low 33 high 33 | first low 7 high 24 | turns low 2.36 high 1.56
+pllum E1:6 E2:6 E3:3 E4:3 M1:0 M2:2 M3:6 M4:0 H1:2 H2:0 H3:5 H4:0 | low 18 high 15 | first low 3 high 8 | turns low 3.78 high 3.89
+claude E1:6 E2:6 E3:6 E4:6 M1:6 M2:6 M3:6 M4:6 H1:6 H2:6 H3:6 H4:6 | low 36 high 36 | first low 8 high 31 | turns low 1.92 high 1.14
+gemini-flash E1:6 E2:6 E3:6 E4:6 M1:6 M2:6 M3:6 M4:6 H1:6 H2:6 H3:6 H4:6 | low 36 high 36 | first low 7 high 29 | turns low 1.97 high 1.19
+E strong 96 /96 weak 42 /96
+M strong 89 /96 weak 17 /96
+H strong 95 /96 weak 13 /96
+E1 succ all 42 /48 first 31 weak succ 18 /24
+E2 succ all 33 /48 first 11 weak succ 9 /24
+E3 succ all 30 /48 first 3 weak succ 6 /24
+E4 succ all 33 /48 first 9 weak succ 9 /24
+M1 succ all 17 /48 first 0 weak succ 0 /24
+M2 succ all 30 /48 first 12 weak succ 6 /24
+M3 succ all 35 /48 first 34 weak succ 11 /24
+M4 succ all 24 /48 first 11 weak succ 0 /24
+H1 succ all 26 /48 first 3 weak succ 2 /24
+H2 succ all 25 /48 first 12 weak succ 1 /24
+H3 succ all 32 /48 first 18 weak succ 8 /24
+H4 succ all 25 /48 first 11 weak succ 2 /24
+== low/high totals
+strong low succ 139 144 first 28 succ@2 102 succ@4 139 turns 2.21
+strong high succ 141 144 first 103 succ@2 136 succ@4 140 turns 1.38
+weak low succ 38 144 first 9 succ@2 17 succ@4 36 turns 4.24
+weak high succ 34 144 first 15 succ@2 24 succ@4 33 turns 4.03
+== consistency
+alia first 24 final 24 turns 21 firstfam 22 / 24
+bielik first 22 final 15 turns 3 firstfam 9 / 23
+devstral first 21 final 22 turns 10 firstfam 10 / 17
+eurollm first 24 final 22 turns 13 firstfam 13 / 22
+mistral-large first 20 final 24 turns 14 firstfam 6 / 16
+pllum first 23 final 18 turns 11 firstfam 16 / 21
+claude first 22 final 24 turns 20 firstfam 6 / 12
+gemini-flash first 22 final 24 turns 19 firstfam 10 / 13
+Counter({'a': 178, 'b': 173, 'c': 111})
+== weak long convos
+reach4 234 turns from 4: 393 succ at >=4: 18 Counter({'bielik': 14, 'pllum': 4})
+== no-SQL / repeated sql / info schema
+alia GENturns 0 repeatedSQL 87 info_schema 0 noexec turns 273 trials w/ noexec 69
+bielik GENturns 49 repeatedSQL 64 info_schema 0 noexec turns 138 trials w/ noexec 58
+devstral GENturns 7 repeatedSQL 0 info_schema 0 noexec turns 16 trials w/ noexec 13
+eurollm GENturns 2 repeatedSQL 58 info_schema 0 noexec turns 229 trials w/ noexec 63
+mistral-large GENturns 0 repeatedSQL 9 info_schema 0 noexec turns 6 trials w/ noexec 5
+pllum GENturns 16 repeatedSQL 42 info_schema 0 noexec turns 93 trials w/ noexec 33
+claude GENturns 0 repeatedSQL 0 info_schema 0 noexec turns 0 trials w/ noexec 0
+gemini-flash GENturns 0 repeatedSQL 0 info_schema 0 noexec turns 0 trials w/ noexec 0
+== regression: same context re-selected later in trial
+alia trials with re-selected ctx 6 filter re-selected 3
+bielik trials with re-selected ctx 29 filter re-selected 6
+devstral trials with re-selected ctx 11 filter re-selected 0
+eurollm trials with re-selected ctx 16 filter re-selected 4
+mistral-large trials with re-selected ctx 6 filter re-selected 0
+pllum trials with re-selected ctx 33 filter re-selected 3
+claude trials with re-selected ctx 1 filter re-selected 0
+gemini-flash trials with re-selected ctx 1 filter re-selected 0
+== mistral M1 / devstral fails
+devstral H4 low 6 [['CTX-033', 'CTX-024', 'CTX-007', 'CTX-004'], ['CTX-024', 'CTX-034'], ['CTX-024']]
+mistral-large M1 high 4 [['CTX-026'], ['CTX-026'], ['CTX-026']]
+mistral-large M1 high 4 [['CTX-026'], ['CTX-026'], ['CTX-026']]
+mistral-large M1 high 4 [['CTX-026'], ['CTX-026'], ['CTX-026']]
+devstral M1 low 5 [['CTX-026', 'CTX-007', 'CTX-004'], ['CTX-026'], ['CTX-026']]
+mistral-large M1 low 4 [['CTX-026', 'CTX-007', 'CTX-004'], ['CTX-026'], ['CTX-026']]
+mistral-large M1 low 4 [['CTX-035', 'CTX-026', 'CTX-007', 'CTX-004'], ['CTX-026'], ['CTX-026']]
+mistral-large M1 low 4 [['CTX-026', 'CTX-007', 'CTX-004'], ['CTX-026'], ['CTX-014']]
+== GEN subtypes
+alia {}
+bielik {'multiple_blocks': 41, 'parser_error': 7, 'ambiguous_answer': 1}
+devstral {'multiple_blocks': 7}
+eurollm {'multiple_blocks': 2}
+mistral-large {}
+pllum {'parser_error': 16}
+claude {}
+gemini-flash {}
+== top unknown cols weak
+[("Table 'zwzt_dev.projects_partners' doesn't exist", 12), ("Table 'zwzt_dev.projects_points' doesn't exist", 12), ("Table 'zwzt_dev.projects_members_join_request' doesn't exist", 9), ("Table 'zwzt_dev.project_members' doesn't exist", 7), ("Table 'zwzt_dev.projects_members_invitations' doesn't exist", 4), ("Table 'zwzt_dev.users_sso' doesn't exist", 4), ("Table 'zwzt_dev.project_stage' doesn't exist", 3), ("Table 'zwzt_dev.project_type' doesn't exist", 2)]
+== M1 agg
+alia M1 sqls 24 noSUM 0 SUMCASE 7 trials any noSUM 0
+bielik M1 sqls 26 noSUM 0 SUMCASE 0 trials any noSUM 0
+devstral M1 sqls 19 noSUM 0 SUMCASE 0 trials any noSUM 0
+eurollm M1 sqls 24 noSUM 0 SUMCASE 4 trials any noSUM 0
+mistral-large M1 sqls 24 noSUM 0 SUMCASE 0 trials any noSUM 0
+pllum M1 sqls 37 noSUM 4 SUMCASE 0 trials any noSUM 3
+claude M1 sqls 12 noSUM 0 SUMCASE 0 trials any noSUM 0
+gemini-flash M1 sqls 13 noSUM 0 SUMCASE 0 trials any noSUM 0
+projects_data 1
+alia sumcase all 31 of 307
+bielik sumcase all 8 of 255
+devstral sumcase all 10 of 144
+eurollm sumcase all 22 of 310
+mistral-large sumcase all 1 of 141
+pllum sumcase all 0 of 276
+claude sumcase all 10 of 110
+gemini-flash sumcase all 5 of 114
+== AGG ctx by model
+CTX-009 REL Incorrect table join 41 {('pllum', 'H2'): 10, ('bielik', 'H2'): 6, ('devstral', 'E4'): 4, ('devstral', 'E2'): 3, ('eurollm', 'H1'): 3, ('mistral-large', 'E2'): 2}
+CTX-047 REL Incorrect interpretation of point categories 14 {('pllum', 'M2'): 10, ('eurollm', 'M2'): 3, ('bielik', 'M2'): 1}
+CTX-050 REL Incorrect relationship between quizzes and course stages 13 {('alia', 'M3'): 8, ('eurollm', 'M3'): 5}
+CTX-038 AGG Incorrect aggregation of results 12 {('pllum', 'H4'): 6, ('alia', 'M3'): 2, ('alia', 'M2'): 1, ('pllum', 'M2'): 1, ('eurollm', 'M3'): 1, ('alia', 'M4'): 1}
+CTX-035 AGG Missing project metrics 12 {('bielik', 'M1'): 3, ('gemini-flash', 'M1'): 3, ('pllum', 'M1'): 3, ('claude', 'M1'): 2, ('mistral-large', 'M1'): 1}
+CTX-031 AGG Incorrect interpretation of awarded project counts 10 {('pllum', 'M4'): 8, ('bielik', 'M4'): 2}
+CTX-040 AGG Incorrect aggregation of teachers and students 6 {('alia', 'E3'): 3, ('eurollm', 'E3'): 3}
+CTX-017 REL Incorrect interpretation of team membership 6 {('bielik', 'H1'): 5, ('devstral', 'H1'): 1}
+CTX-052 REL Incorrect interpretation of partner program relationships 4 {('eurollm', 'E2'): 4}
+CTX-018 AGG Incorrect counting of distinct entities 4 {('pllum', 'E2'): 3, ('gemini-flash', 'E2'): 1}
+CTX-030 AGG Incorrect interpretation of project point awards 4 {('claude', 'M2'): 4}
+CTX-045 AGG Incorrect approximation of date-based results 3 {('eurollm', 'H4'): 3}
+CTX-061 AGG Incorrect aggregation of project metrics 3 {('pllum', 'M1'): 3}
+CTX-060 AGG Incorrect handling of duplicate records 2 {('pllum', 'H4'): 2}
+CTX-064 AGG Using names instead of identifiers 1 {('mistral-large', 'E2'): 1}
+CTX-046 AGG Incorrect calculation of average values 1 {('eurollm', 'H4'): 1}
+CTX-034 REL Incorrect interpretation of project stage relationships 1 {('devstral', 'H4'): 1}
+CTX-062 AGG Incorrect aggregation by region 1 {('pllum', 'M1'): 1}

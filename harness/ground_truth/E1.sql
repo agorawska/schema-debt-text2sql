@@ -1,0 +1,1 @@
+SELECT pt.topic_name, COUNT(*) FROM projects p INNER JOIN project_topic pt ON p.project_topic = pt.topic_id WHERE p.project_type = 'project' AND p.project_active = 1 AND p.project_completed_at IS NULL GROUP BY pt.topic_name;

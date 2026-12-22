@@ -1,0 +1,25 @@
+{
+  "trial_id": "fdebfea0-4eb3-4bb1-9bc2-618503019af5",
+  "model": "mistral-large",
+  "task": "E1_low",
+  "repetition": 1,
+  "status": "success",
+  "phase": "FINISHED",
+  "turn_count": 1,
+  "errors": {
+    "syntactic": 0,
+    "semantic": 0
+  },
+  "initial_valid_sql": true,
+  "initial_ex": true,
+  "final_ex": true,
+  "initial_compiled": true,
+  "final_compiled": true,
+  "metric_complete": true,
+  "seed": 941626122,
+  "sampling": {
+    "temperature": 0.05,
+    "top_p": 0.9
+  },
+  "generation_warnings": []
+}

@@ -1,0 +1,64 @@
+context_id,family,rationale
+CTX-001,BIZ_TERM,definition of a finalist
+CTX-002,MISLEAD,edition taken from completion dates instead of project_edition
+CTX-003,BIZ_TERM,population: all members instead of owners
+CTX-004,BIZ_FILTER,project activity flag
+CTX-005,BIZ_FILTER,project completion condition
+CTX-006,BIZ_FILTER,project non-completion condition
+CTX-007,BIZ_FILTER,project type 'project'
+CTX-008,MISLEAD,visibility confused with activity
+CTX-009,REL,wrong table join
+CTX-010,BIZ_TERM,'saw' vs 'viewed' in notifications
+CTX-011,BIZ_FILTER,user activity flag
+CTX-012,MISLEAD,teacher status from a flag instead of role names
+CTX-013,BIZ_FILTER,active participation in a partner programme
+CTX-014,GEN,query identical to the previous one
+CTX-015,BIZ_FILTER,e-learning completion condition
+CTX-016,MISLEAD,project edition only from the completion date
+CTX-017,REL,membership via project_course
+CTX-018,AGG,counting distinct entities
+CTX-019,BIZ_TERM,population: users assigned to a school
+CTX-020,BIZ_TERM,population: students only
+CTX-021,MISLEAD,student city from the school city instead of user_city
+CTX-022,BIZ_TERM,programme participation independent of the project
+CTX-023,BIZ_TERM,several SSO methods per user
+CTX-024,BIZ_TERM,Polish stage names vs English slugs
+CTX-025,BIZ_TERM,four project stages
+CTX-026,MISLEAD,duplicated data: project_data is more reliable
+CTX-027,BIZ_TERM,'all quizzes' = created
+CTX-028,BIZ_FILTER,mentor accepted by the team
+CTX-029,BIZ_FILTER,only active point categories
+CTX-030,AGG,repeated points in categories (duplicates)
+CTX-031,AGG,count projects rather than prizes
+CTX-032,BIZ_TERM,three independent roles in a project
+CTX-033,MISLEAD,first entry into a stage instead of repeated entries
+CTX-034,REL,project stage is not linked to a course
+CTX-035,AGG,missing metrics in the result
+CTX-036,BIZ_FILTER,superfluous notification-type filter
+CTX-037,BIZ_FILTER,superfluous completion filter
+CTX-038,AGG,aggregation instead of rows per entity
+CTX-039,BIZ_TERM,awarded compared with all
+CTX-040,AGG,separate groups for teachers and students
+CTX-041,BIZ_FILTER,acceptance by a moderator
+CTX-042,BIZ_TERM,population: teachers only
+CTX-043,MISLEAD,historical records
+CTX-044,MISLEAD,a single current stage (stage_current)
+CTX-045,AGG,exact result from dates without approximation
+CTX-046,AGG,average instead of another aggregation
+CTX-047,REL,point categories via point types
+CTX-048,BIZ_TERM,denominator: all quizzes
+CTX-049,BIZ_FILTER,only active courses
+CTX-050,REL,a quiz belongs to a course stage
+CTX-051,BIZ_TERM,statistics from quizzes rather than questions
+CTX-052,REL,programme participation not via the user
+CTX-053,BIZ_TERM,participants = registered students
+CTX-054,BIZ_TERM,Facebook as one of several login methods
+CTX-055,BIZ_FILTER,2023/2024 edition filter
+CTX-056,BIZ_TERM,finalist independent of the competition
+CTX-057,MISLEAD,edition dates from the database rather than assumed
+CTX-058,BIZ_TERM,finalist only through project participation
+CTX-059,BIZ_FILTER,active project membership
+CTX-060,AGG,excluding duplicates
+CTX-061,AGG,metrics separately rather than summed
+CTX-062,AGG,breakdown by voivodeship
+CTX-064,AGG,identifiers instead of names

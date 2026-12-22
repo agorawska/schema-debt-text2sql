@@ -1,0 +1,11 @@
+{"columns": ["course_id", "passed_quizzes", "total_quizzes", "passed_fraction"]}
+[101, 19, 19, {"type": "decimal", "value": "54"}]
+[6, 32, 32, {"type": "decimal", "value": "18"}]
+[13, 46, 46, {"type": "decimal", "value": "17"}]
+[2, 25, 25, {"type": "decimal", "value": "17"}]
+[3, 37, 37, {"type": "decimal", "value": "15"}]
+[11, 28, 28, {"type": "decimal", "value": "15"}]
+[4, 40, 40, {"type": "decimal", "value": "14"}]
+[10, 45, 45, {"type": "decimal", "value": "14"}]
+[8, 41, 41, {"type": "decimal", "value": "13"}]
+[7, 41, 41, {"type": "decimal", "value": "13"}]

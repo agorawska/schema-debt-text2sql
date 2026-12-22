@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper."
+title: "Text-to-SQL over Legacy Schemas with Technical Debt: online appendix"
+authors:
+  - family-names: Gorawska
+    given-names: Anna
+  - family-names: Bugajak
+    given-names: Mateusz
+repository-code: "https://github.com/agorawska/schema-debt-text2sql"
+# The schema and the synthetic database are not openly licensed (all rights reserved); see LICENSE.
+license: [MIT, CC-BY-4.0]
+preferred-citation:
+  type: article
+  title: "Text-to-SQL over Legacy Schemas with Technical Debt: An Experimental Study of General-Purpose LLMs under Human-in-the-Loop Correction"
+  authors:
+    - family-names: Gorawska
+      given-names: Anna
+    - family-names: Bugajak
+      given-names: Mateusz
+  journal: "Proceedings of the VLDB Endowment"

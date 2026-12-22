@@ -1,0 +1,11 @@
+{"columns": ["course_id", "pass_rate"]}
+[2, {"type": "decimal", "value": "0.5803"}]
+[3, {"type": "decimal", "value": "0.5880"}]
+[4, {"type": "decimal", "value": "0.5755"}]
+[6, {"type": "decimal", "value": "0.5559"}]
+[7, {"type": "decimal", "value": "0.5830"}]
+[8, {"type": "decimal", "value": "0.6000"}]
+[10, {"type": "decimal", "value": "0.5967"}]
+[11, {"type": "decimal", "value": "0.5708"}]
+[13, {"type": "decimal", "value": "0.5676"}]
+[101, {"type": "decimal", "value": "0.5828"}]

@@ -1,0 +1,1048 @@
+{
+  "format_version": 1,
+  "trial_id": "00d1e69b-35d1-4bdd-ab10-1f4f08d1c77d",
+  "created_at": "2026-11-18T23:12:38.766085+00:00",
+  "model_name": "gemini-flash",
+  "model_config": {
+    "name": "Gemini-3.8-Flash",
+    "provider": "google",
+    "model_id": "gemini-3.8-flash",
+    "api_key_env": "GEMINI_API_KEY",
+    "thinking": "off",
+    "generation": {
+      "seed": 1570721717
+    },
+    "thinking_config": {
+      "thinking_level": "low"
+    }
+  },
+  "seed": 1570721717,
+  "sampling": {
+    "temperature": 0.05,
+    "top_p": 0.9
+  },
+  "generation_warnings": [
+    "gemini-3.8-flash: Gemini 3.x API (Google removed these parameters) does not support the parameters temperature, top_p – omitted; the model runs with the provider's default values.",
+    "gemini-3.8-flash: Gemini 3.x does not allow disabling thinking – the lowest available level thinking_level=low was used."
+  ],
+  "task_name": "M1_high",
+  "repetition": 2,
+  "system_prompt": "You are an expert data analyst writing SQL in MySQL 5.7.\nYou are given SQL DDL that fully defines the database schema.\n\n<DDL>\nSET FOREIGN_KEY_CHECKS=0;\nCREATE TABLE `ai_contest_school_ranking` (\n  `school_id` int NOT NULL,\n  `position` int NOT NULL,\n  `position_order` int NOT NULL,\n  `points` int NOT NULL,\n  PRIMARY KEY (`school_id`),\n  FOREIGN KEY (`school_id`) REFERENCES `schools` (`school_id`)\n);\nCREATE TABLE `ai_contestants` (\n  `id` varchar(26) NOT NULL,\n  `full_name` varchar(255) NOT NULL,\n  `email` varchar(255) NOT NULL,\n  `type` varchar(15) NOT NULL,\n  `rules_accept` tinyint(1) NOT NULL,\n  `marketing_accept` tinyint(1) NOT NULL,\n  `created_at` datetime NOT NULL,\n  `school_id` int NOT NULL,\n  `score` int,\n  `completed_at` datetime,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`school_id`) REFERENCES `schools` (`school_id`)\n);\nCREATE TABLE `alumn_certificates` (\n  `certificate_id` int NOT NULL,\n  `certificate_name` varchar(300),\n  `info_id` int NOT NULL,\n  PRIMARY KEY (`certificate_id`),\n  FOREIGN KEY (`info_id`) REFERENCES `alumn_info` (`info_id`)\n);\nCREATE TABLE `alumn_education` (\n  `education_id` int NOT NULL,\n  `info_id` int NOT NULL,\n  `school_id` int,\n  `school_name` varchar(255) NOT NULL,\n  `education_specialization` varchar(255) NOT NULL,\n  `education_from_date` datetime,\n  `education_to_date` datetime,\n  PRIMARY KEY (`education_id`),\n  FOREIGN KEY (`info_id`) REFERENCES `alumn_info` (`info_id`),\n  FOREIGN KEY (`school_id`) REFERENCES `schools` (`school_id`)\n);\nCREATE TABLE `alumn_info` (\n  `info_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `created_at` datetime,\n  `updated_at` timestamp NULL,\n  `education_profile` varchar(255),\n  `industry_work` varchar(255),\n  `industry_interest` varchar(255),\n  `agree1` tinyint(1) NOT NULL,\n  `agree2` tinyint(1) NOT NULL,\n  `agree3` tinyint(1) NOT NULL,\n  `agree4` tinyint(1) NOT NULL,\n  `hide_info` tinyint(1),\n  `hide_competences` tinyint(1),\n  `hide_info_forced` tinyint(1),\n  PRIMARY KEY (`info_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `alumn_interest_industry` (\n  `industry_id` int NOT NULL,\n  `info_id` int NOT NULL,\n  PRIMARY KEY (`industry_id`,`info_id`),\n  FOREIGN KEY (`info_id`) REFERENCES `alumn_info` (`info_id`),\n  FOREIGN KEY (`industry_id`) REFERENCES `interest_industries` (`industry_id`)\n);\nCREATE TABLE `alumn_professional_experience` (\n  `experience_id` int NOT NULL,\n  `employer_name` varchar(255) NOT NULL,\n  `position` varchar(255) NOT NULL,\n  `experience_from` datetime,\n  `experience_to` datetime,\n  `responsibilities` text NOT NULL,\n  `info_id` int NOT NULL,\n  PRIMARY KEY (`experience_id`),\n  FOREIGN KEY (`info_id`) REFERENCES `alumn_info` (`info_id`)\n);\nCREATE TABLE `alumn_professional_experience_attribs` (\n  `attrib_id` int NOT NULL,\n  `attrib_name` varchar(255),\n  PRIMARY KEY (`attrib_id`)\n);\nCREATE TABLE `alumn_professional_experience_user_attribs` (\n  `attrib_id` int NOT NULL,\n  `info_id` int NOT NULL,\n  `attrib_level` int,\n  PRIMARY KEY (`attrib_id`,`info_id`),\n  FOREIGN KEY (`info_id`) REFERENCES `alumn_info` (`info_id`),\n  FOREIGN KEY (`attrib_id`) REFERENCES `alumn_professional_experience_attribs` (`attrib_id`)\n);\nCREATE TABLE `alumn_work_industry` (\n  `info_id` int NOT NULL,\n  `industry_id` int NOT NULL,\n  PRIMARY KEY (`info_id`,`industry_id`),\n  FOREIGN KEY (`info_id`) REFERENCES `alumn_info` (`info_id`),\n  FOREIGN KEY (`industry_id`) REFERENCES `work_industries` (`industry_id`)\n);\nCREATE TABLE `article_partners` (\n  `id` int NOT NULL,\n  `name` varchar(255) NOT NULL,\n  `img` varchar(255) NOT NULL,\n  `img_alt_text` varchar(255) NOT NULL,\n  `description` varchar(255) NOT NULL,\n  PRIMARY KEY (`id`)\n);\nCREATE TABLE `articles` (\n  `article_id` int NOT NULL,\n  `article_title` varchar(255) NOT NULL,\n  `article_text` text NOT NULL,\n  `article_visual` varchar(255) NOT NULL,\n  `article_video` varchar(255),\n  `article_order` int NOT NULL,\n  `article_category` varchar(45) NOT NULL,\n  `stage_id` int NOT NULL,\n  `course_id` int NOT NULL,\n  `article_active` tinyint(1) NOT NULL,\n  `partner_id` int,\n  PRIMARY KEY (`article_id`),\n  FOREIGN KEY (`partner_id`) REFERENCES `article_partners` (`id`),\n  FOREIGN KEY (`stage_id`, `course_id`) REFERENCES `course_stage` (`stage_id`, `course_id`)\n);\nCREATE TABLE `certificate_discounts` (\n  `certificate_discount_id` int NOT NULL,\n  `certificate_discount_name` varchar(32) NOT NULL,\n  `certificate_discount_condition_class` varchar(32) NOT NULL,\n  `certificate_discount_value` decimal(10,0),\n  `certificate_discount_percent` decimal(10,0),\n  `certificate_discount_information` text,\n  PRIMARY KEY (`certificate_discount_id`)\n);\nCREATE TABLE `certificates` (\n  `certificate_id` varchar(255) NOT NULL,\n  `certificate_name` varchar(255) NOT NULL,\n  PRIMARY KEY (`certificate_id`)\n);\nCREATE TABLE `city` (\n  `city_id` int NOT NULL,\n  `city_name` varchar(255),\n  `city_lat` decimal(11,8),\n  `city_lon` decimal(11,8),\n  `voivodeship_id` varchar(5) NOT NULL,\n  `city_type` varchar(45),\n  PRIMARY KEY (`city_id`),\n  FOREIGN KEY (`voivodeship_id`) REFERENCES `voivodeships` (`voivodeship_id`)\n);\nCREATE TABLE `communication_history` (\n  `communication_history_id` int NOT NULL,\n  `communication_subject` text,\n  `communication_body` text NOT NULL,\n  `communication_recipients` json NOT NULL,\n  `communication_type` varchar(32) NOT NULL,\n  `communication_time` datetime NOT NULL,\n  PRIMARY KEY (`communication_history_id`)\n);\nCREATE TABLE `course` (\n  `course_id` int NOT NULL,\n  `course_category_id` int NOT NULL,\n  `course_name` varchar(255) NOT NULL,\n  `course_name_slug` varchar(255) NOT NULL,\n  `course_level` int NOT NULL,\n  `course_active` tinyint(1) NOT NULL,\n  `course_base` tinyint(1) NOT NULL,\n  `course_base_type` varchar(45),\n  `course_duration` varchar(45),\n  `certificate_id` varchar(255),\n  `course_required` tinyint(1) NOT NULL,\n  `course_has_quiz` tinyint(1) NOT NULL,\n  `course_quiz_required` tinyint(1) NOT NULL,\n  `course_quiz_required_result` varchar(5) NOT NULL,\n  `course_desc` text,\n  `course_members_min` int,\n  `course_members_max` int,\n  `course_team_freeze_stage` int,\n  `course_partner` varchar(255),\n  `course_logo` varchar(255),\n  `course_long_desc` text,\n  `course_author` text,\n  `course_requirements` text,\n  `course_recommendations` text,\n  `course_certificate_price_desc` text,\n  `course_partner_logo` varchar(255),\n  `course_order` int NOT NULL,\n  `course_color` varchar(255),\n  `course_secondary_color` varchar(7),\n  `course_new` tinyint(1),\n  PRIMARY KEY (`course_id`),\n  FOREIGN KEY (`course_base_type`) REFERENCES `course_base_type` (`base_type_name`),\n  FOREIGN KEY (`certificate_id`) REFERENCES `certificates` (`certificate_id`),\n  FOREIGN KEY (`course_category_id`) REFERENCES `course_category` (`category_id`)\n);\nCREATE TABLE `course_base_type` (\n  `base_type_id` int NOT NULL,\n  `base_type_name` varchar(45) NOT NULL,\n  `base_type_limit` tinyint(1) NOT NULL,\n  PRIMARY KEY (`base_type_id`),\n  UNIQUE KEY `base_type_name` (`base_type_name`)\n);\nCREATE TABLE `course_category` (\n  `category_id` int NOT NULL,\n  `category_name` varchar(255) NOT NULL,\n  PRIMARY KEY (`category_id`)\n);\nCREATE TABLE `course_constraint` (\n  `constraint_id` int NOT NULL,\n  `course_id` int NOT NULL,\n  `required_course_id` int NOT NULL,\n  `constraint_main` tinyint(1),\n  PRIMARY KEY (`constraint_id`),\n  FOREIGN KEY (`course_id`) REFERENCES `course` (`course_id`),\n  FOREIGN KEY (`required_course_id`) REFERENCES `course` (`course_id`)\n);\nCREATE TABLE `course_price` (\n  `price_id` int NOT NULL,\n  `course_id` int NOT NULL,\n  `tier_id` int,\n  `course_price` int,\n  PRIMARY KEY (`price_id`),\n  FOREIGN KEY (`course_id`) REFERENCES `course` (`course_id`),\n  FOREIGN KEY (`tier_id`) REFERENCES `course_price_tiers` (`tier_id`)\n);\nCREATE TABLE `course_price_tiers` (\n  `tier_id` int NOT NULL,\n  `tier_name` varchar(255) NOT NULL,\n  PRIMARY KEY (`tier_id`)\n);\nCREATE TABLE `course_stage` (\n  `stage_id` int NOT NULL,\n  `course_id` int NOT NULL,\n  `stage_name` varchar(45) NOT NULL,\n  `course_name_slug` varchar(255) NOT NULL,\n  `stage_desc` text NOT NULL,\n  `stage_need_confirmation` tinyint(1) NOT NULL,\n  `stage_editable_stages` varchar(255) NOT NULL,\n  `stage_card_configuration` json NOT NULL,\n  `stage_has_quiz` tinyint(1) NOT NULL,\n  `stage_has_articles` tinyint(1) NOT NULL,\n  `stage_quiz_question_count` int NOT NULL,\n  PRIMARY KEY (`stage_id`,`course_id`),\n  FOREIGN KEY (`course_id`) REFERENCES `course` (`course_id`)\n);\nCREATE TABLE `custom_filters` (\n  `filter_id` int NOT NULL,\n  `user_id` int,\n  `filter` text NOT NULL,\n  `filter_type` varchar(16) NOT NULL,\n  `filter_label` varchar(64),\n  `filter_default_sorting` varchar(32) NOT NULL,\n  `filter_active` tinyint(1) NOT NULL,\n  `auth` tinyint(1) NOT NULL,\n  `filter_for_communication` tinyint(1) NOT NULL,\n  PRIMARY KEY (`filter_id`)\n);\nCREATE TABLE `custom_filters_tags` (\n  `custom_filter_id` int NOT NULL,\n  `user_logged_in` tinyint(1) NOT NULL,\n  `user_has_project` tinyint(1),\n  `project_stage` smallint,\n  `project_in_contest` tinyint(1),\n  `user_is_alumn` tinyint(1),\n  `display_in_main_view` tinyint(1) NOT NULL,\n  `custom_filter_hidden` tinyint(1) NOT NULL,\n  `applicable_from` char(5) NOT NULL,\n  `applicable_till` char(5) NOT NULL,\n  `display_order` int NOT NULL,\n  `cft_id` int NOT NULL,\n  PRIMARY KEY (`cft_id`)\n);\nCREATE TABLE `e_learnings` (\n  `id` int NOT NULL,\n  `name` varchar(100) NOT NULL,\n  `description` varchar(300) NOT NULL,\n  `icon` varchar(50) NOT NULL,\n  `benefit` varchar(50) NOT NULL,\n  `time` varchar(10) NOT NULL,\n  `image_link` varchar(255) NOT NULL,\n  PRIMARY KEY (`id`)\n);\nCREATE TABLE `editions` (\n  `id` varchar(9) NOT NULL,\n  `start_date` datetime,\n  `end_date` datetime,\n  `current` tinyint(1) NOT NULL,\n  PRIMARY KEY (`id`)\n);\nCREATE TABLE `email` (\n  `email_id` bigint NOT NULL,\n  `email_text` text,\n  `email_html` text,\n  `email_content` text,\n  `email_recipient_email` varchar(255) NOT NULL,\n  `email_recipient_name` varchar(255) NOT NULL,\n  `email_sender_email` varchar(255),\n  `email_sender_name` varchar(255),\n  `email_subject` varchar(255),\n  `email_created_at` datetime NOT NULL,\n  `email_sent_at` datetime,\n  `email_status` int NOT NULL,\n  `email_type` varchar(255) NOT NULL,\n  `email_template` varchar(255) NOT NULL,\n  `user_id` int,\n  `email_params` text,\n  PRIMARY KEY (`email_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `email_templates` (\n  `email_template_id` int NOT NULL,\n  `email_template_slug` varchar(64) NOT NULL,\n  `email_template_file` varchar(64) NOT NULL,\n  `email_template_required_fields` text NOT NULL,\n  `email_template_name` varchar(64) NOT NULL,\n  PRIMARY KEY (`email_template_id`)\n);\nCREATE TABLE `email_tracking` (\n  `user_id` int NOT NULL,\n  `message_id` int NOT NULL,\n  `view` tinyint(1),\n  `click` tinyint(1),\n  PRIMARY KEY (`user_id`,`message_id`),\n  FOREIGN KEY (`message_id`) REFERENCES `communication_history` (`communication_history_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `enea_contest` (\n  `id` int NOT NULL,\n  `teacher_name` varchar(255) NOT NULL,\n  `teacher_subjects_taught` varchar(255) NOT NULL,\n  `teacher_phone` varchar(15) NOT NULL,\n  `teacher_email` varchar(255) NOT NULL,\n  `team_name` varchar(255) NOT NULL,\n  `rules_accept` tinyint(1) NOT NULL,\n  `conditions_accept` tinyint(1) NOT NULL,\n  `created_at` datetime NOT NULL,\n  `school_id` int,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`school_id`) REFERENCES `schools` (`school_id`)\n);\nCREATE TABLE `events_visits` (\n  `visit_id` int NOT NULL,\n  `visit_created_at` datetime NOT NULL,\n  `visit_active` int NOT NULL,\n  `user_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  PRIMARY KEY (`visit_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `exam` (\n  `exam_id` int NOT NULL,\n  `exam_created_at` datetime NOT NULL,\n  `exam_started_at` datetime,\n  `exam_finished_at` datetime,\n  `exam_will_finish_at` datetime,\n  `exam_case_submitted_at` datetime,\n  `exam_case_autosubmit` tinyint(1),\n  `exam_case_text` text,\n  `exam_case_agree` tinyint(1),\n  `exam_case_moderated_at` datetime,\n  `exam_case_comment` varchar(1000),\n  `exam_case_status` tinyint(1),\n  `case_id` int,\n  `exam_address_street` varchar(255),\n  `exam_address_apt_no` varchar(255),\n  `exam_address_zip` varchar(255),\n  `exam_address_city` varchar(255),\n  `exam_address_phone` varchar(255),\n  `exam_address_submitted_at` datetime,\n  `exam_cert_sent_at` datetime,\n  `exam_cert_sent_status` tinyint(1),\n  `exam_timeout_notified_at` datetime,\n  `course_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `exam_deadline` datetime,\n  PRIMARY KEY (`exam_id`),\n  FOREIGN KEY (`case_id`) REFERENCES `exam_case` (`case_id`),\n  FOREIGN KEY (`course_id`) REFERENCES `course` (`course_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `exam_case` (\n  `case_id` int NOT NULL,\n  `course_id` int NOT NULL,\n  `case_text` text NOT NULL,\n  PRIMARY KEY (`case_id`),\n  FOREIGN KEY (`course_id`) REFERENCES `course` (`course_id`)\n);\nCREATE TABLE `exam_quiz` (\n  `quiz_id` int NOT NULL,\n  `exam_id` int NOT NULL,\n  `quiz_created_at` datetime NOT NULL,\n  `quiz_result` int,\n  `quiz_taken_on` datetime,\n  PRIMARY KEY (`quiz_id`),\n  FOREIGN KEY (`exam_id`) REFERENCES `exam` (`exam_id`)\n);\nCREATE TABLE `exam_quiz_answers` (\n  `quiz_answer_id` int NOT NULL,\n  `answer_id` int,\n  `quiz_id` int NOT NULL,\n  `question_id` int NOT NULL,\n  `answers_order` varchar(255),\n  `exam_quiz_answerscol` varchar(45),\n  PRIMARY KEY (`quiz_answer_id`),\n  FOREIGN KEY (`quiz_id`) REFERENCES `exam_quiz` (`quiz_id`),\n  FOREIGN KEY (`question_id`) REFERENCES `questions` (`question_id`),\n  FOREIGN KEY (`answer_id`) REFERENCES `questions_answers` (`answer_id`)\n);\nCREATE TABLE `facebook_shares` (\n  `share_id` int NOT NULL,\n  `share_post_id` varchar(255) NOT NULL,\n  `share_created_at` datetime NOT NULL,\n  `user_id` int NOT NULL,\n  PRIMARY KEY (`share_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `facebook_template` (\n  `identity` int NOT NULL,\n  `type` varchar(64) NOT NULL,\n  `slug` varchar(255) NOT NULL,\n  `content` json NOT NULL,\n  `for_linked` tinyint(1) NOT NULL,\n  `position` int NOT NULL\n);\nCREATE TABLE `faq` (\n  `faq_id` int NOT NULL,\n  `faq_title` varchar(255) NOT NULL,\n  `faq_desc` text NOT NULL,\n  `faq_category_id` int NOT NULL,\n  PRIMARY KEY (`faq_id`),\n  FOREIGN KEY (`faq_category_id`) REFERENCES `faq_category` (`category_id`)\n);\nCREATE TABLE `faq_category` (\n  `category_id` int NOT NULL,\n  `category_name` varchar(45),\n  PRIMARY KEY (`category_id`)\n);\nCREATE TABLE `feedback` (\n  `feedback_id` int NOT NULL,\n  `evaluative_user_id` int NOT NULL,\n  `evaluated_user_id` int NOT NULL,\n  `feedback_created_at` datetime,\n  `feedback_finished_at` datetime,\n  `feedback_started_at` datetime,\n  `feedback_type` varchar(45),\n  `project_id` int,\n  PRIMARY KEY (`feedback_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`evaluative_user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`evaluated_user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `feedback_attributes` (\n  `attribute_id` int NOT NULL,\n  `attribute_name` varchar(255),\n  `attribute_name_self` varchar(255),\n  `category_id` int NOT NULL,\n  PRIMARY KEY (`attribute_id`),\n  FOREIGN KEY (`category_id`) REFERENCES `feedback_attributes_categories` (`category_id`)\n);\nCREATE TABLE `feedback_attributes_categories` (\n  `category_id` int NOT NULL,\n  `category_name` varchar(45),\n  PRIMARY KEY (`category_id`)\n);\nCREATE TABLE `feedback_results` (\n  `result_id` int NOT NULL,\n  `user_id` int,\n  `category_id` int NOT NULL,\n  `result_value` double NOT NULL,\n  `result_self` tinyint(1),\n  `feedback_type` varchar(45),\n  `feedback_count` int,\n  `feedback_complete` tinyint(1),\n  `project_id` int,\n  PRIMARY KEY (`result_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`category_id`) REFERENCES `feedback_attributes_categories` (`category_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `feedback_user_attributes` (\n  `feedback_id` int NOT NULL,\n  `attribute_id` int NOT NULL,\n  PRIMARY KEY (`feedback_id`,`attribute_id`),\n  FOREIGN KEY (`feedback_id`) REFERENCES `feedback` (`feedback_id`),\n  FOREIGN KEY (`attribute_id`) REFERENCES `feedback_attributes` (`attribute_id`)\n);\nCREATE TABLE `files` (\n  `file_id` int NOT NULL,\n  `internal_id` char(26),\n  `file_name` varchar(255) NOT NULL,\n  `file_path` varchar(255) NOT NULL,\n  `file_name_original` varchar(255) NOT NULL,\n  `file_created_at` datetime,\n  `user_id` int,\n  `file_type` varchar(255),\n  `file_role` varchar(255),\n  `file_mime` varchar(127),\n  PRIMARY KEY (`file_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `hr_favorite_alumns` (\n  `favorite_id` int NOT NULL,\n  `hr_user_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `created_at` datetime NOT NULL,\n  PRIMARY KEY (`favorite_id`),\n  FOREIGN KEY (`hr_user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `hr_selected_alumns` (\n  `picked_id` int NOT NULL,\n  `hr_user_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `created_at` datetime NOT NULL,\n  PRIMARY KEY (`picked_id`),\n  FOREIGN KEY (`hr_user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `interest_industries` (\n  `industry_id` int NOT NULL,\n  `industry_name` varchar(255),\n  PRIMARY KEY (`industry_id`)\n);\nCREATE TABLE `invitations` (\n  `invitation_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `invitation_created_at` datetime NOT NULL,\n  `project_id` int,\n  `invitation_recipient_mail` varchar(255),\n  `invitation_status` tinyint(1) NOT NULL,\n  `invitation_registers` int NOT NULL,\n  `invitation_token` varchar(255) NOT NULL,\n  `invitation_for_campaign` tinyint(1) NOT NULL,\n  PRIMARY KEY (`invitation_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `invitations_usage` (\n  `usage_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `invitation_id` int NOT NULL,\n  `usage_created_at` datetime NOT NULL,\n  `usage_action_name` varchar(45) NOT NULL,\n  `granted_discount` tinyint(1) NOT NULL,\n  PRIMARY KEY (`usage_id`),\n  FOREIGN KEY (`invitation_id`) REFERENCES `invitations` (`invitation_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `job_offers` (\n  `id` int NOT NULL,\n  `name` varchar(100) NOT NULL,\n  `description` varchar(400) NOT NULL,\n  `location` varchar(50) NOT NULL,\n  `link` varchar(300) NOT NULL,\n  `intern` tinyint(1) NOT NULL,\n  `active` tinyint(1) NOT NULL,\n  PRIMARY KEY (`id`)\n);\nCREATE TABLE `jobs` (\n  `job_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `job_name` varchar(255),\n  `job_expire_date` date NOT NULL,\n  `job_done` tinyint(1) NOT NULL,\n  `job_done_in_time` tinyint(1) NOT NULL,\n  `job_previous_index` int,\n  `status_created_at` datetime NOT NULL,\n  PRIMARY KEY (`job_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`)\n);\nCREATE TABLE `landings` (\n  `id` int NOT NULL,\n  `user_name` varchar(255),\n  `user_email` varchar(255) NOT NULL,\n  `user_perm` tinyint(1) NOT NULL,\n  `user_comment` text,\n  `user_city` varchar(255),\n  `user_school` varchar(255),\n  `form_type` varchar(255),\n  `type_teacher_pp` tinyint(1),\n  `type_director` tinyint(1),\n  `type_parent` tinyint(1),\n  `type_pedagogue` tinyint(1),\n  `type_teacher` tinyint(1),\n  `type_other` tinyint(1),\n  `email_send` tinyint(1),\n  `email_date` datetime,\n  `created_at` datetime NOT NULL,\n  `updated_at` datetime NOT NULL,\n  PRIMARY KEY (`id`)\n);\nCREATE TABLE `mentors` (\n  `id` int NOT NULL,\n  `youtube_welcome_video_id` varchar(20) NOT NULL,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `migration_version_` (\n  `version` bigint NOT NULL,\n  `id` int NOT NULL,\n  PRIMARY KEY (`id`)\n);\nCREATE TABLE `news` (\n  `news_id` int NOT NULL,\n  `news_title` varchar(255) NOT NULL,\n  `news_intro` varchar(1023) NOT NULL,\n  `news_text` text NOT NULL,\n  `news_date` datetime,\n  `news_visual_file_id` int,\n  `news_visual` varchar(255),\n  `news_link` varchar(255),\n  `news_layout` varchar(255) NOT NULL,\n  `news_position` int,\n  `news_visible` tinyint(1) NOT NULL,\n  `news_targeting` json,\n  `news_notification` tinyint(1) NOT NULL,\n  PRIMARY KEY (`news_id`),\n  FOREIGN KEY (`news_visual_file_id`) REFERENCES `files` (`file_id`)\n);\nCREATE TABLE `newsletter_leads` (\n  `id` int NOT NULL,\n  `email` varchar(250) NOT NULL,\n  `campaign` varchar(100) NOT NULL,\n  `data_processing_consent` tinyint(1) NOT NULL,\n  `marketing_consent` tinyint(1) NOT NULL,\n  `confirmation_token` varchar(32),\n  `created_at` datetime NOT NULL,\n  `confirmed_at` datetime,\n  PRIMARY KEY (`id`)\n);\nCREATE TABLE `notification` (\n  `notification_id` int NOT NULL,\n  `notification_name` varchar(255) NOT NULL,\n  `notification_template` varchar(200),\n  `notification_subject` text NOT NULL,\n  `notification_action` json,\n  `notification_params` text,\n  `notification_type` varchar(255) NOT NULL,\n  `notification_create_date` datetime,\n  `notification_update_date` datetime,\n  PRIMARY KEY (`notification_id`)\n);\nCREATE TABLE `notifications` (\n  `notification_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `notification_text` varchar(4096) NOT NULL,\n  `notification_action` json,\n  `notification_created_at` datetime NOT NULL,\n  `notification_viewed_at` datetime,\n  `notification_type` varchar(255),\n  `notification_saw` tinyint(1) NOT NULL,\n  PRIMARY KEY (`notification_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `old_files` (\n  `file_id_now` int,\n  `file_id_last_year` int,\n  `project_id` int\n);\nCREATE TABLE `old_prizes` (\n  `project_id` int,\n  `prize_level` int\n);\nCREATE TABLE `old_projects` (\n  `project_id` int,\n  `project_original_id` int\n);\nCREATE TABLE `old_projects_meta` (\n  `project_id` int NOT NULL,\n  `project_www` varchar(512),\n  `project_city` varchar(512),\n  PRIMARY KEY (`project_id`)\n);\nCREATE TABLE `old_schools` (\n  `school_id` int,\n  `school_name` varchar(512),\n  `school_voivodeship` varchar(512),\n  `school_voivodeship_code` varchar(512)\n);\nCREATE TABLE `old_users` (\n  `user_id` int,\n  `user_email` varchar(255),\n  `user_name` varchar(255),\n  `user_surname` varchar(255),\n  `user_current_email` varchar(255)\n);\nCREATE TABLE `partners` (\n  `id` varchar(255) NOT NULL,\n  `name` varchar(255) NOT NULL,\n  `logo` varchar(70) NOT NULL,\n  `list_image` varchar(70) NOT NULL,\n  `rules` varchar(70) NOT NULL,\n  `facebook_link` varchar(255) NOT NULL,\n  `color` varchar(7) NOT NULL,\n  `description` varchar(150) NOT NULL,\n  `deadline` date NOT NULL,\n  `disable_enrollment` tinyint(1) NOT NULL,\n  `show_on_list` tinyint(1) NOT NULL,\n  `enable_on_list` tinyint(1) NOT NULL,\n  `profits` json NOT NULL,\n  `header` json NOT NULL,\n  `offer` json NOT NULL,\n  `role` json NOT NULL,\n  `how_to_join` json NOT NULL,\n  `why` json,\n  `next_steps` json,\n  `mentors` json,\n  `faq` json NOT NULL,\n  `additional_form` varchar(255) NOT NULL,\n  `logo_alt_text` varchar(255) NOT NULL,\n  `list_image_alt_text` varchar(255) NOT NULL,\n  PRIMARY KEY (`id`)\n);\nCREATE TABLE `partners_page_sections` (\n  `id` int NOT NULL,\n  `type` varchar(100) NOT NULL,\n  `data` json NOT NULL,\n  `partner_id` varchar(255) NOT NULL,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`partner_id`) REFERENCES `partners` (`id`)\n);\nCREATE TABLE `payments` (\n  `payment_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `payment_status` varchar(45) NOT NULL,\n  `payment_created_at` datetime NOT NULL,\n  `payment_confirmed_at` datetime,\n  `payment_amount` int NOT NULL,\n  `payment_item` varchar(45) NOT NULL,\n  `payment_token` varchar(45) NOT NULL,\n  `payment_redirect_token` varchar(45),\n  `payment_handling_info` varchar(2048),\n  `p24_order_id` varchar(255),\n  `p24_method` varchar(255),\n  `p24_statement` varchar(255),\n  `payment_virtual_money` int NOT NULL,\n  PRIMARY KEY (`payment_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `payments_course` (\n  `payment_course_id` int NOT NULL,\n  `payment_id` int NOT NULL,\n  `course_id` int NOT NULL,\n  `project_id` int,\n  PRIMARY KEY (`payment_course_id`),\n  FOREIGN KEY (`course_id`) REFERENCES `course` (`course_id`),\n  FOREIGN KEY (`payment_id`) REFERENCES `payments` (`payment_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`)\n);\nCREATE TABLE `phinxlog` (\n  `version` bigint NOT NULL,\n  `migration_name` varchar(100),\n  `start_time` timestamp NULL,\n  `end_time` timestamp NULL,\n  `breakpoint` tinyint(1) NOT NULL,\n  PRIMARY KEY (`version`)\n);\nCREATE TABLE `pitch_contest_requests` (\n  `request_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `project_name` varchar(255) NOT NULL,\n  `user_email` varchar(255) NOT NULL,\n  `yt_link` varchar(255) NOT NULL,\n  `user_agree1` tinyint(1) NOT NULL,\n  `user_agree2` tinyint(1) NOT NULL,\n  `request_made_at` datetime NOT NULL,\n  PRIMARY KEY (`request_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `points_categories` (\n  `category_id` int NOT NULL,\n  `category_name` varchar(255) NOT NULL,\n  `category_type` varchar(255) NOT NULL,\n  `base_type` varchar(40) NOT NULL,\n  `image` varchar(255),\n  PRIMARY KEY (`category_id`)\n);\nCREATE TABLE `points_projects` (\n  `point_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `point_value` float NOT NULL,\n  `point_created_at` datetime NOT NULL,\n  `point_type_id` int NOT NULL,\n  `point_units` bigint NOT NULL,\n  `point_level` int NOT NULL,\n  `project_course_id` int,\n  PRIMARY KEY (`point_id`),\n  FOREIGN KEY (`point_type_id`) REFERENCES `points_types` (`type_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`project_course_id`) REFERENCES `project_course` (`project_course_id`)\n);\nCREATE TABLE `points_types` (\n  `type_id` int NOT NULL,\n  `type_name` varchar(255) NOT NULL,\n  `type_unit_value` varchar(1024) NOT NULL,\n  `type_max_unit` varchar(1024),\n  `type_max_points` int,\n  `type_category_id` int NOT NULL,\n  `type_badge_name` varchar(255) NOT NULL,\n  `type_badge_desc` text NOT NULL,\n  `type_badge_img` varchar(50) NOT NULL,\n  `type_calculation_variant` varchar(50) NOT NULL,\n  `course_id` int NOT NULL,\n  `type_active` tinyint(1) NOT NULL,\n  PRIMARY KEY (`type_id`),\n  FOREIGN KEY (`type_category_id`) REFERENCES `points_categories` (`category_id`),\n  FOREIGN KEY (`course_id`) REFERENCES `course` (`course_id`)\n);\nCREATE TABLE `prizes` (\n  `prize_id` int NOT NULL,\n  `prize_level` varchar(255) NOT NULL,\n  `prize_level_int` int NOT NULL,\n  `prize_desc` text NOT NULL,\n  `prize_icon` varchar(255) NOT NULL,\n  `prize_edition` varchar(45),\n  PRIMARY KEY (`prize_id`)\n);\nCREATE TABLE `project_ambassador` (\n  `project_id` int NOT NULL,\n  `ambassador_total_reach` int,\n  `ambassador_promotion_supplies` tinyint(1),\n  PRIMARY KEY (`project_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`)\n);\nCREATE TABLE `project_course` (\n  `project_course_id` int NOT NULL,\n  `project_id` int,\n  `user_id` int,\n  `course_id` int,\n  `course_status` int,\n  `course_payment_status` varchar(45),\n  `member_active` tinyint(1) NOT NULL,\n  `course_finished_at` datetime,\n  `course_primary` tinyint(1) NOT NULL,\n  `member_created_at` datetime NOT NULL,\n  PRIMARY KEY (`project_course_id`),\n  FOREIGN KEY (`course_id`) REFERENCES `course` (`course_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `project_course_article` (\n  `article_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `project_id` int,\n  `seen_at` datetime,\n  PRIMARY KEY (`article_id`,`user_id`),\n  FOREIGN KEY (`article_id`) REFERENCES `articles` (`article_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `project_course_card` (\n  `card_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `stage_id` int NOT NULL,\n  `course_id` int NOT NULL,\n  `card_data` json NOT NULL,\n  `card_updated_at` datetime NOT NULL,\n  PRIMARY KEY (`card_id`,`stage_id`),\n  FOREIGN KEY (`stage_id`, `course_id`) REFERENCES `course_stage` (`stage_id`, `course_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`)\n);\nCREATE TABLE `project_data` (\n  `project_id` int NOT NULL,\n  `project_beneficiary` int,\n  `project_budget` int,\n  `project_format` int,\n  `project_topic` int,\n  `project_desc` varchar(1000),\n  `project_desc_long` text,\n  `school_id` int,\n  `logo_image` int,\n  `project_competition` tinyint(1),\n  `project_name` varchar(255),\n  `project_name_slug` varchar(255),\n  `project_communication_reach` int,\n  `project_facebook_link` varchar(255),\n  `project_video_link` varchar(255),\n  `project_beneficiary_planning` bigint,\n  `project_budget_planning` bigint,\n  `project_budget_other_sources` bigint,\n  `project_communication_reach_planning` bigint,\n  `project_jobs_count_planning` bigint,\n  `project_jobs_count_execution` bigint,\n  `project_partners_count_planning` bigint,\n  `project_partners_count_execution` bigint,\n  `project_reason` bigint,\n  `project_media_articles_planning` bigint,\n  `project_media_articles_execution` bigint,\n  `project_communication_channels_count_planning` int,\n  `project_communication_channels_count` int,\n  PRIMARY KEY (`project_id`),\n  FOREIGN KEY (`project_format`) REFERENCES `project_format` (`format_id`),\n  FOREIGN KEY (`project_topic`) REFERENCES `project_topic` (`topic_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`school_id`) REFERENCES `schools` (`school_id`),\n  FOREIGN KEY (`logo_image`) REFERENCES `files` (`file_id`)\n);\nCREATE TABLE `project_format` (\n  `format_id` int NOT NULL,\n  `format_name` varchar(45) NOT NULL,\n  `format_active` tinyint(1) NOT NULL,\n  PRIMARY KEY (`format_id`)\n);\nCREATE TABLE `project_leader` (\n  `project_id` int NOT NULL,\n  `project_attractions_count` int,\n  `project_attenders_count` int,\n  `event_name` varchar(255),\n  `event_name_slug` varchar(255),\n  `event_desc` varchar(1000),\n  `event_place` varchar(255),\n  `event_fb_link` varchar(255),\n  `event_date` datetime,\n  `event_name_invite` varchar(255),\n  `event_place_invite` varchar(255),\n  `event_date_invite` varchar(255),\n  `logo_image` varchar(255),\n  PRIMARY KEY (`project_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`)\n);\nCREATE TABLE `project_members_invitations` (\n  `id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `response` varchar(50),\n  `responded_at` datetime,\n  `created_at` datetime NOT NULL,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`)\n);\nCREATE TABLE `project_members_join_request` (\n  `id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `response` varchar(50),\n  `responded_at` datetime,\n  `created_at` datetime NOT NULL,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`)\n);\nCREATE TABLE `project_members_removes` (\n  `id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `reason` varchar(1000) NOT NULL,\n  `created_at` datetime NOT NULL,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`)\n);\nCREATE TABLE `project_members_resignations` (\n  `id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `reason` varchar(1000) NOT NULL,\n  `created_at` datetime NOT NULL,\n  `resolution` varchar(10),\n  `responded_at` datetime,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`)\n);\nCREATE TABLE `project_notes` (\n  `id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `note` varchar(1000) NOT NULL,\n  `created_at` datetime NOT NULL,\n  `created_by` int NOT NULL,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`created_by`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `project_partners` (\n  `id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `partner_id` varchar(15) NOT NULL,\n  `phone_no` varchar(255),\n  `reg_perm` tinyint(1),\n  `active` tinyint(1),\n  `created_at` datetime NOT NULL,\n  `updated_at` datetime NOT NULL,\n  `moderation_status` varchar(8) NOT NULL,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`partner_id`) REFERENCES `partners` (`id`)\n);\nCREATE TABLE `project_topic` (\n  `topic_id` int NOT NULL,\n  `topic_name` varchar(45) NOT NULL,\n  `topic_active` tinyint(1) NOT NULL,\n  PRIMARY KEY (`topic_id`)\n);\nCREATE TABLE `projects` (\n  `project_id` int NOT NULL,\n  `internal_id` char(26),\n  `project_owner_user_id` int NOT NULL,\n  `project_mentor_user_id` int,\n  `project_mentor_project_id` int,\n  `project_name` varchar(255),\n  `project_name_slug` varchar(255),\n  `project_desc` text,\n  `project_active` tinyint(1) NOT NULL,\n  `project_visible` tinyint(1) NOT NULL,\n  `project_type` varchar(45),\n  `project_card_editable` tinyint(1) NOT NULL,\n  `project_created_at` datetime NOT NULL,\n  `project_blocked_at` datetime,\n  `project_blocked_by` int,\n  `project_completed` tinyint(1) NOT NULL,\n  `project_completed_at` datetime,\n  `project_deadline` date,\n  `project_deadline_prolonged` tinyint(1) NOT NULL,\n  `project_started_at` datetime,\n  `project_points` float NOT NULL,\n  `project_invitation_key` varchar(45) NOT NULL,\n  `team_image` varchar(255),\n  `logo_image` int,\n  `project_partner_user_id` int,\n  `project_competition` tinyint(1) NOT NULL,\n  `project_topic` int,\n  `project_format` int,\n  `project_recruit` tinyint(1) NOT NULL,\n  `project_stared` tinyint(1) NOT NULL,\n  `project_can_join_stage` tinyint(1) NOT NULL,\n  `project_can_join_members` tinyint(1) NOT NULL,\n  `project_updated_at` datetime,\n  `school_id` int,\n  `project_edition` varchar(40),\n  `mentor` varchar(256),\n  `g_normalized_name` varchar(255),\n  PRIMARY KEY (`project_id`),\n  FOREIGN KEY (`project_type`) REFERENCES `course_base_type` (`base_type_name`),\n  FOREIGN KEY (`project_mentor_project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`project_owner_user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`project_blocked_by`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`project_mentor_user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`project_partner_user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`logo_image`) REFERENCES `files` (`file_id`),\n  FOREIGN KEY (`project_topic`) REFERENCES `project_topic` (`topic_id`),\n  FOREIGN KEY (`project_format`) REFERENCES `project_format` (`format_id`),\n  FOREIGN KEY (`school_id`) REFERENCES `schools` (`school_id`)\n);\nCREATE TABLE `projects_files` (\n  `file_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `file_type` varchar(255) NOT NULL,\n  FOREIGN KEY (`file_id`) REFERENCES `files` (`file_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`)\n);\nCREATE TABLE `projects_history` (\n  `project_id` int NOT NULL,\n  `project_original_id` bigint NOT NULL,\n  `project_name` varchar(255) NOT NULL,\n  `project_edition` varchar(255) NOT NULL,\n  `project_format` varchar(255) NOT NULL,\n  `project_topic` varchar(255) NOT NULL,\n  `project_active` tinyint(1) NOT NULL,\n  `project_visible` tinyint(1) NOT NULL,\n  `project_logo_file_id` int,\n  `project_wolf` int NOT NULL,\n  `project_city` varchar(255) NOT NULL,\n  `project_www` varchar(512) NOT NULL,\n  `project_context_id` varchar(40),\n  `project_desc` text,\n  PRIMARY KEY (`project_id`),\n  FOREIGN KEY (`project_logo_file_id`) REFERENCES `files` (`file_id`)\n);\nCREATE TABLE `projects_history_members` (\n  `member_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `member_active` tinyint(1) NOT NULL,\n  `user_id` int NOT NULL,\n  PRIMARY KEY (`member_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects_history` (`project_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `projects_keepers` (\n  `id` int NOT NULL,\n  `teacher_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `created_at` datetime NOT NULL,\n  `moderation_status` varchar(8) NOT NULL,\n  `last_updated_at` datetime,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`teacher_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`)\n);\nCREATE TABLE `projects_members_points` (\n  `point_id` int NOT NULL,\n  `point_value` float NOT NULL,\n  `point_created_at` datetime NOT NULL,\n  `user_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `stage_id` int NOT NULL,\n  PRIMARY KEY (`point_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`stage_id`) REFERENCES `course_stage` (`stage_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `projects_prizes` (\n  `project_prize_id` int NOT NULL,\n  `project_prize_created_at` datetime NOT NULL,\n  `project_id` int NOT NULL,\n  `prize_id` int NOT NULL,\n  PRIMARY KEY (`project_prize_id`),\n  FOREIGN KEY (`prize_id`) REFERENCES `prizes` (`prize_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`)\n);\nCREATE TABLE `projects_requests` (\n  `request_id` int NOT NULL,\n  `request_inviting_user_id` int,\n  `request_invited_user_id` int,\n  `project_id` int,\n  `request_created_at` datetime NOT NULL,\n  `request_needs_owner_confirmation` tinyint(1) NOT NULL,\n  `request_owner_confirmed` tinyint(1),\n  `request_needs_invited_confirmation` tinyint(1) NOT NULL,\n  `request_invited_confirmed` tinyint(1),\n  `request_owner_answered_at` datetime,\n  `request_invited_answered_at` datetime,\n  `request_active` tinyint(1) NOT NULL,\n  `request_course_id` int,\n  PRIMARY KEY (`request_id`),\n  FOREIGN KEY (`request_course_id`) REFERENCES `course` (`course_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`request_inviting_user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`request_invited_user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `projects_stage` (\n  `project_stage_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `stage_id` int NOT NULL,\n  `stage_created_at` datetime NOT NULL,\n  `stage_current` tinyint(1) NOT NULL,\n  `stage_status` varchar(45) NOT NULL,\n  `stage_created_by` int,\n  `stage_creator_role` varchar(10),\n  PRIMARY KEY (`project_stage_id`),\n  FOREIGN KEY (`stage_id`) REFERENCES `course_stage` (`stage_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`stage_created_by`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `questions` (\n  `question_id` int NOT NULL,\n  `stage_id` int NOT NULL,\n  `course_id` int NOT NULL,\n  `question_text` varchar(510) NOT NULL,\n  `question_type` varchar(45) NOT NULL,\n  `question_active` tinyint(1) NOT NULL,\n  PRIMARY KEY (`question_id`),\n  FOREIGN KEY (`stage_id`, `course_id`) REFERENCES `course_stage` (`stage_id`, `course_id`)\n);\nCREATE TABLE `questions_answers` (\n  `answer_id` int NOT NULL,\n  `question_id` int NOT NULL,\n  `answer_text` varchar(512) NOT NULL,\n  `answer_order` tinyint NOT NULL,\n  `answer_valid` tinyint(1) NOT NULL,\n  PRIMARY KEY (`answer_id`),\n  FOREIGN KEY (`question_id`) REFERENCES `questions` (`question_id`)\n);\nCREATE TABLE `quiz` (\n  `quiz_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `project_id` int,\n  `stage_id` int NOT NULL,\n  `course_id` int NOT NULL,\n  `quiz_created_at` datetime NOT NULL,\n  `quiz_result` int,\n  `quiz_taken_on` datetime,\n  `quiz_passed` tinyint(1),\n  PRIMARY KEY (`quiz_id`),\n  FOREIGN KEY (`stage_id`, `course_id`) REFERENCES `course_stage` (`stage_id`, `course_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `quiz_answers` (\n  `quiz_answer_id` int NOT NULL,\n  `answer_id` int,\n  `quiz_id` int NOT NULL,\n  `question_id` int NOT NULL,\n  `answers_order` varchar(255),\n  PRIMARY KEY (`quiz_answer_id`),\n  FOREIGN KEY (`question_id`) REFERENCES `questions` (`question_id`),\n  FOREIGN KEY (`answer_id`) REFERENCES `questions_answers` (`answer_id`),\n  FOREIGN KEY (`quiz_id`) REFERENCES `quiz` (`quiz_id`)\n);\nCREATE TABLE `reason_unsubscribe` (\n  `identity` int NOT NULL,\n  `user_id` int NOT NULL,\n  `reason` text NOT NULL,\n  `message_type` varchar(128) NOT NULL,\n  `unsubscribe_date` date NOT NULL,\n  `communication_history_id` int,\n  PRIMARY KEY (`identity`)\n);\nCREATE TABLE `registration_discount_changes` (\n  `registration_discount_change_id` int NOT NULL,\n  `valid_from` datetime NOT NULL,\n  `valid_till` datetime NOT NULL,\n  `discount_amount` int NOT NULL,\n  `registering_user_text` varchar(128) NOT NULL,\n  `inviting_user_text` varchar(128) NOT NULL,\n  `wallet_hello_text` varchar(128) NOT NULL,\n  `wallet_body_text` text NOT NULL,\n  `wallet_bottom_text` text NOT NULL,\n  `wallet_avatar_file_id` int,\n  PRIMARY KEY (`registration_discount_change_id`),\n  FOREIGN KEY (`wallet_avatar_file_id`) REFERENCES `files` (`file_id`)\n);\nCREATE TABLE `removes` (\n  `remove_id` int NOT NULL,\n  `remove_reason` text NOT NULL,\n  `remove_created_at` datetime NOT NULL,\n  `remove_active` tinyint(1) NOT NULL,\n  `remove_answered_at` datetime,\n  `remove_user_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `removing_user_id` int NOT NULL,\n  `remove_answer` tinyint(1),\n  `current_mentor_user_id` int,\n  `current_stage_id` int,\n  `course_id` int,\n  `include_in_mentor_stats` tinyint(1) NOT NULL,\n  PRIMARY KEY (`remove_id`),\n  FOREIGN KEY (`course_id`) REFERENCES `course` (`course_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`current_stage_id`) REFERENCES `course_stage` (`stage_id`),\n  FOREIGN KEY (`remove_user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`removing_user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`current_mentor_user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `resignations` (\n  `resignation_id` int NOT NULL,\n  `resignation_created_at` datetime NOT NULL,\n  `resignation_reason` text NOT NULL,\n  `project_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `new_owner_id` int,\n  `resignation_answered_at` datetime,\n  `resignation_active` tinyint(1) NOT NULL,\n  `resignation_answer` tinyint(1),\n  `current_mentor_user_id` int,\n  `current_stage_id` int NOT NULL,\n  `include_in_mentor_stats` tinyint(1) NOT NULL,\n  PRIMARY KEY (`resignation_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`current_stage_id`) REFERENCES `course_stage` (`stage_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`new_owner_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`current_mentor_user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `school_subjects` (\n  `id` int NOT NULL,\n  `name` varchar(255) NOT NULL,\n  `position` int NOT NULL,\n  PRIMARY KEY (`id`)\n);\nCREATE TABLE `schools` (\n  `school_id` int NOT NULL,\n  `school_name` varchar(255) NOT NULL,\n  `school_lat` varchar(255),\n  `school_lng` varchar(255),\n  `school_active` tinyint(1) NOT NULL,\n  `school_address` varchar(255),\n  `school_street` varchar(255),\n  `school_apt_no` varchar(255),\n  `school_postal_code` varchar(255),\n  `school_phone` varchar(255),\n  `school_www` varchar(255),\n  `school_city` varchar(255) NOT NULL,\n  `school_patron` varchar(255),\n  `school_ext_id` varchar(255),\n  `school_voivodeship_code` varchar(255) NOT NULL,\n  `school_commune_code` varchar(255),\n  `school_district_code` varchar(255),\n  `school_address_for_google` varchar(255),\n  `school_type_code` varchar(45),\n  `school_complexity_code` varchar(45),\n  `school_age_class_code` varchar(45),\n  `school_fax` varchar(255),\n  `school_post` varchar(45),\n  `school_audience_code` varchar(45),\n  `school_students_code` varchar(45),\n  `school_speciality_code` varchar(45),\n  `school_level` varchar(255),\n  `school_mentor_type` varchar(256),\n  `school_rspo` int,\n  `school_flat_no` varchar(45),\n  `school_email` varchar(255),\n  `school_audience` varchar(255),\n  `school_principal` varchar(255),\n  `school_managing_entity` varchar(255),\n  `school_complex` varchar(255),\n  `school_students_count` int,\n  `school_students_count_2018` int,\n  `type_for_analytics` varchar(30) NOT NULL,\n  PRIMARY KEY (`school_id`),\n  FOREIGN KEY (`school_voivodeship_code`) REFERENCES `voivodeships` (`voivodeship_id`)\n);\nCREATE TABLE `schools_ambassadors_stats` (\n  `school_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `guests_count` int NOT NULL,\n  PRIMARY KEY (`school_id`,`project_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`school_id`) REFERENCES `schools` (`school_id`)\n);\nCREATE TABLE `session` (\n  `id` char(32) NOT NULL,\n  `modified` int,\n  `lifetime` int,\n  `data` text,\n  PRIMARY KEY (`id`)\n);\nCREATE TABLE `shortener_links` (\n  `id` int NOT NULL,\n  `short_link` varchar(50) NOT NULL,\n  `url` varchar(2500) NOT NULL,\n  `visit_counter` bigint NOT NULL,\n  `created_at` datetime NOT NULL,\n  `created_by` int NOT NULL,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`created_by`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `stage_notes` (\n  `project_stage_id` int NOT NULL,\n  `note` varchar(1000) NOT NULL,\n  PRIMARY KEY (`project_stage_id`),\n  FOREIGN KEY (`project_stage_id`) REFERENCES `projects_stage` (`project_stage_id`)\n);\nCREATE TABLE `system_notifications` (\n  `notification_id` int NOT NULL,\n  `project_id` int,\n  `user_id` int,\n  `notification_event` varchar(255) NOT NULL,\n  `notification_created_at` datetime NOT NULL,\n  `notification_data_hash` varchar(255),\n  `notification_sent` tinyint NOT NULL,\n  PRIMARY KEY (`notification_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `teachers` (\n  `id` int NOT NULL,\n  `internal_id` char(26) NOT NULL,\n  `business_economy_teacher` tinyint(1),\n  `subject_taught` varchar(120),\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `teachers_e_learnings` (\n  `id` int NOT NULL,\n  `teacher_id` int NOT NULL,\n  `e_learning_id` int NOT NULL,\n  `completed_at` datetime,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`teacher_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`e_learning_id`) REFERENCES `e_learnings` (`id`)\n);\nCREATE TABLE `teachers_participating_events` (\n  `id` int NOT NULL,\n  `teacher_id` int NOT NULL,\n  `event_id` int NOT NULL,\n  `created_at` datetime NOT NULL,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`teacher_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `teachers_school_subjects` (\n  `id` int NOT NULL,\n  `teacher_id` int NOT NULL,\n  `school_subject_id` int NOT NULL,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`teacher_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`school_subject_id`) REFERENCES `school_subjects` (`id`)\n);\nCREATE TABLE `teachers_schools` (\n  `id` int NOT NULL,\n  `teacher_id` int NOT NULL,\n  `school_id` int NOT NULL,\n  `created_at` datetime NOT NULL,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`teacher_id`) REFERENCES `users` (`user_id`),\n  FOREIGN KEY (`school_id`) REFERENCES `schools` (`school_id`)\n);\nCREATE TABLE `teams` (\n  `id` int NOT NULL,\n  `header` varchar(40) NOT NULL,\n  `icon` varchar(50) NOT NULL,\n  `description` varchar(600) NOT NULL,\n  `members` json NOT NULL,\n  `link` varchar(300) NOT NULL,\n  `link_text` varchar(100) NOT NULL,\n  PRIMARY KEY (`id`)\n);\nCREATE TABLE `tokens` (\n  `token_id` int NOT NULL,\n  `project_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `token_hash` varchar(255) NOT NULL,\n  `token_active` tinyint NOT NULL,\n  `token_created_at` datetime NOT NULL,\n  `token_used_at` datetime,\n  PRIMARY KEY (`token_id`),\n  FOREIGN KEY (`project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `trained_teachers` (\n  `trained_teachers_id` int NOT NULL,\n  `trained_teachers_email` varchar(255) NOT NULL,\n  `trained_teachers_created_at` datetime NOT NULL,\n  PRIMARY KEY (`trained_teachers_id`)\n);\nCREATE TABLE `translations` (\n  `identity` int NOT NULL,\n  `title` varchar(255) NOT NULL,\n  `text` text NOT NULL,\n  `label` varchar(64) NOT NULL,\n  PRIMARY KEY (`identity`)\n);\nCREATE TABLE `user_news` (\n  `news_id` int NOT NULL,\n  `user_id` int,\n  `for_logged_users` tinyint(1),\n  FOREIGN KEY (`news_id`) REFERENCES `news` (`news_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `user_partners` (\n  `id` int NOT NULL,\n  `user_id` int,\n  `partner_id` varchar(255),\n  `active` tinyint(1),\n  `created_at` datetime NOT NULL,\n  `updated_at` datetime NOT NULL,\n  PRIMARY KEY (`id`)\n);\nCREATE TABLE `user_sso` (\n  `id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `provider` varchar(120) NOT NULL,\n  `token` varchar(255) NOT NULL,\n  `created_at` datetime NOT NULL,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `user_tokens` (\n  `id` int NOT NULL,\n  `token` varchar(36),\n  `purpose` varchar(50) NOT NULL,\n  `user_id` int NOT NULL,\n  `created_at` datetime NOT NULL,\n  `used_at` datetime,\n  PRIMARY KEY (`id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `users` (\n  `user_id` int NOT NULL,\n  `user_id_fb` varchar(255),\n  `user_name` varchar(255) NOT NULL,\n  `user_surname` varchar(255) NOT NULL,\n  `user_email` varchar(255),\n  `user_pass_hash` varchar(255),\n  `user_fb_token` varchar(255),\n  `user_city` varchar(255),\n  `user_phone_no` varchar(9),\n  `user_accept_1` tinyint(1) NOT NULL,\n  `user_accept_2` tinyint(1) NOT NULL,\n  `user_accept_3` tinyint(1) NOT NULL,\n  `user_accept_4` tinyint(1) NOT NULL,\n  `user_accept_5` tinyint(1) NOT NULL,\n  `user_active` tinyint(1) NOT NULL,\n  `user_created_at` datetime NOT NULL,\n  `user_desc` text,\n  `user_avatar_file_id` int,\n  `user_school_id` int,\n  `user_registered_at` datetime,\n  `user_register_token` varchar(255),\n  `user_register_mail_sent_at` datetime,\n  `user_invited_project_id` int,\n  `user_invited_token` varchar(255),\n  `user_remind_token` varchar(64),\n  `user_remind_token_created_at` datetime,\n  `user_roles` json NOT NULL,\n  `user_is_moderator` tinyint(1) NOT NULL,\n  `user_last_login_at` datetime,\n  `user_seen_tutorials` varchar(1024),\n  `user_mailing` tinyint(1) NOT NULL,\n  `user_recruit` tinyint(1) NOT NULL,\n  `user_psid_fb` varchar(32),\n  `user_default_communication_channel` json,\n  `user_messenger_nick` varchar(32),\n  `user_virtual_money` int NOT NULL,\n  `user_birthday` date,\n  `user_visible` tinyint(1) NOT NULL,\n  `user_popup_viewed` json,\n  `user_temporary_email` varchar(255),\n  `g_surname_name` varchar(511),\n  `g_order_low_priority` int,\n  `g_name_surname` varchar(511),\n  `g_is_activated_user` tinyint(1),\n  `g_is_teacher` tinyint(1) NOT NULL,\n  `school_subjects_updated_at` datetime,\n  PRIMARY KEY (`user_id`),\n  FOREIGN KEY (`user_avatar_file_id`) REFERENCES `files` (`file_id`),\n  FOREIGN KEY (`user_invited_project_id`) REFERENCES `projects` (`project_id`),\n  FOREIGN KEY (`user_school_id`) REFERENCES `schools` (`school_id`)\n);\nCREATE TABLE `users_certificates` (\n  `user_certificate_id` int NOT NULL,\n  `user_id` int NOT NULL,\n  `certificate_id` varchar(255) NOT NULL,\n  `certificate_granted_at` datetime NOT NULL,\n  `certificate_active` tinyint(1) NOT NULL,\n  `certificate_edition` varchar(255) NOT NULL,\n  `certificate_first_generate_at` datetime,\n  `certificate_user_name` varchar(255),\n  `certificate_user_surname` varchar(255),\n  PRIMARY KEY (`user_certificate_id`),\n  FOREIGN KEY (`certificate_id`) REFERENCES `certificates` (`certificate_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `users_history_prizes` (\n  `history_id` int NOT NULL,\n  `user_id` int,\n  `user_prize_desc` varchar(255) NOT NULL,\n  `user_prize_edition` varchar(255) NOT NULL,\n  `user_prize_level` varchar(255) NOT NULL,\n  `user_prize_level_int` int NOT NULL,\n  `user_experience_desc` varchar(255),\n  PRIMARY KEY (`history_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `virtual_money_history` (\n  `history_id` int NOT NULL,\n  `virtual_money_amount` int NOT NULL,\n  `user_id` int NOT NULL,\n  `history_time` datetime NOT NULL,\n  `history_description` varchar(255) NOT NULL,\n  PRIMARY KEY (`history_id`),\n  FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n);\nCREATE TABLE `voivodeships` (\n  `voivodeship_id` varchar(5) NOT NULL,\n  `voivodeship_name` varchar(128) NOT NULL,\n  PRIMARY KEY (`voivodeship_id`)\n);\nCREATE TABLE `work_industries` (\n  `industry_id` int NOT NULL,\n  `industry_name` varchar(255),\n  PRIMARY KEY (`industry_id`)\n);\n\n</DDL>\n\nBased on the schema above, write a single SQL query that satisfies the user's requirements.\n\nHard constraints:\n- Use valid MySQL 5.7 syntax only.\n- Use only tables and columns explicitly present in the DDL. Do not invent schema elements.\n- Derive joins only from the schema and the requirement. Do not assume undocumented relationships or hidden business logic.\n- Be careful: some column names may be misleading, so do not rely on names alone when the schema structure suggests a different interpretation.\n- The query must be business-correct, not just syntactically valid, and must return the requested entities, metrics, and level of aggregation.\n\nQuality requirements:\n- Avoid incorrect duplicates caused by joins, accidental Cartesian products, and invalid aggregation.\n- Use filtering, grouping, ordering, and subqueries only when required by the task.\n- Do not add output columns that are not needed to answer the request.\n- Prefer the simplest correct query.\n\nCorrections:\n- Database error messages and business feedback mean that the previous query did not return the intended result. Use them to identify and correct errors or missing requirements in the query.\n- For an execution error, identify its cause using the error message and the DDL (e.g., verify table, column, and alias names), then correct the query.\n- For business feedback, incorporate it into the query.\n- Keep all previously correct conditions, joins, and aggregations unless the feedback explicitly changes them.\n- Never repeat any previous query unchanged.\n\nResponse format:\nFirst, briefly analyze the DDL to identify the relevant tables, joins, filters, and aggregations.\nThen provide exactly one query inside a markdown block, with no text after it:\n```sql\nSELECT ...\n```",
+  "dialect": "mysql",
+  "task_hash": "fc840671d2731f15303b7a1f86274c9f59fbcf97166408337519d83161c8657d",
+  "expected_results": [
+    {
+      "path": "harness/tasks_results/9.csv",
+      "sha256": "429a2790c12c1e3082e9b4ba3516a0a7854ad7789abbc8b353b7fe30aacad1d6"
+    }
+  ],
+  "database_config": {
+    "dialect": "mysql",
+    "statement_timeout_ms": 30000,
+    "fetch_wall_seconds": 120,
+    "preview_rows": 20,
+    "max_result_rows": 1000000,
+    "max_result_bytes": 100000000
+  },
+  "manual_db": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Calculate the sum of project metrics (beneficiary count, budget, media results, and social media reach) for completed, active projects of type 'project', grouped by the voivodeship of each project's school."
+    },
+    {
+      "role": "assistant",
+      "content": "To calculate the sums of the project metrics grouped by the voivodeship of each project's school, we:\n- Join `projects` with `project_data` on `project_id`.\n- Join `schools` on `school_id` and `voivodeships` on `school_voivodeship_code = voivodeship_id`.\n- Filter for completed (`project_completed = 1`), active (`project_active = 1`), and type `'project'` (`project_type = 'project'`).\n- Group by the voivodeship and compute the `SUM` for each requested metric: beneficiaries (`project_beneficiary`), budget (`project_budget`), media results (`project_media_articles_execution`), and social media reach (`project_communication_reach`).\n\n```sql\nSELECT \n    v.voivodeship_name,\n    SUM(pd.project_beneficiary) AS total_beneficiaries,\n    SUM(pd.project_budget) AS total_budget,\n    SUM(pd.project_media_articles_execution) AS total_media_results,\n    SUM(pd.project_communication_reach) AS total_social_media_reach\nFROM projects p\nJOIN project_data pd ON p.project_id = pd.project_id\nJOIN schools s ON p.school_id = s.school_id\nJOIN voivodeships v ON s.school_voivodeship_code = v.voivodeship_id\nWHERE p.project_completed = 1\n  AND p.project_active = 1\n  AND p.project_type = 'project'\nGROUP BY v.voivodeship_id, v.voivodeship_name;\n```",
+      "native": {
+        "parts": [
+          {
+            "text": "To calculate the sums of the project metrics grouped by the voivodeship of each project's school, we:\n- Join `projects` with `project_data` on `project_id`.\n- Join `schools` on `school_id` and `voivodeships` on `school_voivodeship_code = voivodeship_id`.\n- Filter for completed (`project_completed = 1`), active (`project_active = 1`), and type `'project'` (`project_type = 'project'`).\n- Group by the voivodeship and compute the `SUM` for each requested metric: beneficiaries (`project_beneficiary`), budget (`project_budget`), media results (`project_media_articles_execution`), and social media reach (`project_communication_reach`).\n\n```sql\nSELECT \n    v.voivodeship_name,\n    SUM(pd.project_beneficiary) AS total_beneficiaries,\n    SUM(pd.project_budget) AS total_budget,\n    SUM(pd.project_media_articles_execution) AS total_media_results,\n    SUM(pd.project_communication_reach) AS total_social_media_reach\nFROM projects p\nJOIN project_data pd ON p.project_id = pd.project_id\nJOIN schools s ON p.school_id = s.school_id\nJOIN voivodeships v ON s.school_voivodeship_code = v.voivodeship_id\nWHERE p.project_completed = 1\n  AND p.project_active = 1\n  AND p.project_type = 'project'\nGROUP BY v.voivodeship_id, v.voivodeship_name;\n```",
+            "thought_signature": "ErEzCq4zAWkUfRPy1gwWE-fsxEJuCHpZ8WeQpXGdd6LoYYnge25h4vNf1pQ0gtI-fG3A1HYQrZ0a18iOZM7Yi4sux5_hgULSp249Bgzz0qqKyxIVlMk2jCZvl3hckPWvzz1BullZEuzupUDHm6LCE_tqvYTUpWIjdgLZOnm2REV8ltcsj_kIRHJwEHI_9NjVl41LuNmgRs4FWSX1nc0J4JIpGTuzgWp73ZCjdaNguktAqS_8uL_X6XmJgwKwnL-KAB55faIgWiwEaIlhGbV-S_WfOVnmEYAsi3TyK79xTmB1jNFHMImNWuVkviiT372z7-zjaVX2CNge9UxYhpPVb0d3fJKxotnCl8A8yAx9Z9Z1O1Xza03--vfIKMvJmNBaIV1tcctSfiwm6AVeXZjBxZwn02YQwD3xokiWYBcIBi_zw6eso9cM4wL08hxrrR6EntawZBfRAYvjyDsMPS5wrcOwuO2Nk-4okKEyJSqaI-ZWbIbtwYALUdb8I98qEq4FqpHPnpXrMcsX0mIjHaFT1QJDCB8DxKDeBpFTRt-CNm35XsuNMKmcdOXtD6KJAS153qp-2l1xJUZcwP5ygpQ3oY4IhihHvoEuhRgPf43xGivQXy2tyNzA8omTFisl8NdzZK9kla5__9cTAeeolbnJhdkEHvavhw67OCvsvVJWFwR20Qcu7boP8zU4yPiVbJDYEDFJxCaqJ5YG_5veJTzb2DUDreH3Zn9bplxjN9_6k-5ZYD0ZMyzcxpNFQfAi7pydtpPAYWbzd2o11kGAO6G-XrebUm3zm3rXOF0zNhiQnUk6a0Bsa0-bwSeWZzTDDDPT4dDlzlnK5mOeDs0gStSb6sPwh3jN37k2GH-nK0D1q3cAieNOUk17YkmWYSiJAwEHUWzkabzdouSeaaGLkmRFAYReMW9IImXkrofhsa8jMrDYcbbS_6GY28iNzaZ8Zv-ITp_tW02-1x44lICrH_y8x5tZnyisgzF5a_8ImdDZOPnoem7dnJxnviJ0daz3CoPgcYugaPnkAfIwixjf214_RDhblaIbWEsGxf6Rp-D-7BF3r4ve0qxL-8WBt07bzioMA7K1g1v2Oui8BSqSKA61fD26XDL_kP_FiHhkwnxgoNxEGC3U6NlMYmi835v5vnc2oozMiXg8PygWf3FkaS0gLDlFdai4OQX2L9mw7tIU71WMY0iJ0kqtim1YMqUCBRhrj2dUB0V1RGNiezew7RNVSXCJa09ZWFbuTSxNlhFtBIEhzVQ4IYCx5XHG3XcAnAAEBbrrJPj4pN1oj9sKyKOJ0ZzwavTb70FBCBSA7v_3qzQfpEKmH5ug86TcRtmbQ2jJNsT88TH16tfsEED3LFkyIDFuU8SJkv1ykAE2o23p7p7kE19tuFL6T1x-0itmoykzzjf176SHcJeH_SxHwUM8_AJB_PryJ5v7cnqhyhPmQV2vv_XmrNR_N29sJrzwC6HsYl8fPx-jhmYiLA_mtb_VZ4UOkuTUy1qqpmFon8kD7sFW_rTy9INzOnufP7-fV3xowXVMYJwyOCM50bu1QUCCQpl2JBaDE-bx52gx0JGkIhd0A-IY-4sMXq7B3AQaADjpDUpsIq7oPcTIZZWQ4Xvm4FRbYz9rnE_IQLwznJhG1wQNJistjc7IZ8VOUnynSaeFT4tGwzTCv0bCsjRg3irReHwSN7VG3BA6EzFdp3zLtDmg16_bu6bJ0t7JSRWzL8fX5yp31s0WmeKVTil_RkWH_gNPkUDsCj20yl1iziyYF2RR_fEi6ojr1lUAdakBSj1V5oulTG7d7f50FDKC05uhLtILwqUyJVj0QM9IL-v9BOGSBDQAHXu1GFZf985HKyZh13ZQiUCjeklHCwGoyz2SiJOxPQDZFZUKQ8J8uIEE3R0iKMjUsbaP3WfGZpsL2xnFCxpq4rnl_ST3OJex1z1CEWCBvyMwtSySQXGsQyfp6yp--9SZ1Vh0D8LAPKfKoXu7zEoYw30hqq4sjX-cBQ6HnpImd_blFU1u_78TgB7f6JbfYNbC33qIyA0WcoRBVtDefbr2fxasmWi9SkintVOY4rSN6m19Cv4gPPIff4BXI2F6hhBVP5ZQ197mdclp8o7jiZC2cyFOmTGxAZGY1J0XpRWC1FNfLSQ0n-kSGmB2qqg6jVeqaB1qb8FWbsBvfPogoqS8qwpxgDKLPKzcrnFtOiAeudhm6C5gB67lT7w38Id89RKaxkAEMD9P4gOcYBl3XAF5rvJvMix7nS6udja_hKX00Z043qWOMj2SgyOcYQuMRP71mA4HLP_DSpyHEj7TREPXc6g_3E02GGajhjRl4E6OMqYNgt55Is_hKsTpQxBWXEzBVDBzUCL5dqjZ1Q90pW6oNEi_NjxLBXTC2yYvIWkb6KQYSZ5OvcQVGZQS6HKJuBH9iaMUMh9E6E5PBSwv31791rR70gf9MVshUtXn9n25FLbHvIfSBKsB6rE-kMfBJncLpiqeYSRDUTFqgbKuwWa8fNJu_0_LpStc_AHQAJ81KHtVP7vcIozt-B7uN6Kzl0-yoxJbUaM8MmauqPR_aesnqZpoJRwgnUWZutuW5FcradMhx4zz_69ugomY1x5EPXsFKkqCUI4xkXqJqsoR8KwXVa-HpuiCGs5E577ouq6NH6hCUH9haxJ9WqJP86zuxUPDgKL49624J39t9Z56i4Lk7RG502KOxXDPM9tA25_NHj7OBUEn-8XHqh3i2wA29UfNAk1yIv5N6LLMaj_U4LTFMP_EAom4BjaBYKnbjjRYe2FsZ2xhxor3PiVVUS5lnAP78bFd5Sm4CNpDMAgRbXE98Ah8lHlwKPSo57ydTDBavgoZx2MxlK3wo0s0Wf0vOTojkI7LWuNBHTaahvqYzWgMHetoTfkGfvdO4SQHHXdFvzq282JsJPGRC-tJUqeIXMnv5Cv6rAsfdAuHQyZ8GvRAXhAeYvFzfU9LQjlYwPjtVOZ_zHkDcxeDlVzbLW2sAuVZ2D5l-NzCl3XQh0YQmPomYV0ZxeY2EVFwNq0-2mviUFKCX0G2uhw5Sq07fzYeGEmtnQgRzDgSsvuNZ70cyG8xyX-iUGEgirZ6dZkm60pojHxJneidBjjfoJbUejZgJS4h8LU706BXBHJ9gAP2A1Z-cpbj8QZ9qEkquAkNdNrSTUVbMIPObeHEOt2lVmF0DJFbqsx7XeZXfm8BsKU7q7G1ygJJYn3S19OgEiZBUFO33ui8N33dG6yarO-4opdCMoYbvPbBNcAG5AR4omEVKR-QIpXYWRbro8pRvrA8FCLE7dvfH5spXC14BCCay01hvxh-ob-Uf9m4_H71uATHvIHMRYvq_5QyQh19-8vF6scEzglekR0yOnRuW0KFfGNgds3FA9-bnarXVRBUDSd_CqjP6EugZ7zB6YNG2suezERHylZvFao90mVDa4T6F56tX_Eq17dwEYsCxk-PRCXIm9BNmtJZv8arbcwcyof4ytJN8TMdSKQX6CHEaIlZL949xBIgMOuQtDVGuCiMYSq6h7DiVsxcE7_aBFcR-qL3y3S6eAF7yZcNReHHn0Grzvp2LLf7n2guxE6hI741i8VM_baxzNLy0y9G28P0-z5oz8_yVBhBTR4tenwdm3-rDcp3_DSFAyUptZ9DpCV-DwteYXn3GfjAuz6AE-d3QUd5ZrurNTuHzaRd3NQBjaqjjX06xt7JBKRAD7yvVVxq5JVfwa_rzjslaU7REclnwjMEHCKI2RH4BeShEk7JhwsPT-LzAwk9EYtE68k4ZciLb-xXZaBc7A_hSNdSKzF71enmZ9zURtmjdydisSBO1R5TuPgOOIiQp6VRHtiwFxUi0oQjD2XtS0PLwR2TWKQ0w1B1KuDrD34PqpKY20JNf70IymlD2tZos3qieQA1nLQCYvHQeE9qwIcVZE2WeM3PhlcxeQt8nrUqFezMaSEFLW_HNNymHUhOXkfOMwfI42eDXdB_mzyZ9L8UzfzTRDX5BRj7KGXzmHG55d35bbAq6ZMMA-03EgU2qZgacYK-wPJAWUJL7s9kOimqhm8u7myc3dUkZi3AiKmmf6Z3O1rkdQHJLJTzwtk5UCKKVzDm2tZnyj0DL5JZ2IUgEE9s9OrTil2Ha3AVOSbgo2i0Ylj7h2P2gZfBkqLQJnFkll1peemZ___02P3uTDRo6KukwuEkIk9zDeWjGP_NkgZULYo-jmvPJv-pjTzFToGh6rwCuWxjOc-C-a7hOzbuB2VW7MHRfNO80mGiqik0gzG7brJ9-Z48wXretpd5P_bzjVS1v092a8lGOZFJwyc7jTGFAQZVMAK80hSBMjZEPdHLB9M9ADz7B5FPgk1fnl3rlEQB52S8ts79Kfjv9txpZaqT7XaQykY6IqNKucbzTnnffbUAalJYrsVHPC3FuwoIh4MVIMFeMbOmLovPMDRLFaYN3cztWzaXlF3eQUXW7rbexcJ0LUysnCP2f0Iaoue14plNPpV1JVFz6kdfzs-pfw4UtWbv8wYITwitHtnGWAql1BHc1_oubMlA-vagD2gIbGbCZNhnVtkCXkFPUsJ3uZn1XPPGTHUnBdq5miAnSJOYs3U5uPBBlEGUUqLL_m6Wl_7Sn1u8RcDZ0_D0PPHHIw5znakk19HzgciPeOKEAcQiX8y6KZ0A0Jp1ofQ2fcQr-O3wGU1WcwN3Ej9XInuMaYejCvuK3jX4aHC3pqtC2CzdK1S1dSaAel3LSdgpJ8qLhjKTbKz-NMw_b9WUuXKzyvchqSVxvhcApsKHETcGM1VNiShpPn4BtbzUK-GNUNp5d9Fw3dL7wYn3P5gegt-81nnAj6Ywj6cBkBbtFn1sAEuM72uK4S8JcRvTbT2gtlMsveTndhlGMjMf34MNj0bDN3z3qoCqkZWSHKgy5Zt-wsbk9ijmAlF3Dyu4NNL0T2i6nzSWa_HSGvhu5mY0_3tIqQpfVEGxzSbiZo2CNmWVp64YH_6Q3U_1Lb2RAL-zt6HpBEn0AIK0hXlenzD0fbdPoojZq5THBoDE5NSmB1jfjvoFo2TzfUSUh9toSNA34gwM1E59jSKlIP7TkRdcz340FZDnriOJgsleEx5vKxtB_in_B2I5DAGFzbrzR15H1H3V9hxUHR_-iqlhbZ0aJZXLbdqv-vIdaIYshIDSfj9KBT14EFrSdxmUIReJmWFN9D0BpftxJWdmVXH4LUOFQp5qqkvTvGERWYKbHOWnQxsEMjlZVbfRsy9m6PDXga4W2fwSFChEqHaKGkZx5lh6P0j4nknkq56uJjufI4pdjJWopKNrWif9n3otJ3PezpVx4RHX4DU-7A2Twob49A_1v5WsZ6pybv2T5bv7dvn3lIwZAkoVl1wRwoJ2nWD41e05yxXiezxQardj00ofHRqO5miOd9pq1gkQt5oc0LVNBqiobAHR-F4K56hxol2W_ElQGL0dnd1tYOwdI2bxste3YoKO6h7ZgCPbyqS4LCA3aAeDvFPZVguuEN0eNnIbPbPTmA2vlegxNxDeapTCNdKCTmMlzR-ldK2Yb1Yl3LdK_AIvuZGgfwcSYHOisUejGOmZhw_Nbte1efNuv6jPBGVVsQY7IpGWATYP9xHuS3pAMMUzhxDNg-mPDfXR-0IfzVMfVBSAnLb7OIoqECoIH1WHoMlHgwWEtNFkjV6Ola-oTwKH6LgQnVbhL6imLyD_J9mapmUerOHeDX-fHSJXuGuiPMYFN_kcAPgCJ3S7GE_RJ_eEz0mmbuouQ_gM7t8zHeOzYTUKg8qHMn8FPyUMy05-jou773KpXuOITufcAvyChO0_eVOQLFH_VLSCoExKya6Wqd3VrYp3Vfb8dkm3lLTFhwk6YJLcQmkO2ICZn0WA0hDkULhrsIHvsVhuPYsH5cJ_E87vCRoazrYiR5gZ1tMTjqOVyudT823vov8a1oiV1LaTGuOhxAbV8VrMujDzSGzP8Ue2GsBjP7Dj2KFRBqWwAy_BZgASdL8KsUuXJn4tpVmh66i-_eouHsYJYe0NfBnaT3oy-XE59Y7pdEYkiTvCXANo8oFq0tKz4494jDjZcrLVQgaN_OwqvsXVmEqZnwcKMTqKNsQu9YKg2H5ceIyheR7E5g7wzE8_dLMfEeXgO8U81R5h-d9EPJ-jgWbdVL2oBv-r3--iDB4NCia2w4qgMyqUEOBEH5pZBSf3eDVj5x6Iy-FjooHXI_7BVryXyZle5N8pucLKQV5O3jB789FkGUlyqVDoMgLIrGV6PYd8lTYfmGLHjo9nOhPUMDg9IDxat5_m-bjALzv2f8GjMXSv3LOFV6wvLE3rgYzv_wYf1ZyuZIDFp7zj7SchPwDn-0DaBIqNFgRw8iPGTRC1IiPQINyDAv1xBHhdUh8fbyIXbq6vMikRtXRLp8jVAoq3tOaVKrtBaMZoQW3Z1bJJnrqcDF0NYOtAoeVglIgnrBgATEb7UJTaJgCJGb_xPId8DMtI0_sNYIZpVpyZZVuCEYmzAwChHR5TOjJ3c-CBigovzAIWfKbW4B7M6977eu4wwzGVU60FQmhN02n6vqNvOXUmkfUnkUveuFOU65pZfqvZuXINpMLlJzKZhiNO-eHCWG3EWBgFKGPkLMGxKx19xtqYUCxH7i7nWum1S-1Meu7E_qAf83MEkPqz-WIu5suwLCwY-eF2InuVfHbHtEQc4r0uqmZbQ4ixroZTGyCODiPl5RrwDVSOjhVrYaTzM6uEl6stf7w-1XwvmlNak36J_ffDDMRTIFe9n4TR-h0neXpGdgrqWMusOso3Kd9_cUFJs2S-Bit28MCPsaQBuzTmddZcnPBF_8IwCpmKkguSgemiI6S1SkeClKyFroi92Tweuw9_lMFTk_kg8yY2NQfUiu-EYRKBL59c6lG5y1aYM9h2gWgg439ylPqrcxEQ9S5jgfR4Jhn-F0tJzrhxt1iqWeLVybKg9F-a4v0OXwK0RlPAj1PCBr0xYkortZ1CpMdin1vQlsiGazmMkBRRbfoaTpCsb09LASX0tsxJlpjQ1l38Y8apKBFq4UHn4Z3PciFWd_TMZFPiRJViarClZUVpnexre_moK22S_1k9XwrAxUyiQg3b75LlUtDnWUUgvtqd7b5unoBz6B87MV58OXMC2J6Eyn4qn5fgC7VsjDbuwmJD5ANiMuv8yHn7a3M46pBR2n33ocUB7l0P-trwXdJM2w22yY0KwqBZRZqLvqF8FOmP3gNTt6A-W0--smd7nwqpnFiGucgV23Td4KMfAY1ZdZ7Ds-opNPk3jq6Pyq49aTz0gzfRSSSpRZY99AzgJ36-CT-M2jwAtljEud2ouWqOjhBbmN7HVbLNagOAy9EemLws2lfMePDXn_nSV0AILgvcCe1eQ11_ynS18Kxo4-r_kpCgrd9MDqj6RFrtEQUAA2iog2vbQ3_tL05rhcGJFYZTBvfGonMv6QEue32kaFE5RL4vPLGU_GzrhucwXQxE7NNpC_618ju3H_g_1L2ifwI68WrqZ5Hbf_GBrO_WjKPqVie5LnxL4fdsAJu2trCUzG1Mc6j74b-FjynkY5_hQAXU5PhzsahqU8cyHCRMIFzY-fDmWyf-tsBOUr0j_Hltlyq6hpuSTqmwVCnFJ85QCDBH23_weB9ndP0QGZAEyEeBAc3p955xZO5PFru08TbdMR0rlNm2oN7S6M0Via_enP2a2OIQfnLhhiE1uWrG4vddwI7uxssmsvUBCogljwphX14HXZp27K-jxlaqA8BgWstUmtqmPcQ12FYrE-M-wYFvpv1XmWWsNEgcjZZM5cSZbLPW-qshiumUGq6jhXJ_B5YDSw8wRlIYsfmjKuaZuBQaKrJ-gAsRu2bPSLEH357ocVVGP4ZQ7awyvh-0dnBjPC1I5Gxj0LkPaw1eel9oGPVy5b22ULMNsnpexmd8YJHyfW1lDXFnwxVwqx88KqZcq49ecRWKZkL_ytL_vryONFuh4Kkt5THIKU3aiCyh0NJz_kLdHzoCQ0-Z_mbYenJKc5TlGuOnBGhuLA6hp_jEmSFBM7WHDH2SDlHJwzvDkUecFtm-3e6G1ITYfh_z744Pw7Ieu8UFlPsQWTKaTsnrDCYjyG51kHulPs1paF4KnmD_tfyQ1ek1gonlu9PZoafg4WegzP_O_XPSc9DeAnZaTbpibLGvQhixOE7N6lMvSbfurq8kElqwqGB4GsgJ40CZCV6SfEFjV1kNYZQJBBxeDXeSLO87_rNOCW4v0Cx4_N-qa5XCa_fBcH-ReZ42YfzMTSsQu-Yq-P0OUjIW01jnH0oXcx1MkD64TTpWPZ96jZO6rpljL5NAcu6Molt9CtozXY0tpXQWECY2RM9dNIQyYwEJHAWxYcwRoFh4wl9DTaD-PPlo0-RrtMPOV3daH3jMPeHBSCSTxel2PnmCw1XC8xC2JKfbxvXMwLZ_DJfMJPO9auYmamdKUWLpma0mX-5MIot97WnAAMhrhS7dI_e8zmmFPyHHx_nK8VBzktHRzAMwgNzrbaEELMdt6pAE6BYwLJjlMuPGBRm5PJ98hzIjox2xz92CeGUWRiPQ8KIKBWslP6W4aO4wIv8_-Kstn2Qajtb1JqyGVpZCv6rl9XXIhNSaDO0wAF8dlbMfMlyPIBkj55IJdHhtVWPsILZrd1_Tge1JP9BW5ZfJd5gsnfiSPG4j67ghfo0Zif-Vymu3JKchNWrO3wbb6cli6OEZvTMI8YF80lRieNeqBDaI-NXzDBoKRWVuGcd8S63xqLqd1nJhh1RYaObn6cFK0bArr5da-dTomkitL6K0TMpEJl4mA2j49N7qqA=="
+          }
+        ],
+        "role": "model"
+      }
+    },
+    {
+      "role": "user",
+      "content": "When project information is duplicated, prefer the data stored in the 'project_data' table."
+    },
+    {
+      "role": "assistant",
+      "content": "To incorporate the requirement of preferring data from `project_data` when project information is duplicated between `projects` and `project_data` (specifically `school_id`), we use `COALESCE(pd.school_id, p.school_id)` when joining the `schools` table.\n\n```sql\nSELECT \n    v.voivodeship_name,\n    SUM(pd.project_beneficiary) AS total_beneficiaries,\n    SUM(pd.project_budget) AS total_budget,\n    SUM(pd.project_media_articles_execution) AS total_media_results,\n    SUM(pd.project_communication_reach) AS total_social_media_reach\nFROM projects p\nJOIN project_data pd ON p.project_id = pd.project_id\nJOIN schools s ON COALESCE(pd.school_id, p.school_id) = s.school_id\nJOIN voivodeships v ON s.school_voivodeship_code = v.voivodeship_id\nWHERE p.project_completed = 1\n  AND p.project_active = 1\n  AND p.project_type = 'project'\nGROUP BY v.voivodeship_id, v.voivodeship_name;\n```",
+      "native": {
+        "parts": [
+          {
+            "text": "To incorporate the requirement of preferring data from `project_data` when project information is duplicated between `projects` and `project_data` (specifically `school_id`), we use `COALESCE(pd.school_id, p.school_id)` when joining the `schools` table.\n\n```sql\nSELECT \n    v.voivodeship_name,\n    SUM(pd.project_beneficiary) AS total_beneficiaries,\n    SUM(pd.project_budget) AS total_budget,\n    SUM(pd.project_media_articles_execution) AS total_media_results,\n    SUM(pd.project_communication_reach) AS total_social_media_reach\nFROM projects p\nJOIN project_data pd ON p.project_id = pd.project_id\nJOIN schools s ON COALESCE(pd.school_id, p.school_id) = s.school_id\nJOIN voivodeships v ON s.school_voivodeship_code = v.voivodeship_id\nWHERE p.project_completed = 1\n  AND p.project_active = 1\n  AND p.project_type = 'project'\nGROUP BY v.voivodeship_id, v.voivodeship_name;\n```",
+            "thought_signature": "EvJdCu9dAWkUfRM7AafVDlIwaiKWuiF1ReEM2aLfd74-L19Yhk1Zgz-S9QxyJjfpGRPvP8hF3NWJI76XRpu2SoMKyNWCx57RM7kVFLoa1a6m7soYTnAHkBvCFStulLZhUu5AtD7jRsB5T0UOY2B5d7081hueEUy8pUHVxhSp8Q3sSW7BYJxBHl3vwQWDQ4IZvCZwrxSi3XvbxcOgQbjuu6a7M6pRgoVjoxajcDxVTNihs7S1wqWQlsXrnbaHBmTqN1XJLQIiVfZjpRfUnhNk69sFOK6-GzQZHIRrvKR0CsWmNE01_2OJt-4q8Ut4FIVK7MfFfl_Os8zgeVHyLFjcVREKyPEjlQlu-u9y9FyOYT2ASILUZDF4biXXASxh2f3ARB-lyPTZvmWFcsJKj9JfnmF_uqf2ENVGKv3RryYNlrKAUxTY2L9Xql_rZe6H6IykFFuHteB7xqVnS6jyf4_ANyx3yn7efVC6yTJIEKRnQclicjM0En4j3wwKMXfgnt2YHf-Tdi8r4sfWNf5WOrdrAQ-YlZ2-RHuV6bWYNpQq3EGQSHwAqUtt79_m9ojN-8bVTPqey37_ISaPooiSvgtZ_A0cX9vN5Bgs-r9eVSE8O6J0TsEFIVQ4y5pJYqR7ONszQL9K5yIc5FEkJGU3-8zEUwZ_4hGGNR9irpynnuAGb5SC7Q1X0F0JKnpxRhYZbtUJteSBZ5kF2uED2b6wlvqeatGlhAEhnIO6KL0ckHgTXW8u-3d2RXawu8KGNpGE-UTX7pk7VVQqsQ4w_ZRqItEsc-uOOWBpZxD8AI4IfP4mhsUvxyY289fkDSBoyVBKlEqrwBqilkqOms1FIzScEtkiJcOrrU1WpP75-L4GufCD_5q8JvbXwRTd6R16Nk5dSz1XedXd_MqiIm-OAMBVZpn5Z-2WQUOyDiQ4ornTmNor1i7w93pz7ihSPxtHgp9agiGnFpr9FkRjKsJCdx37abUAIxqkyikuVz_t29FFA9PPph_O7NP0d30U7ehoKFrRR-Le4M6MadJgG_yNFanZuHyiIs6cxRlmDhnSAWwlXWgx_a5RsNCHqYtX2NP7Q_SeesLL6T6LmtJZI5hfaab0CwTEDoNnc1IIlLd3Iz28APeG3S21Za_bCKAOgyXMhM5DW65G0YqpHwKE5Gu9eczDZUQGoSR-D_Cuh7nVgK87ltqKTdshXT3-tHhEs6osmBsU4_mDW0p-4F3maMBwHEHmLL4Fv1VkkN88MLtPG_i2R-_XRD7IsBCyy5YyOhJ0tlEkd_e9dBwjMSNrywZ2Ki1bMT4GffKQUl1tUO6fl83Cldd_csP7RcO0txFADWdqnTBEFc2OfLxSegV8N3SIOgOqta__1AKFO9TOB5gOQCglaaoDozvkXdoSDODaCJZJXgRqQdDX9xPON0scRFLWWSHkimFVZeRNGNWrkEKsvxHBHHuAuSlKE8khDGPjo-V_1r-BCFKSqHC2sN9Vj-Qhi4k2ME0LVa5QUGb_GUzfoMtJu-8vLNlC323YWB4dCcPXe9PY9DGbrKp64RpIYP7oL2aIWE67lefaK3OEDgEGPZa49zFlSrobnB-huOMWeLMV7HUhvtL_UaKUthTl9sTniBiMCfyw_6c1lwFftPXfXt6ae3ofPfTf__X1GoNRcw42L5COzZ_fN9ut6r7xg_uoU6s2M6lpX4VjM8OXPId0ngwGWzwgcXhe1xShAYFIeEB3qZ1OOz54PfZamnDQYpEthWLH6JOwuTFxAUJB6jLj9qDOc76OFM_a5r6GvqShTDoH9TFO-NRCD1W2yX9KQwvUhy6DrUqEms_iSj4NcCcb735DWvqVn57HZnPRFUB0X-Mt-Z3o7ZdU6mmTrecqCfLi_JwligIS6C5Y3AsQBHt40iPWZIggMD2N9EfQnGwRJqBdK3WUqSsUmfyFZp6HMV0w_8Ui9Un9PuoIpLCjgNXeFh4-QiTU2u9Zrnri-2ipf6YmmM_9UG67caoQDDAl8SYuYnLQG6TYKQFmhGAk1xso53HbSwxkTzBOxFm0_6tSf2wz4S0TmnEggunFYq0rbKTKFhwIzLQT6iDQz7IPFrQNacbGc7gH44VMQZFPTjKdqTBxqRIXJLnBfaHcvO7UkkGj6Jm5hr92aAes-fVAdqURpjc6e5VbIPXO3pVriR0er7sGXy0YkEuOV1i5qVthrOPxD5XxMujqpJcCYGSzD11B45br4gBcelUC_Fi6aRyrDF9dpOJ0CTnTDlN374sUQsnW7A5z8ny4rAv_uLIVmaq-FdA6USa4BJBfotnpTV_TGJRy70tjU_mcZXCwspXwtl5-HwxepJQ90oLAEzyvMBnPWt_ecqD-dEf6rYrqDssm4PaoeGAA5Dc33E2LEECzy5h00emgtAB-ptcKtVazPwNkbMT41l-CFAGgDol2RKcBLsDR0bIgkGzherj53M4NiXToFsPcRlCLw4_A27JwkWoHfMOKtV6C-VTI-S0iaiQVVLa3WVnQl_W8DFX1oy3WtRBv_nezTp6OXUIFtrXkdtaYQRT1ONhE1T5u7Jm-lgNKWkCJg68V9olFP6x3uqcxf7rsR818jWCNioPYFFoHI67L2bgS4GFUCd4yagz8AODfg9nhHFJerzEeZGr73WL6dy3pRClHi73axzT9BKtO190rwPKo60PLWSMamT_nxoNhnUZ1UhJC8RX03zOP1x7dbQ6axNSpJ3CVm8fq1eV8pZH_dBkBdLYN7KvPzFXI77TPq5N8P29rJ8RVxPdsukvxCkOnX_48FrSNv2aHC5YyVbsOqIiE_DlFCh4wolHR_hhAeb7kI7Ie7IMZNW42pqqBlu5QEkJVr5WSm8F0WbRyFhJGsn4hE_QRY6GvVaWTLGXvLrn2L6lWQXEgQO0a2Hnq8JJPtDBSKzz75f07NSwW5AlfuOwyPCYYrp-RPB6c7C-_KXmlVDySmEyFR5t6ukOT5Qsw2jHr9-kCLRQmf-Rh0-7DjB0QptJ9jAgM6jKt-IeNTPJ-E-KWvRuikVhnONbCmmv8al4Ry29lQyzyZM3FdlYRg3U8Daf9hCbBpEB9MxFmobVfolGs8GcXQkdBzqyiWJ3b7R865RRZ-aCtKjd6X7AarhMiUuSVSaobxH7WpazdCpVeEKrhqEdGovbxgjLQRcQPvXIEqkRd1rL0Oj3MfthwuikHlV-XSzcaaFeerMKsmLYRwEZikYlOWaEvy-tHbtD4OVYorytuLaDdfhcElus_FTIyCV-4KQDCOgBWw8oBQ6sXlEAYcjvGoph4cgIPHY83toBQFgbaEWWOwuch-EcFWOdGuimSRtKnig15FY-mRiPzu8MuesklY6vkWlDoyOEMOIA-e9OhuXulwRO-NmgPEvkICWY4-Nvt3vBfUvVJzh73o_0P5fRr8up6G501fzrdhpsaHrc1MRRDJT4HGR0J3w5GVuVmoCIB5EIsAVB_I6uUMbuCCN8lgusKgXPapPHbYeO1XSoY592DObylTCHGlf25pjcNk4a0mC-MkPM3cZgN6PB1RDvG8TbYpdOVTbvWOVOV5WNSlu_L7qbbSZngQveCYHK_Fkn4eYNA82ae4CK79LjDfTyx-57sUn7O9QguoM5vpkHdO26pd4krUVg6viZugCMc6ZQLE-FWhliqvMvgwOGcmHRK4A5Z_mky9JznHxNmrBccdB4jo3cc7P9fqAC3RJRZVRNqB8ZrWWnuAyGVTpUBstd0UL1GGoKdDnrFiuG4YFXVYqAzzwM2Qo8ZVQxQ-_TF7ryeT5xPH1aOm9IJhQi2BVOc9ZXAUPAboFYYc_qyMQhDsOwp2RzMhNawp9S-N9zVciO_NWsQXax8K8eVtoVQ2eVRj-0DxhPXcHTyWPBNAvRvzDsUmikYzH1m6UHXuYM9FChlbvdeL8WeC_70YLrioXPY1Ds2FxScChw6Q0gikP-Y_7MEl_6d251OUqmoaVe4f1K6N0rB_IUF2L1dFnFqFrbfJe8vCohTahM0I2rwSIm9zWDuifqGP76WjWmJ3pd2J5OrTa9cSMRqx1l-Za8-a6q7rqPzRc-B6l6SB6iTJ4MXqOsJekd-jUW2gAEWFDJnGZcnQaL6IfDKh_WGQh0a4jJSQVflRlyi3uDptG_cnmaYMOm2qZJVkupd2YGhnJPPZmGuRQDlalvZFs5--EY_UJx44OyRho94EvHzE0fLcodc9tOcxjQkcwPNPf7kaiIJUZwUbzIQVldTd5E8hooz-9lGvVXQ5tX61-hlRez9I3EhNRYmW3xWbVsE8SfoRKUQrqJeHqrA_lJD16j_pNDU7BoEa81u-WRTmaRZwdah4p21HpY9HP5uba1__WCJIq-R5fM2aRbD4DukJDmRN5aQfEELGLMW6iXZJEtO3k7Bu_k_sMKIAjq38O53ywVXmEoGKty6h0RC7Sx1wNkiZ2P32uusmQqOJdoQ1f892SAdI6LOxC0ZLiS24i07965b9sARXyCMxJUmRo1htOnqg9vf5P0NQ2UHzUimMz7Hf6pwtAzT2z-VS0Lfl6rzWe8ZKyW5sCLD9jgMvnzdzJ52AKFyhoqVDPhxkExiODMAsICdKlNQuhOo8SewThnmEs-fivGx1RO2Z6PgXejU8dD4PP54IsUQ2D_YB9NCarzreht_E_Qvd8lfwrgO_OgN9jSkhpTM0LR714tZFbSdS1ozWTnWtX8vd3sKBXCMXwzoSPVzfUBU1JPFTiOpdfWafz6qkJyoHhYxAm00fQ47K10wLgtfzDFcTSXVi6S6ciTTIcogERew2qm4E7NVOv3zNeB6WSY4xbEUqoaxpYmdeXoXzzD7TtAzjh7Cq8g6MYX7mAbUikckdAlfhxUxhS-YTdqG2g3r1vZLLqJSX8VGrzNeeujjZ4cHl1Asi3seFYpZdiZ6UJOUHxrCDP6NUw1rBZB1csNFePsOYPbxlG73tFG5nIor1_O2uzyagzXY7p0Qt6pxPASw2GxqLScPdVl1anzghRNzS8ViqBrX75W7Wf2Xqy6gxV7ZfiwotlwgrTABl3jFSQGusJ0Dv9Aj3nsVD49P34Y3Tfl2QlyzBI9pEdMBwyqdLLycwtl7sJoFtGZCBD0enxJKyiFt7dnIjqCTbD2cNi5K2sLy8TA4TvEsX6iSorDMpGDoRpksvsaWYbymMt2xJ7ZFu92aVf8h7VurBjzgzXZk6T3BeogNBPTgFV0T6YNGYj4SoOcyUvT0dPLaCFFAQWirPUApdkZRTskj_rr7LL-sul9M4Od8cSoUQ_SwfcIGFOzMuOkLleG89IvWVsqANdl9EdMcl-mUCHiDXxnBogXIMH5xwb6mL7qGo7KCRFsyJ9c4nk3Vkf2A817c19bdIwtUazUGb0Nme4rzQ8LKrGS5R5dEZRTiEHtyW6DQkX2_I_GPy2VX_18LBP-HxPMOdPOKKj_UND9vaUcTe3ZUJT4S515hWs93sWtVCROwTmSbA8aufEqaTF44_0ZAPmFbxDdaDQWPDcBO23Oxn9thRsVPRnqcdwAQEw6bRGAk65Fyzd7cfjkE9qpkis_g2PQbrB2v_nMBPq3UPR3OL5WdKGTjQXntwtyKob7I_qOW8gm-YF7G8aIZVRTZqkj4KN-l_yaI4rzkMFR5flbY6mwdD_Sfm-uCcWX1TzqjEFGVCmuKVU2ea-g5e-V6XxDuX_PVISOWgDun8W_MgQTe5jAmuWyzjhMrt5kHlKXdVmt0fwQ9kuT0FrjhsLid1rLJ12eK6M6zkxa4kl-jW-tsr5gI_WQYWafwn3RyjOydXz6BWSmI-x28QEH32BZy5W8DDpjRVZPbml8B5CKj6VCJpWXjardxbyPQy7jeZpTmXD42Y2-EIxIBKHoCf4iDEaqkaMmlUiyC1P96BUqr4U6Ibym2vuI8uD5E__qc1KZQ1YlPZjBmU7XC2kcBhBINTWJMjB8wgfLEENffjzSQ9tMX2P64TGzT3lRL3fGdhf4dDIaJfRLJQgkrR8sUF3BwMyRQXd4ldOVooE9RRjsfUkwG3ihjzMRJ_6D9F1W35oOLsq91hsAKAGlM72gAcd92wHpIp9AuI-7J7-3lKJk175yk60u5piI_cm2LtxC_RxnP4EHifkbyyFqwKdKAky9e1UWH0ua4WcmR8Foes1xYCM6cALBI9jLwJMTfMW8NExxsJPGfNln6yEr_eveEqOqP_eK_fOskIGvQbyccLWqjuPTOkLprwJHlueW_HDnNNDIEYqdRR_cowgoJQp7XV5j9-BuZWq3yIV_nbMjK5wZl-oanXL7qEdNr2uMpRbtE1Vz9OjEig0-yHNAQEvrnFz0LWYT6rqL-_mpYwusiM4s3yvL5KZfGiGCODivxqsSCAYVaIIGSlUpHUVtQxh4epDe4MOadpXxz1E3Gvhaxnni1jAA7pi1BxvMN-2dIUYqTPvKxAuwWGjJvVc9FPFOO_6_n1hTsVHBRUbmCqLHbHhuWwBuFcaqsnfeyFmweT-HKE8Zd4sqK04UD7k9Pai4vGSU5GtxUuqBf-1CZ1MFp8bdXJ8Xjt-UaO8Y8-e0SkvwsWkQjNytkW4u-b1s7gNJLQfscVMNIJ9zodTvGwdj_Y8Q3CG_GiXZexG7Ah4PZv05APQoHukecn7PO7ZC7uSgzE3hrf4NYTAEwN3bghjt_kd4JgUp0ets31JBdmXh-pEvDkS3SJe7Bovspm2IOC0Gk6YShEn_9ofsePId9fo26sOQC6cL3vLDSh9_EF3HAdXmhWqnriPG1CkL_edz5bZEacndbpi27ChVfYpEatwnvDNHaGbhu6xjytydlbXVAA3Mvvv1LwrtiyzZYYUXnyDKg44Cw3qxYLYfFnScABRg6wg-RqMwaV_MeDSEIRgaPKvZ-23B4aMkshona8_oroRPeLSXUCYRS_7nXtk011m4PhXneZLNtXiE_Xc3lE5WJy1BEeL0btPOsuoCBIE0ZS-w54bAVBr1VBrScoTK4VPZ5bCn7npYszbXHpPyfLIJbwYqe_6PT4aJtGaZ3VivlODtJy0nUbs5JS54djXb0K1yiOJSefMMHkQdoL1y6M7OJabELDo0e9cXQUUNEyRUGePH5Kn20wiuAgpIARUsNHlzAaG6P8yug3cv5RStyfnK7i8kHUbuOyQsGl-XmZGnr4b-BHmG5vF98McHYpv8_0-iw9H6IPRkDN9QClfoVFhBzUuXvcPTKMfuGyiTOmE02Rr8k4NW70e7PpPdVVfUYajrbgQ_jeouhkNRxS5GophcsHFlx6PNvz9gv5Ae16V9pn4y3e2hN0o0RX1j5jNS1lVQHs7hAAFQ3LaPfLm9XRTe0Vk7MrroXljANUnb9lhsV8uVTlPUaBnyGPGHxnI3TQELHbiT3RPp3IlvHGRJbqmUhXBmdtfvvbrE7kiBFa9aRIGL51ByHNGs132uS4m9hq-x6scA5kEouKcRO3M1pOt9YiB95yt0-tksUDt2SnwVMBa6AHneuX2AN5bCesh4OwaGAkCLQMmkcvFzeCKk5cNmny2eRSlK8KOjQ8OWP9FR6SFBBYFJ5KYIwju3gJaUQSi5UNQzzVoshhynP78_Jk2VC6p6t2NQUlG2rUkTlciJWgQrGKptaikA9QyH69gloOD2AWtRWUCSH4sSwei8I7YMBxv-3ErlQUori8CwZpImimIaqCcxVAoESewU4caCJHM1yRd5gGIeFEqcdtoROpgfQ8N4boFOo5eYSF1Fo8CD6_m69HvXpsDwjxEtCFrWt6WcA1quOuIdS5q6EErBL9YBHchOZiciQuumhjG6PNP_qwU4Na_o5VXMG_82z2dQlKUvG8zJ8-pjr2CY5ULrLIXyLRZqtG9EH-PC8pHwQlNBJhE2ib8De7VYrTAkPIJqclix5SIn6n23E4CyNFGIbcoFM0fdCszbDjsoj-KcDhtKIOsK-3WooDQpJqs8_eZh4ZLT_qMv0qhbBH9-4mT9vAFWbDNG1SGUlgIa3hKKJdvYap6wU9B5o1aXuTRNsZzlLlPVfbnD0hgDI8hxmrKlVh6KukFtDV1Kaby1z8sgcOh3sEXqJBgqwnI1XNWr52KxVPmP9f-72BqGBXm-YL55QqMOt6bCaxNiY158UxrIcgPL42al6RjJjc-fO657jSXXBQE6jDzu2sQPf65hmYWohW2__gKd0Rjkr5X7PfUyOafgxJo6H7-Jx1yZX5caEGYvnByWYVBsHc4NCSsmZyha7UKEtaGfL0iclkUwaF0DDXK1y1P1ln-EglOZu5Z91hlMYi1M1Lma0LmoNHFJv5F0Fy38M-xgGg0_gPIhWypguosZsiu_8wNhe1ZWCRpm1Wh2U9nyxkhCft9UmnCDv2VxPfiL71mx8gUb9O1WjftdWXChjgwlZyVC59KAizzN-Gcn-qq9L78xlt-KlcXNh1jaJ8CjozsJ7z27S44b8P2UZ4GgXP2kJKk_R2ggBpaLTXHTcEhAM_4SlARdS3GtrN9n_cHhtZKZ_wf182VeuPH0DCdSOcNCBDN81FX-DWdjunDCWf9w4yoMn3_RmdJSV_jluRiJqz8Nsy-k1sKwDTY2Vnr2AcW03GNiIhFGZoeaJ142DRXpy-6YX4PHJCb8ysOz5Bp4Wy5IbIyXbUfgc6e22VjJ5nTDL12lMzFqDItlWia50TFVd1Tlw5wh6ItlnDPON7iQ7en3KCK6SFPVEadp-f1oUwvbDHJCo0Xrao9pD1FxgqpLNn-Zb87p9teQeYD9D62hfX52_uUu82f9vWLXOWPSuBhb_fsTE6a30ROLlh8MTfaLjh2eW-ZUNvCWHMqSHB-gVE881WNRmUqBiv3SDYsRxCx-v3T3GZW6eHs_D5eS0XQniZkJsstjLsAUq4pb9aU9XrxhDptu0pdHvfnOx6PaH8fMXyDRQvrbSfEVrTnDVgvUKBPj-tKvRtEQPqwoSkJCAqgjuhGQKHLhWgQOw0GpGYnMllr7VH8_TqGH2npPhWUkesM_HHZn37WVktS7rjbifipqGWIv_-9QGt6RWIb8V0RSFroEpz0DVT-U72YjM3wVRfWko0NJS43kdKLh8SI296yMYYY6vFg_t93TWMLXpyZNndjqqebHVAdMO-6ecJL5lKzHfvqLySqnk87-G2yI3KeBk5gRAtOnBAA75HrN6dRGgEw7pAiTxBSqyNauJTfLxSy6M2B27HmlEodC7py6DmHxwH_QiuP9YXYd3wEM5BsE6W3VDJCcBBRPQozizq9wASnzKvSQthrqJhkqo4f64vF6HfYqZOM_VjFpkE-paxDyfvXroxy2FcW6rhEFSp1j0BiPn6uvX2kMldagph45_q5BQktTVi47IUkL64VEmbbX5EKoKWp4U-m9LtIwUWCv4lFpa6Uo290UyXvBrcepXRuNucVd-FC3fKPsPtlJScf5ZTSHeYHvEBc0QKjhkvk9XSq0Q53d10O5pw2chmSwwKKJ2Alfn7dQDqpz5P5PZVPf6z272vbAjz57hpOzE1vvDmL1OA6xKswUqjeVkHnU7pwlp74hlGsFS_ZE2775U0CknGnTZ4zYq6zCVuAyAttQi6BRujPVWVzW5FRl-CXu9Rq1Gra1AzL3t2uPdNODS1yhsD2KmGtZmUm3WcZ8RDGAprOnY_RbiXL0oa7vm2wkU4B7mm0Aj1H8eRkxVnfWCMp5bdcaEjdo4zLhCQxPwPpmiXKkB24jFEivyAo8LA3qJ1OtX3aJsyFfgFyL9HroYay8Kn9UzjmDPryoXqRMwXnSFiPBIi0bko4pXjVIU90LJCdI5g_Ooh2POK6syy_VuVzW9ft-qbxEEneYJvqIu5SezbU-LAScmjIvw5uNTjUSYJscuHmevU7B3MRhkI-67E-ITJhCd2CCPiX-8nGLM8-1gEbmFqoxzWeD4jvjyOfVxumrBX8_cw_yPNIUrkrElPUw9TZ8ICjGX-h2H4iqMDGVWJPj73hdiQnLmxncRWVRWIQEn2vHpLi2_ZHPMiBynoppXoli6Pxcz-itxVH28d87qomeKjr9ioNewprD6pD9IhUUDqF_bv5X_u4vZgKP-EifrJWcmOyxvfzXhYfmqH3Ol56jDp-Uw1QxLwcbzn3Bb8vtnmVZb4_5V3pnKz3cctNPNqW3WpwqCNsoKNQMnhZfsUctpyMuPusXwAPr2vQd4b0kewTTFzu__8kwgsZbQkRuO2fMJTyBXU0K4K8atlu4BJB_LxCQBWekjTUssuBk221QevhQ6xmjQn9Z2iqkOFJxgjAoNvdw4gAWUr6zSppLonZ9i3hAXrvKTt3nWdHOWTchnTXK1l5r111we8vrV84kc9UZal14EE5uluqRHTUVq04-4Gew0x-wm_dY-b1gDzWns0qNrXZJsL8CRKY-DqQKCG3KKBZngBeLU1fhAU-vS6BFuk5whAACEf74kCZ5_kW1YamU2fQZWhwR5qOSe2noNkCi69_fNIYpz18s9pNjFoHVqOyNsSP8u3OcLKLdFHiovJrTHx3YAakciEmdtD5pqsBst9WcUaK1trfgilzD7isIMiJhr4PtFKl0ndjwRZ9LW6S6vz6X2bRkQ19A3CUw7iXx5XpwigBriG905SgRfUaaqpr8OLe5aJ3mCmhobaBoJI8xb7sS_qwVNtpz_AKegdRp6k_far_jtna9szXUVaFlYb8USQr5u750CI7cAyxGScPi8j_iqtMdFxwapA_9qEoGQfyXoplrQDBUjexoZmFMomS6wpoaTcuLu1A8-gE8FNgF79AicTXzVxvvyHXYMnTKHccZiNgYjlgPyBLwEGvKjFMefbUZeBMApOipL_d1FSMXtDLsKjy1PRflll1oiUKw4mCB5sAq-QH6km0AnnLiPONjqAdRoCgaDMXjHa_TUz8Wh8Deq2vlDpQn91KdO7wsbDGC7EZyViTWo_Xasc9OaFu0Co5eQ9XuHtiIQJis_N50hd9HmBh08IDHdTN7sZMdjGdQ9c8c3FzXPArISDS96rVZr8YNGc-ap3p5kbxaajpGiqea_NCxx8ckaOt3GrFgEq98AAl8W_G4oHtvEEWuJFWx76C_GlidFokA5txHFketjbA4vwD_jbfZrs8kLe5LPEsAgR5vSn1LQN7x26E5gLOE7KEt61t3q183ZGaj7sEHNViWuYjQnkiNWfniQU4bjXRO_SKVyb48FWoFha-77SqNCbPCqRHdpz9mPwyk0jYriVC4Yc5nuYgCA3sIeC10LrCnQo_gPyWyIwEcGEg4Uo4x-QSjk_pOBdKInaWKRrCBMQxhrSdgBhS5kNsUse9ZdCaHKS3pqPoaVWjx47K1bRbSlRVInT9R3NhnZ069wkMu0CbRXK3TYQ7IuJvsfw7ZId9ChOzJjh5Yy5hNngQhc-jY-ZsTOjebCEFyPA8kM9GlR77Zh6dG9iqSlRdi8v76m_rqIzI3x8I8HzQgpAtzer6IWT9N46x4ntDvVEm7YTmpONENj9d64uJIOw7kfm-ZRM7id2-HsOjlQGklfQV1mAgq4yZubRIZ3tKZdc9W5lYJV0zVfk4RP9m8zc9yv5ZzKS-_SiLpigM6uHWceKAzzbXOCfooTaL-0bvrk5HzGdmtLQUFsohw_ASIxg73WlZ1hgxRrSpYP3Df5WYgyGPWJjcMSKzZ6GmrDiH9Mlahyon8KOj1GOcNEzRS8XygIa_oi5obsF9uirQVgdeyfZ2L3mdMwHrobdEVwoV6cXH31uevXSoN8OXoqnLfTJyrtAW3Anbycku9r9Kky5cpCsc1GcVdYuygM12qWJjTgkcJqGO1HxyJvLoxMB6yUA_hLhLXNpbMRAdjZuUNfelBa1MO2_vcZk8lH-XZ2P_4KiNaBU118qLaZ2yOaDeAVHFG4e4yu8lhFtmdSkTOWU8L4z_p6LlAukBq29FSAY79BUwIyW7mpsbdgEzUOn0ABZMoxc0L0yYmaV98AqjX9A4tn4cY_QGjKE8T3nlugo1X_yKS5Z7MQRVVOYWdwhBu07uRBrLGDRBMDvjNbRsD3yLBFGfVtwfFme_D7K2lGpi_sSFPnQ-oC9Z50GcOjHBAMhQZwUYuYTAVJ9Z-KPstdbiyQ2I601UY99Qt0OLAWeL1o4ODEXF_lPUG_rZICzCml0DZCRkdPNJa-Yq48rV5vKtKvbJteK3fBsCbzju0eniUWHULaNP_o3l1c9IindjkBdIfGFsMEAftnjKDTmtmfAYJZTN8MUMl6SrKwllLDtn6aan0ZzMqvavnWMfkqpHOF2chXX9WLLV5LaKBoPhbJvObsamfXXJ6BwFhJznQ5f3tDbL8dgc3W9YOZu7KR5Q5Jr286OsaJQYL2EqqnuWci7aqMEvfUk8QXsBo2Gw-2rvHcXUWT3z1XRPaVdFuVGzszdkeHLA4RzxR2s77mJsTGo19JNQN3T1V38E5hY1p6aSg3wc7r7mqrXpe94wS2UWgql4shC8M5OrXvdc0yLy-8obK005pZvMBeodVCQOBGFCLqKYydxa9jik0aN9gNzLKXzzL-P28v6Zyw8YqbIIWaUO4IkdUsPilHNOC_-N7RNJs4JcpZd7aHhzBupK7rA-gAzw7M9-Dron_d86SoYyjTS0tVJn0R8Ea7CmpVWib0wKy7-jTczOTT4XQWn0KHygN2vp11ilcwZqOL7tsd3I5CHdbjXpIxrU8uV21qFBQ5RhpgeSplNf8hhppcvWuFVwLS_Ag7WKwoViVQswHchhyFRD_DzF_w5QUPKNcrjgDfZobb1u-qlmdGZfpkFfvU0Z2PXk9B6YAU6HqXN5KfOR3rxIVdh3bmzVQIIpebmXpQP1lhr-RuLOMyW1b7-HFAHvXQp45Gqfe-o-OYSGL1USU6PiqSVWyZ2lIlD2bDxYikcJzPHqBqI1dEejp5rYNxcAvHscfJWGC_w4PIwtTZQwVrwdLJvC05ICWlpU5AD1n3nzD9ZjiNeyavfzHe8I0bFe0p-fEK5AQIxuXcOS0I8a37-3H7R1-lsobKNvIRYREfHhA5nSr8RPzr8PEBYGniMBltNbpNG3MTNx3HbvxpdKe1dhEYt5ddOQn9RNVKnuq4kb9BCS5yZEBpDtZ5TiKGQUyhVILI-NqYs72L4X1SE_kzSykkE90Ap0-zxZeH1v5-T_VqCV_YbZBkruJc0G-RjYoofvsEFCM8PbFTPZfDBRQTqAQTkaTEPAO1wpaM_JtiBmVYMY6htc4czAmdHqcuPjpiXPlU0GiibfkGAN48XGIV5DPbIrhrlyPTsDf3c_TbMf_zvUc90EtJoOf6UOxq-lioDQAJLZ8AE587fguGHpQEBF1yujI2TQ5FTjR_AL9qzqTddFM6dzNTBM8lW-fjXw6wEA9Ug_VLsaRmRAHGAl8TeDJNthygyT-lffu-DyuPGu9K_G1DAD-E6jO903HFFNJNlaW1fp6pNiL35G5Zf9HFbEyifcnloVJlXmCDDmCb99l7Mf18ihTMJ3-kbm9LcZLLTiOagIWjNMoK_SACCnvlPCV4pkJ9jPohgdZ7fiawMTFHHoWBiSwFgm0Ee2UmttLtduZVcj1LQtirY9a433FpUSqf6203sJRf8HAfRjtc4nHGnkJkY-8fMspuU0Zp2tSOw4SHLA5lPijM5fuTPXOCrDdyeceDOyyW-S_RBSEscJf0WF--kCVBF2W_yTdc8bg8nYxeGNj4Nlb2JVh1-bdlJwBPUK12Y9Wh6-52WW51oI-PhizCWpYu0T_rCDjH54vFyA4-9GZYtxf-Ca-KngpeiRLQu1P6NfzoWK4kIKou5GjHXb4q0DxLcspOw9S4fNa6Fyp2K1VK3ndq3M_ETjNCe0m7d9Tc9sN9Ikhf1uXEFzunFoPatpBN6cZMUNweUqstcltOBWILRsIj5MeuPlKGVsuL1x3gWifDjhje_ShYlmxondH5hi3iI1GqUvQXy0krgOlUC269yV5KIwVwLDt9BOcjNCl0WNf8YlQz2hMP7YINnoLx9n-x3NF21zjNaMi1bpJsOKmzxQ4NHlLsIMh2f24TaYgIbicY0l4_hdplX6T8BaMCXS6pfrBQY0sKcs_KIZLZOE1LN9EeNBZQqWxUlr0HJsSOCEfgWVLShYNzROpcYFoYe1obNe9rvtl9dH_dRAfE7R21us39HHvhRWH-sRyl7b4mmJDrvkEL5zcjUFq25zpyHhCVY3Gp5nIkxA4P7nfqlDf0x2Jx3No5LPZd6NRN-Yat9A0g-I9PQBBqaKGfEN00_MYYqXTx745B_PboB_zi5UTqfdEWHcKkJCebIZeU0YrsJTzRw_GmEX68Bx3zQ5wSC5_rGg67OTkppDr98_-P5z4tDWRPFhq3TgaiSB0cmojLUCMC9BX7XVg_vYqLYQ31-m7iF7P1ZrC1APFpf_RejJ_IqLV9Lp2G77rdg9lwp1uX5ebu6FeUiqMo8rOh9VPeLj4EU2o5rnP9rfOZEAlbSgQOB4LK0gzENdxSlPceUXkmWGEkyk_4AUEFjot4AmvHTqS2X5lFl-n4XP-Md_vRRe3SzhYcmyclkc4npAj0ENRyJ3xfBge4f4LU7w6IdAMHfT66387TtF8gBkBMeI3ZadxJNOxYOhTCOS5c4rXvyNCmE73n-6CmXFc8OIJYoMjQ9AGxW8qR-gYdI1F41fQbUzSVxbIbxoq3zHzia_jBssbBx6HqqyJfa4lxMxjFhJIBhsRqCTlG9v_vyJ5cEuvrSAB42RAubRWsJGr2Ma_NAT9p7r6RNdHcAlaHSDYq17CPyXrQcx_6603G7WFm16RLhSOCA0MHGXy-jEKtlT-GjtDmvzHm5F2oDvM95UM8E5rlDuGn_7jDHEyi_cOAySru4hjI6fvDLLkCHEc4zvCZwynFyx1KSnNVw31BU4CnMzHJiMNQi7izGhC0vETYAM0PaY-h6nqY2zyGwvvQ-SUN3lkuux_bZpA2_GCpYoJ5DjpVg62mvcQ_RYFMb6SMcq5Mh7wdu0veuxDqclJnjYJpP-1tOHK9-YjB3Cjvj2lzQOI9yRmEWofJFHqoNP6Ve_tyVdxtxhdnBGogW3RJNvN4rNeetE0PTkZ9g40yxwY_0zjsYAg-i9PQHr5WtuqRJWCI5h8fMwOfroJep0mKuUbv69zN_mfaJXpFV0d_GgFcwmWh_WqPqND47sSAnpwfUNZHcm4AglF5FmRFsElQ-QzhbjcD5C4aYtLtFfGh3UO_ij1c_bfUOll5TbXfmna4A0_OC5r6moAAkoW1SyQVwiK9WCY4V0V0cbp5PR6_AzhQ7LsKiv1YGgeR9YeWfwSSDdwr_9xu3fTSsVarZZly5kvtwOZXFq6vBKiSy71uA2hB3jleJksiHER2ieJBELHxHB31jGUzDdyfn0GALJyBR6KsIaCFL5Hm8Ee0Ondj-HKrfh2TNsfZTdJxupqCjJk977G8zIUABRb3HHVXVF5B3H7QwOVEHX4A-J8hFm4aMpyTDDKO0_7t29D9RwjyrWEiwq92Ij8eoeWhReSYFx3_7bmoOQ27Qh9QWhy1tKsWYOzXoG8pgzubc4LHFJJhNIci4rEA27YMuZuSIUA-R9ZofgJ9Y2KaQ4hJkvuibqsEEr1_mhT4DmFVASXKWc-yLmzj8B9h3vNeAbT1QPO6-Wypi3aI8rGnLHIRhXY1TL5qCAew06d8fVGBa95aXhPoSmPKUsVe-5W_VNpQaEMPmXC8MKf6zqJ-99VOsdj8VetxVV6z2h0mevGkKScgK9H1R8RltC2YxmC8AH23VipyKwmkkTjhclMbst73KChk_tEj0FGxYk8aC0ke1tawZLmfJSV-y2vanvu_4tQ7HaKitSdloryq4BRkRi0Mtrn12ARvoiHblfKPgspH4ZNJkGL9J7UTT6OIwPb2oTSGyCbGRtpD_P5rJMf5A87sow0vE0lku9CI6406au_v-4U2A6p2G0dtyFGrPzKOjZ-7GDxoPqLHfbzqW3TAOgWrsJt_5jcVTo8IOgZN6GnbJSImTb8sabBDQwbN70dIUxzbFILJzYNvdpgB-J-sdtCc6ASoLbNLzbqbx2hLhk0ZEtyEHXaZMeoKcZCxXzJywLwmCWrGQ8XQ_l-ZSQIsZsdWjl-cDGvxuPpRGsr5kdi-6lOimyKSIFCAcB-twPeSD9qOvao-GZ7CZIKWNJlp"
+          }
+        ],
+        "role": "model"
+      }
+    }
+  ],
+  "errors": {
+    "syntactic": 0,
+    "semantic": 1
+  },
+  "max_corrections": 3,
+  "phase": "FINISHED",
+  "status": "success",
+  "turns": [
+    {
+      "number": 1,
+      "response": "To calculate the sums of the project metrics grouped by the voivodeship of each project's school, we:\n- Join `projects` with `project_data` on `project_id`.\n- Join `schools` on `school_id` and `voivodeships` on `school_voivodeship_code = voivodeship_id`.\n- Filter for completed (`project_completed = 1`), active (`project_active = 1`), and type `'project'` (`project_type = 'project'`).\n- Group by the voivodeship and compute the `SUM` for each requested metric: beneficiaries (`project_beneficiary`), budget (`project_budget`), media results (`project_media_articles_execution`), and social media reach (`project_communication_reach`).\n\n```sql\nSELECT \n    v.voivodeship_name,\n    SUM(pd.project_beneficiary) AS total_beneficiaries,\n    SUM(pd.project_budget) AS total_budget,\n    SUM(pd.project_media_articles_execution) AS total_media_results,\n    SUM(pd.project_communication_reach) AS total_social_media_reach\nFROM projects p\nJOIN project_data pd ON p.project_id = pd.project_id\nJOIN schools s ON p.school_id = s.school_id\nJOIN voivodeships v ON s.school_voivodeship_code = v.voivodeship_id\nWHERE p.project_completed = 1\n  AND p.project_active = 1\n  AND p.project_type = 'project'\nGROUP BY v.voivodeship_id, v.voivodeship_name;\n```",
+      "response_id": "5zD-atHMBP2ikdUP5czByQQ",
+      "stop_reason": "FinishReason.STOP",
+      "usage": {
+        "cache_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 16937
+          }
+        ],
+        "cached_content_token_count": 16937,
+        "candidates_token_count": 382,
+        "prompt_token_count": 19039,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 19039
+          }
+        ],
+        "thoughts_token_count": 1986,
+        "total_token_count": 21407
+      },
+      "generation_seconds": 18.057,
+      "sql": "SELECT \n    v.voivodeship_name,\n    SUM(pd.project_beneficiary) AS total_beneficiaries,\n    SUM(pd.project_budget) AS total_budget,\n    SUM(pd.project_media_articles_execution) AS total_media_results,\n    SUM(pd.project_communication_reach) AS total_social_media_reach\nFROM projects p\nJOIN project_data pd ON p.project_id = pd.project_id\nJOIN schools s ON p.school_id = s.school_id\nJOIN voivodeships v ON s.school_voivodeship_code = v.voivodeship_id\nWHERE p.project_completed = 1\n  AND p.project_active = 1\n  AND p.project_type = 'project'\nGROUP BY v.voivodeship_id, v.voivodeship_name;",
+      "executed": true,
+      "compiled": true,
+      "result_matches": false,
+      "error_type": "semantic",
+      "counted": true,
+      "validation": {
+        "ok": true,
+        "sql": "SELECT \n    v.voivodeship_name,\n    SUM(pd.project_beneficiary) AS total_beneficiaries,\n    SUM(pd.project_budget) AS total_budget,\n    SUM(pd.project_media_articles_execution) AS total_media_results,\n    SUM(pd.project_communication_reach) AS total_social_media_reach\nFROM projects p\nJOIN project_data pd ON p.project_id = pd.project_id\nJOIN schools s ON p.school_id = s.school_id\nJOIN voivodeships v ON s.school_voivodeship_code = v.voivodeship_id\nWHERE p.project_completed = 1\n  AND p.project_active = 1\n  AND p.project_type = 'project'\nGROUP BY v.voivodeship_id, v.voivodeship_name;",
+        "code": "select",
+        "feedback": null
+      },
+      "execution": {
+        "status": "ok",
+        "columns": [
+          "voivodeship_name",
+          "total_beneficiaries",
+          "total_budget",
+          "total_media_results",
+          "total_social_media_reach"
+        ],
+        "row_count": 16,
+        "preview": [
+          [
+            "dolnośląskie",
+            {
+              "type": "decimal",
+              "value": "26145"
+            },
+            {
+              "type": "decimal",
+              "value": "631156"
+            },
+            {
+              "type": "decimal",
+              "value": "792"
+            },
+            {
+              "type": "decimal",
+              "value": "1288467"
+            }
+          ],
+          [
+            "kujawsko-pomorskie",
+            {
+              "type": "decimal",
+              "value": "11558"
+            },
+            {
+              "type": "decimal",
+              "value": "289997"
+            },
+            {
+              "type": "decimal",
+              "value": "397"
+            },
+            {
+              "type": "decimal",
+              "value": "695271"
+            }
+          ],
+          [
+            "lubelskie",
+            {
+              "type": "decimal",
+              "value": "12940"
+            },
+            {
+              "type": "decimal",
+              "value": "284145"
+            },
+            {
+              "type": "decimal",
+              "value": "316"
+            },
+            {
+              "type": "decimal",
+              "value": "595124"
+            }
+          ],
+          [
+            "lubuskie",
+            {
+              "type": "decimal",
+              "value": "4768"
+            },
+            {
+              "type": "decimal",
+              "value": "146058"
+            },
+            {
+              "type": "decimal",
+              "value": "223"
+            },
+            {
+              "type": "decimal",
+              "value": "409464"
+            }
+          ],
+          [
+            "łódzkie",
+            {
+              "type": "decimal",
+              "value": "16472"
+            },
+            {
+              "type": "decimal",
+              "value": "258696"
+            },
+            {
+              "type": "decimal",
+              "value": "542"
+            },
+            {
+              "type": "decimal",
+              "value": "883641"
+            }
+          ],
+          [
+            "małopolskie",
+            {
+              "type": "decimal",
+              "value": "13633"
+            },
+            {
+              "type": "decimal",
+              "value": "468112"
+            },
+            {
+              "type": "decimal",
+              "value": "452"
+            },
+            {
+              "type": "decimal",
+              "value": "1067834"
+            }
+          ],
+          [
+            "mazowieckie",
+            {
+              "type": "decimal",
+              "value": "23383"
+            },
+            {
+              "type": "decimal",
+              "value": "726582"
+            },
+            {
+              "type": "decimal",
+              "value": "843"
+            },
+            {
+              "type": "decimal",
+              "value": "1655049"
+            }
+          ],
+          [
+            "opolskie",
+            {
+              "type": "decimal",
+              "value": "10914"
+            },
+            {
+              "type": "decimal",
+              "value": "280338"
+            },
+            {
+              "type": "decimal",
+              "value": "366"
+            },
+            {
+              "type": "decimal",
+              "value": "473616"
+            }
+          ],
+          [
+            "podkarpackie",
+            {
+              "type": "decimal",
+              "value": "13087"
+            },
+            {
+              "type": "decimal",
+              "value": "333754"
+            },
+            {
+              "type": "decimal",
+              "value": "384"
+            },
+            {
+              "type": "decimal",
+              "value": "697429"
+            }
+          ],
+          [
+            "podlaskie",
+            {
+              "type": "decimal",
+              "value": "13698"
+            },
+            {
+              "type": "decimal",
+              "value": "492722"
+            },
+            {
+              "type": "decimal",
+              "value": "639"
+            },
+            {
+              "type": "decimal",
+              "value": "894581"
+            }
+          ],
+          [
+            "pomorskie",
+            {
+              "type": "decimal",
+              "value": "9382"
+            },
+            {
+              "type": "decimal",
+              "value": "200265"
+            },
+            {
+              "type": "decimal",
+              "value": "292"
+            },
+            {
+              "type": "decimal",
+              "value": "543490"
+            }
+          ],
+          [
+            "śląskie",
+            {
+              "type": "decimal",
+              "value": "52055"
+            },
+            {
+              "type": "decimal",
+              "value": "1215508"
+            },
+            {
+              "type": "decimal",
+              "value": "1536"
+            },
+            {
+              "type": "decimal",
+              "value": "2688663"
+            }
+          ],
+          [
+            "świętokrzyskie",
+            {
+              "type": "decimal",
+              "value": "7871"
+            },
+            {
+              "type": "decimal",
+              "value": "225288"
+            },
+            {
+              "type": "decimal",
+              "value": "302"
+            },
+            {
+              "type": "decimal",
+              "value": "701662"
+            }
+          ],
+          [
+            "warmińsko-mazurskie",
+            {
+              "type": "decimal",
+              "value": "8143"
+            },
+            {
+              "type": "decimal",
+              "value": "208304"
+            },
+            {
+              "type": "decimal",
+              "value": "306"
+            },
+            {
+              "type": "decimal",
+              "value": "345649"
+            }
+          ],
+          [
+            "wielkopolskie",
+            {
+              "type": "decimal",
+              "value": "18224"
+            },
+            {
+              "type": "decimal",
+              "value": "603200"
+            },
+            {
+              "type": "decimal",
+              "value": "720"
+            },
+            {
+              "type": "decimal",
+              "value": "994583"
+            }
+          ],
+          [
+            "zachodniopomorskie",
+            {
+              "type": "decimal",
+              "value": "20599"
+            },
+            {
+              "type": "decimal",
+              "value": "533222"
+            },
+            {
+              "type": "decimal",
+              "value": "617"
+            },
+            {
+              "type": "decimal",
+              "value": "975142"
+            }
+          ]
+        ],
+        "result_file": "logs/badanie_M1_high_gemini-flash_r2_20261118T231238Z_eda5c0e5/result-01.jsonl",
+        "error": null,
+        "error_code": null,
+        "duration_seconds": 0.64
+      },
+      "evaluation_source": "database",
+      "comparison": {
+        "match": false,
+        "reason": "No model column has values matching the expected column: SUM(pd.project_budget), SUM(pd.project_beneficiary), SUM(pd.project_media_articles_execution), SUM(pd.project_communication_reach).",
+        "expected_rows": 16,
+        "actual_rows": 16,
+        "expected_columns": [
+          "voivodeship_name",
+          "SUM(pd.project_budget)",
+          "SUM(pd.project_beneficiary)",
+          "SUM(pd.project_media_articles_execution)",
+          "SUM(pd.project_communication_reach)"
+        ],
+        "actual_columns": [
+          "voivodeship_name",
+          "total_beneficiaries",
+          "total_budget",
+          "total_media_results",
+          "total_social_media_reach"
+        ],
+        "column_mapping": {
+          "voivodeship_name": "voivodeship_name",
+          "SUM(pd.project_budget)": "total_beneficiaries",
+          "SUM(pd.project_beneficiary)": "total_budget",
+          "SUM(pd.project_media_articles_execution)": "total_media_results",
+          "SUM(pd.project_communication_reach)": "total_social_media_reach"
+        },
+        "missing_rows": [
+          [
+            "dolnośląskie",
+            "1058269",
+            "41339",
+            "1328",
+            "1938877"
+          ],
+          [
+            "kujawsko-pomorskie",
+            "628842",
+            "23067",
+            "702",
+            "1270633"
+          ],
+          [
+            "lubelskie",
+            "417657",
+            "17622",
+            "433",
+            "840722"
+          ],
+          [
+            "lubuskie",
+            "279373",
+            "8862",
+            "352",
+            "629737"
+          ],
+          [
+            "mazowieckie",
+            "1079228",
+            "37914",
+            "1410",
+            "2466960"
+          ],
+          [
+            "małopolskie",
+            "836401",
+            "27869",
+            "929",
+            "1876048"
+          ],
+          [
+            "opolskie",
+            "455838",
+            "19311",
+            "668",
+            "718504"
+          ],
+          [
+            "podkarpackie",
+            "489408",
+            "20660",
+            "703",
+            "1177938"
+          ],
+          [
+            "podlaskie",
+            "754492",
+            "21990",
+            "986",
+            "1260233"
+          ],
+          [
+            "pomorskie",
+            "494714",
+            "23655",
+            "591",
+            "1238594"
+          ]
+        ],
+        "extra_rows": [
+          [
+            "dolnośląskie",
+            "26145",
+            "631156",
+            "792",
+            "1288467"
+          ],
+          [
+            "kujawsko-pomorskie",
+            "11558",
+            "289997",
+            "397",
+            "695271"
+          ],
+          [
+            "lubelskie",
+            "12940",
+            "284145",
+            "316",
+            "595124"
+          ],
+          [
+            "lubuskie",
+            "4768",
+            "146058",
+            "223",
+            "409464"
+          ],
+          [
+            "łódzkie",
+            "16472",
+            "258696",
+            "542",
+            "883641"
+          ],
+          [
+            "małopolskie",
+            "13633",
+            "468112",
+            "452",
+            "1067834"
+          ],
+          [
+            "mazowieckie",
+            "23383",
+            "726582",
+            "843",
+            "1655049"
+          ],
+          [
+            "opolskie",
+            "10914",
+            "280338",
+            "366",
+            "473616"
+          ],
+          [
+            "podkarpackie",
+            "13087",
+            "333754",
+            "384",
+            "697429"
+          ],
+          [
+            "podlaskie",
+            "13698",
+            "492722",
+            "639",
+            "894581"
+          ]
+        ],
+        "missing_count": 16,
+        "extra_count": 16,
+        "expected_file": "9.csv"
+      },
+      "comparisons": [
+        {
+          "expected_file": "9.csv",
+          "match": false,
+          "reason": "No model column has values matching the expected column: SUM(pd.project_budget), SUM(pd.project_beneficiary), SUM(pd.project_media_articles_execution), SUM(pd.project_communication_reach)."
+        }
+      ],
+      "result_evaluation_source": "operator_after_mismatch",
+      "feedback": "When project information is duplicated, prefer the data stored in the 'project_data' table.",
+      "feedback_source": "operator"
+    },
+    {
+      "number": 2,
+      "response": "To incorporate the requirement of preferring data from `project_data` when project information is duplicated between `projects` and `project_data` (specifically `school_id`), we use `COALESCE(pd.school_id, p.school_id)` when joining the `schools` table.\n\n```sql\nSELECT \n    v.voivodeship_name,\n    SUM(pd.project_beneficiary) AS total_beneficiaries,\n    SUM(pd.project_budget) AS total_budget,\n    SUM(pd.project_media_articles_execution) AS total_media_results,\n    SUM(pd.project_communication_reach) AS total_social_media_reach\nFROM projects p\nJOIN project_data pd ON p.project_id = pd.project_id\nJOIN schools s ON COALESCE(pd.school_id, p.school_id) = s.school_id\nJOIN voivodeships v ON s.school_voivodeship_code = v.voivodeship_id\nWHERE p.project_completed = 1\n  AND p.project_active = 1\n  AND p.project_type = 'project'\nGROUP BY v.voivodeship_id, v.voivodeship_name;\n```",
+      "response_id": "EjH-av2eJ6LOvdIPqYW2mAE",
+      "stop_reason": "FinishReason.STOP",
+      "usage": {
+        "cache_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 18977
+          }
+        ],
+        "cached_content_token_count": 18977,
+        "candidates_token_count": 285,
+        "prompt_token_count": 21428,
+        "prompt_tokens_details": [
+          {
+            "modality": "TEXT",
+            "token_count": 21428
+          }
+        ],
+        "thoughts_token_count": 3760,
+        "total_token_count": 25473
+      },
+      "generation_seconds": 30.639,
+      "sql": "SELECT \n    v.voivodeship_name,\n    SUM(pd.project_beneficiary) AS total_beneficiaries,\n    SUM(pd.project_budget) AS total_budget,\n    SUM(pd.project_media_articles_execution) AS total_media_results,\n    SUM(pd.project_communication_reach) AS total_social_media_reach\nFROM projects p\nJOIN project_data pd ON p.project_id = pd.project_id\nJOIN schools s ON COALESCE(pd.school_id, p.school_id) = s.school_id\nJOIN voivodeships v ON s.school_voivodeship_code = v.voivodeship_id\nWHERE p.project_completed = 1\n  AND p.project_active = 1\n  AND p.project_type = 'project'\nGROUP BY v.voivodeship_id, v.voivodeship_name;",
+      "executed": true,
+      "compiled": true,
+      "result_matches": true,
+      "error_type": null,
+      "counted": true,
+      "validation": {
+        "ok": true,
+        "sql": "SELECT \n    v.voivodeship_name,\n    SUM(pd.project_beneficiary) AS total_beneficiaries,\n    SUM(pd.project_budget) AS total_budget,\n    SUM(pd.project_media_articles_execution) AS total_media_results,\n    SUM(pd.project_communication_reach) AS total_social_media_reach\nFROM projects p\nJOIN project_data pd ON p.project_id = pd.project_id\nJOIN schools s ON COALESCE(pd.school_id, p.school_id) = s.school_id\nJOIN voivodeships v ON s.school_voivodeship_code = v.voivodeship_id\nWHERE p.project_completed = 1\n  AND p.project_active = 1\n  AND p.project_type = 'project'\nGROUP BY v.voivodeship_id, v.voivodeship_name;",
+        "code": "select",
+        "feedback": null
+      },
+      "execution": {
+        "status": "ok",
+        "columns": [
+          "voivodeship_name",
+          "total_beneficiaries",
+          "total_budget",
+          "total_media_results",
+          "total_social_media_reach"
+        ],
+        "row_count": 16,
+        "preview": [
+          [
+            "dolnośląskie",
+            {
+              "type": "decimal",
+              "value": "41339"
+            },
+            {
+              "type": "decimal",
+              "value": "1058269"
+            },
+            {
+              "type": "decimal",
+              "value": "1328"
+            },
+            {
+              "type": "decimal",
+              "value": "1938877"
+            }
+          ],
+          [
+            "kujawsko-pomorskie",
+            {
+              "type": "decimal",
+              "value": "23067"
+            },
+            {
+              "type": "decimal",
+              "value": "628842"
+            },
+            {
+              "type": "decimal",
+              "value": "702"
+            },
+            {
+              "type": "decimal",
+              "value": "1270633"
+            }
+          ],
+          [
+            "lubelskie",
+            {
+              "type": "decimal",
+              "value": "17622"
+            },
+            {
+              "type": "decimal",
+              "value": "417657"
+            },
+            {
+              "type": "decimal",
+              "value": "433"
+            },
+            {
+              "type": "decimal",
+              "value": "840722"
+            }
+          ],
+          [
+            "lubuskie",
+            {
+              "type": "decimal",
+              "value": "8862"
+            },
+            {
+              "type": "decimal",
+              "value": "279373"
+            },
+            {
+              "type": "decimal",
+              "value": "352"
+            },
+            {
+              "type": "decimal",
+              "value": "629737"
+            }
+          ],
+          [
+            "łódzkie",
+            {
+              "type": "decimal",
+              "value": "29450"
+            },
+            {
+              "type": "decimal",
+              "value": "569914"
+            },
+            {
+              "type": "decimal",
+              "value": "884"
+            },
+            {
+              "type": "decimal",
+              "value": "1620834"
+            }
+          ],
+          [
+            "małopolskie",
+            {
+              "type": "decimal",
+              "value": "27869"
+            },
+            {
+              "type": "decimal",
+              "value": "836401"
+            },
+            {
+              "type": "decimal",
+              "value": "929"
+            },
+            {
+              "type": "decimal",
+              "value": "1876048"
+            }
+          ],
+          [
+            "mazowieckie",
+            {
+              "type": "decimal",
+              "value": "37914"
+            },
+            {
+              "type": "decimal",
+              "value": "1079228"
+            },
+            {
+              "type": "decimal",
+              "value": "1410"
+            },
+            {
+              "type": "decimal",
+              "value": "2466960"
+            }
+          ],
+          [
+            "opolskie",
+            {
+              "type": "decimal",
+              "value": "19311"
+            },
+            {
+              "type": "decimal",
+              "value": "455838"
+            },
+            {
+              "type": "decimal",
+              "value": "668"
+            },
+            {
+              "type": "decimal",
+              "value": "718504"
+            }
+          ],
+          [
+            "podkarpackie",
+            {
+              "type": "decimal",
+              "value": "20660"
+            },
+            {
+              "type": "decimal",
+              "value": "489408"
+            },
+            {
+              "type": "decimal",
+              "value": "703"
+            },
+            {
+              "type": "decimal",
+              "value": "1177938"
+            }
+          ],
+          [
+            "podlaskie",
+            {
+              "type": "decimal",
+              "value": "21990"
+            },
+            {
+              "type": "decimal",
+              "value": "754492"
+            },
+            {
+              "type": "decimal",
+              "value": "986"
+            },
+            {
+              "type": "decimal",
+              "value": "1260233"
+            }
+          ],
+          [
+            "pomorskie",
+            {
+              "type": "decimal",
+              "value": "23655"
+            },
+            {
+              "type": "decimal",
+              "value": "494714"
+            },
+            {
+              "type": "decimal",
+              "value": "591"
+            },
+            {
+              "type": "decimal",
+              "value": "1238594"
+            }
+          ],
+          [
+            "śląskie",
+            {
+              "type": "decimal",
+              "value": "85661"
+            },
+            {
+              "type": "decimal",
+              "value": "2091601"
+            },
+            {
+              "type": "decimal",
+              "value": "2615"
+            },
+            {
+              "type": "decimal",
+              "value": "4411444"
+            }
+          ],
+          [
+            "świętokrzyskie",
+            {
+              "type": "decimal",
+              "value": "16741"
+            },
+            {
+              "type": "decimal",
+              "value": "487451"
+            },
+            {
+              "type": "decimal",
+              "value": "694"
+            },
+            {
+              "type": "decimal",
+              "value": "1136560"
+            }
+          ],
+          [
+            "warmińsko-mazurskie",
+            {
+              "type": "decimal",
+              "value": "15179"
+            },
+            {
+              "type": "decimal",
+              "value": "438060"
+            },
+            {
+              "type": "decimal",
+              "value": "507"
+            },
+            {
+              "type": "decimal",
+              "value": "729181"
+            }
+          ],
+          [
+            "wielkopolskie",
+            {
+              "type": "decimal",
+              "value": "28962"
+            },
+            {
+              "type": "decimal",
+              "value": "1041928"
+            },
+            {
+              "type": "decimal",
+              "value": "1190"
+            },
+            {
+              "type": "decimal",
+              "value": "1689943"
+            }
+          ],
+          [
+            "zachodniopomorskie",
+            {
+              "type": "decimal",
+              "value": "29651"
+            },
+            {
+              "type": "decimal",
+              "value": "773749"
+            },
+            {
+              "type": "decimal",
+              "value": "912"
+            },
+            {
+              "type": "decimal",
+              "value": "1536684"
+            }
+          ]
+        ],
+        "result_file": "logs/badanie_M1_high_gemini-flash_r2_20261118T231238Z_eda5c0e5/result-02.jsonl",
+        "error": null,
+        "error_code": null,
+        "duration_seconds": 0.821
+      },
+      "evaluation_source": "database",
+      "comparison": {
+        "match": true,
+        "reason": "The result matches the expected result.",
+        "expected_rows": 16,
+        "actual_rows": 16,
+        "expected_columns": [
+          "voivodeship_name",
+          "SUM(pd.project_budget)",
+          "SUM(pd.project_beneficiary)",
+          "SUM(pd.project_media_articles_execution)",
+          "SUM(pd.project_communication_reach)"
+        ],
+        "actual_columns": [
+          "voivodeship_name",
+          "total_beneficiaries",
+          "total_budget",
+          "total_media_results",
+          "total_social_media_reach"
+        ],
+        "column_mapping": {
+          "voivodeship_name": "voivodeship_name",
+          "SUM(pd.project_budget)": "total_budget",
+          "SUM(pd.project_beneficiary)": "total_beneficiaries",
+          "SUM(pd.project_media_articles_execution)": "total_media_results",
+          "SUM(pd.project_communication_reach)": "total_social_media_reach"
+        },
+        "missing_rows": [],
+        "extra_rows": [],
+        "missing_count": 0,
+        "extra_count": 0,
+        "expected_file": "9.csv"
+      },
+      "comparisons": [
+        {
+          "expected_file": "9.csv",
+          "match": true,
+          "reason": "The result matches the expected result."
+        }
+      ],
+      "result_evaluation_source": "expected_result"
+    }
+  ],
+  "package_versions": {
+    "sqlglot": "30.24.0",
+    "PyMySQL": "1.2.3",
+    "openai": "3.37.0",
+    "anthropic": "2.3.0",
+    "google-genai": "2.33.0",
+    "mistralai": "3.5.0"
+  },
+  "study": "badanie",
+  "updated_at": "2026-11-18T23:13:53.731364+00:00",
+  "results_source": "synthetic"
+}

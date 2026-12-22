@@ -1,0 +1,90 @@
+task,variant,model,rep,category,reason,log
+E1,high,claude,2,null_group,"Different number of rows: model 9, expected 8.",badanie_E1_high_claude_r2_20261118T200819Z_7bc9728e
+E1,high,claude,3,null_group,"Different number of rows: model 9, expected 8.",badanie_E1_high_claude_r3_20261118T200909Z_95cb8470
+E1,high,mistral-large,2,null_group,"Different number of rows: model 9, expected 8.",badanie_E1_high_mistral-large_r2_20261117T205421Z_27d64efd
+E1,high,mistral-large,3,null_group,"Different number of rows: model 9, expected 8.",badanie_E1_high_mistral-large_r3_20261117T205511Z_06c2d4a2
+E1,low,claude,1,empty_groups,"Different number of rows: model 11, expected 8.",badanie_E1_low_claude_r1_20261118T203708Z_92545997
+E1,low,claude,2,empty_groups,"Different number of rows: model 11, expected 8.",badanie_E1_low_claude_r2_20261118T203717Z_3f81b6f4
+E1,low,claude,3,empty_groups,"Different number of rows: model 11, expected 8.",badanie_E1_low_claude_r3_20261118T203723Z_70f77084
+E1,low,gemini-flash,1,empty_groups,"Different number of rows: model 11, expected 8.",badanie_E1_low_gemini-flash_r1_20261118T203529Z_e84cc68c
+E1,low,gemini-flash,2,empty_groups,"Different number of rows: model 11, expected 8.",badanie_E1_low_gemini-flash_r2_20261118T203602Z_1a158528
+E1,low,gemini-flash,3,empty_groups,"Different number of rows: model 11, expected 8.",badanie_E1_low_gemini-flash_r3_20261118T203648Z_fa50af30
+E2,high,claude,1,empty_groups,"Different number of rows: model 60, expected 55.",badanie_E2_high_claude_r1_20261118T201902Z_7e3ec502
+E2,high,claude,2,empty_groups,"Different number of rows: model 60, expected 55.",badanie_E2_high_claude_r2_20261118T201915Z_b04712b3
+E2,high,claude,3,empty_groups,"Different number of rows: model 60, expected 55.",badanie_E2_high_claude_r3_20261118T201924Z_34757eed
+E2,high,gemini-flash,1,empty_groups,"Different number of rows: model 60, expected 55.",badanie_E2_high_gemini-flash_r1_20261118T201704Z_3c9f40b9
+E2,high,gemini-flash,2,empty_groups,"Different number of rows: model 60, expected 55.",badanie_E2_high_gemini-flash_r2_20261118T201818Z_72b7531a
+E2,high,gemini-flash,3,empty_groups,"Different number of rows: model 60, expected 55.",badanie_E2_high_gemini-flash_r3_20261118T201841Z_6025150c
+E2,low,gemini-flash,1,empty_groups,"Different number of rows: model 60, expected 55.",badanie_E2_low_gemini-flash_r1_20261118T203746Z_38734e35
+E2,low,gemini-flash,2,empty_groups,"Different number of rows: model 60, expected 55.",badanie_E2_low_gemini-flash_r2_20261118T204335Z_edc467d3
+E2,low,gemini-flash,3,empty_groups,"Different number of rows: model 60, expected 55.",badanie_E2_low_gemini-flash_r3_20261118T204437Z_9392b217
+E2,low,mistral-large,1,encoding,No model column has values matching the expected column: id.,badanie_E2_low_mistral-large_r1_20261117T221107Z_660a6944
+E3,high,bielik,3,layout,"Different number of rows: model 2, expected 1.",badanie_E3_high_bielik_r3_20261212T101717Z_0a9eecbb
+E3,high,claude,1,encoding,No model column has values matching the expected column: g_is_teacher.,badanie_E3_high_claude_r1_20261118T201303Z_c229f785
+E3,high,claude,2,encoding,No model column has values matching the expected column: g_is_teacher.,badanie_E3_high_claude_r2_20261118T201343Z_fc00f32b
+E3,high,claude,3,encoding,No model column has values matching the expected column: g_is_teacher.,badanie_E3_high_claude_r3_20261118T201353Z_55eb3e32
+E3,high,devstral,1,encoding,No model column has values matching the expected column: g_is_teacher.,badanie_E3_high_devstral_r1_20261117T211626Z_48cd0edd
+E3,high,devstral,2,encoding,No model column has values matching the expected column: g_is_teacher.,badanie_E3_high_devstral_r2_20261117T211804Z_0155f8fb
+E3,high,devstral,3,encoding,No model column has values matching the expected column: g_is_teacher.,badanie_E3_high_devstral_r3_20261117T212026Z_e9956cc9
+E3,high,gemini-flash,1,encoding,No model column has values matching the expected column: g_is_teacher.,badanie_E3_high_gemini-flash_r1_20261118T200944Z_4fd354b8
+E3,high,gemini-flash,2,encoding,No model column has values matching the expected column: g_is_teacher.,badanie_E3_high_gemini-flash_r2_20261118T201025Z_c4bcc376
+E3,high,gemini-flash,3,encoding,No model column has values matching the expected column: g_is_teacher.,badanie_E3_high_gemini-flash_r3_20261118T201236Z_2dd52052
+E3,low,bielik,1,layout,"Different number of rows: model 2, expected 1.",badanie_E3_low_bielik_r1_20261212T101419Z_4e79c5c8
+E3,low,claude,1,layout,"Different number of rows: model 1, expected 2.",badanie_E3_low_claude_r1_20261118T210013Z_2f3d8adb
+E3,low,claude,2,layout,"Different number of rows: model 1, expected 2.",badanie_E3_low_claude_r2_20261118T210117Z_98bafd19
+E3,low,claude,3,layout,"Different number of rows: model 1, expected 2.",badanie_E3_low_claude_r3_20261118T210153Z_346ad509
+E3,low,devstral,1,layout,"Different number of rows: model 1, expected 2.",badanie_E3_low_devstral_r1_20261117T215934Z_11c0689a
+E3,low,devstral,2,layout,"Different number of rows: model 1, expected 2.",badanie_E3_low_devstral_r2_20261117T220350Z_d2e24ccc
+E3,low,devstral,3,layout,"Different number of rows: model 1, expected 2.",badanie_E3_low_devstral_r3_20261117T220548Z_51d4898d
+E3,low,gemini-flash,1,layout,"Different number of rows: model 1, expected 2.",badanie_E3_low_gemini-flash_r1_20261118T205609Z_3935a23d
+E3,low,gemini-flash,2,encoding,No model column has values matching the expected column: g_is_teacher.,badanie_E3_low_gemini-flash_r2_20261118T205807Z_a3811d36
+E3,low,gemini-flash,3,encoding,No model column has values matching the expected column: g_is_teacher.,badanie_E3_low_gemini-flash_r3_20261118T205919Z_22f615a2
+E4,high,bielik,1,encoding,No model column has values matching the expected column: name.,badanie_E4_high_bielik_r1_20261212T101921Z_b4cd0cc5
+E4,high,bielik,2,encoding,No model column has values matching the expected column: name.,badanie_E4_high_bielik_r2_20261212T102003Z_4af828fc
+E4,high,bielik,3,encoding,No model column has values matching the expected column: name.,badanie_E4_high_bielik_r3_20261212T102359Z_bc806113
+E4,low,pllum,1,encoding,No model column has values matching the expected column: name.,badanie_E4_low_pllum_r1_20261217T233640Z_2a791cdc
+E4,low,pllum,2,encoding,No model column has values matching the expected column: name.,badanie_E4_low_pllum_r2_20261217T233814Z_2b5b37be
+E4,low,pllum,3,encoding,No model column has values matching the expected column: name.,badanie_E4_low_pllum_r3_20261217T233831Z_81d36afd
+H4,low,devstral,2,numeric,"No model column has values matching the expected column: AVG(DATEDIFF(r.real_date, pl.plan_date)).",badanie_H4_low_devstral_r2_20261122T164541Z_bdb05731
+H4,low,devstral,3,numeric,"No model column has values matching the expected column: AVG(DATEDIFF(r.real_date, pl.plan_date)).",badanie_H4_low_devstral_r3_20261122T164918Z_4ec27444
+H4,low,mistral-large,3,numeric,"No model column has values matching the expected column: AVG(DATEDIFF(r.real_date, pl.plan_date)).",badanie_H4_low_mistral-large_r3_20261122T163532Z_9fbef3fe
+M2,high,pllum,2,encoding,No model column has values matching the expected column: category_name.,badanie_M2_high_pllum_r2_20261218T092406Z_07b943c1
+M2,low,pllum,1,encoding,No model column has values matching the expected column: category_name.,badanie_M2_low_pllum_r1_20261218T093336Z_9fe5ccf5
+M3,high,devstral,2,empty_groups,"Different number of rows: model 13, expected 10.",badanie_M3_high_devstral_r2_20261118T233729Z_cb3eea5d
+M3,high,devstral,3,empty_groups,"Different number of rows: model 13, expected 10.",badanie_M3_high_devstral_r3_20261118T233747Z_4eb2eb86
+M3,high,mistral-large,1,empty_groups,"Different number of rows: model 13, expected 10.",badanie_M3_high_mistral-large_r1_20261118T233213Z_f74bc3a1
+M3,high,mistral-large,3,empty_groups,"Different number of rows: model 13, expected 10.",badanie_M3_high_mistral-large_r3_20261118T233605Z_b7ead898
+M3,high,pllum,1,empty_groups,"Different number of rows: model 10, expected 13.",badanie_M3_high_pllum_r1_20261218T093722Z_943b37da
+M3,high,pllum,2,empty_groups,"Different number of rows: model 10, expected 13.",badanie_M3_high_pllum_r2_20261218T093833Z_ca2cb353
+M3,high,pllum,3,empty_groups,"Different number of rows: model 10, expected 13.",badanie_M3_high_pllum_r3_20261218T093917Z_8f11a6fa
+M3,low,bielik,2,empty_groups,"Different number of rows: model 10, expected 13.",badanie_M3_low_bielik_r2_20261217T214130Z_4ebda431
+M3,low,bielik,3,empty_groups,"Different number of rows: model 10, expected 13.",badanie_M3_low_bielik_r3_20261217T214454Z_99820e14
+M3,low,devstral,1,empty_groups,"Different number of rows: model 16, expected 13.",badanie_M3_low_devstral_r1_20261118T234413Z_b73e4173
+M3,low,devstral,2,empty_groups,"Different number of rows: model 16, expected 13.",badanie_M3_low_devstral_r2_20261118T234421Z_1aeb7484
+M3,low,devstral,3,empty_groups,"Different number of rows: model 16, expected 13.",badanie_M3_low_devstral_r3_20261118T234428Z_8185ee84
+M3,low,mistral-large,1,empty_groups,"Different number of rows: model 10, expected 13.",badanie_M3_low_mistral-large_r1_20261118T234207Z_c21734e8
+M3,low,mistral-large,2,empty_groups,"Different number of rows: model 16, expected 13.",badanie_M3_low_mistral-large_r2_20261118T234221Z_c2188b68
+M3,low,mistral-large,3,empty_groups,"Different number of rows: model 16, expected 13.",badanie_M3_low_mistral-large_r3_20261118T234405Z_819d289d
+M3,low,pllum,1,empty_groups,"Different number of rows: model 10, expected 13.",badanie_M3_low_pllum_r1_20261218T093913Z_572c8ccc
+M3,low,pllum,2,empty_groups,"Different number of rows: model 10, expected 13.",badanie_M3_low_pllum_r2_20261218T093941Z_1335cc2c
+M3,low,pllum,3,empty_groups,"Different number of rows: model 10, expected 13.",badanie_M3_low_pllum_r3_20261218T093947Z_738b73cb
+M4,high,claude,1,encoding,No model column has values matching the expected column: grupa.,badanie_M4_high_claude_r1_20261118T233739Z_bb22d1b1
+M4,high,claude,2,encoding,No model column has values matching the expected column: grupa.,badanie_M4_high_claude_r2_20261118T233849Z_8b231b52
+M4,high,claude,3,encoding,No model column has values matching the expected column: grupa.,badanie_M4_high_claude_r3_20261118T233859Z_1db53366
+M4,high,devstral,1,encoding,No model column has values matching the expected column: grupa.,badanie_M4_high_devstral_r1_20261118T233950Z_979d2d1d
+M4,high,devstral,2,encoding,No model column has values matching the expected column: grupa.,badanie_M4_high_devstral_r2_20261118T234011Z_80eacd5a
+M4,high,devstral,3,encoding,No model column has values matching the expected column: grupa.,badanie_M4_high_devstral_r3_20261118T234018Z_3a9b372d
+M4,high,gemini-flash,1,encoding,No model column has values matching the expected column: grupa.,badanie_M4_high_gemini-flash_r1_20261118T232938Z_6ba60566
+M4,high,gemini-flash,2,encoding,No model column has values matching the expected column: grupa.,badanie_M4_high_gemini-flash_r2_20261118T233103Z_1a3f6514
+M4,high,gemini-flash,3,encoding,No model column has values matching the expected column: grupa.,badanie_M4_high_gemini-flash_r3_20261118T233158Z_059969bf
+M4,high,mistral-large,1,encoding,No model column has values matching the expected column: grupa.,badanie_M4_high_mistral-large_r1_20261118T233912Z_cf7ca1a2
+M4,high,mistral-large,2,encoding,No model column has values matching the expected column: grupa.,badanie_M4_high_mistral-large_r2_20261118T233929Z_e1edd0ab
+M4,high,mistral-large,3,encoding,No model column has values matching the expected column: grupa.,badanie_M4_high_mistral-large_r3_20261118T233941Z_e3e85386
+M4,low,devstral,1,encoding,No model column has values matching the expected column: grupa.,badanie_M4_low_devstral_r1_20261122T155850Z_cd33624f
+M4,low,devstral,2,encoding,No model column has values matching the expected column: grupa.,badanie_M4_low_devstral_r2_20261122T160637Z_a8e612a7
+M4,low,devstral,3,encoding,No model column has values matching the expected column: grupa.,badanie_M4_low_devstral_r3_20261122T160730Z_f2809340
+M4,low,gemini-flash,1,encoding,No model column has values matching the expected column: grupa.,badanie_M4_low_gemini-flash_r1_20261122T161134Z_4bc04c30
+M4,low,gemini-flash,2,encoding,No model column has values matching the expected column: grupa.,badanie_M4_low_gemini-flash_r2_20261122T161304Z_aa85a1f3
+M4,low,gemini-flash,3,encoding,No model column has values matching the expected column: grupa.,badanie_M4_low_gemini-flash_r3_20261122T161419Z_bfcc9a88
+M4,low,mistral-large,2,encoding,No model column has values matching the expected column: grupa.,badanie_M4_low_mistral-large_r2_20261122T155421Z_3a6376a7
+M4,low,mistral-large,3,encoding,No model column has values matching the expected column: grupa.,badanie_M4_low_mistral-large_r3_20261122T155757Z_b5a3768b

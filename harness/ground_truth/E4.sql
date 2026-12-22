@@ -1,0 +1,1 @@
+SELECT el.name, COUNT(DISTINCT tel.teacher_id) FROM e_learnings el INNER JOIN teachers_e_learnings tel on el.id = tel.e_learning_id INNER JOIN users u on tel.teacher_id = u.user_id WHERE u.user_active = true AND tel.completed_at IS NOT NULL GROUP BY el.name;

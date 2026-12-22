@@ -1,0 +1,1 @@
+SELECT u.g_is_teacher, COUNT(n.notification_id) FROM notifications n INNER JOIN users u ON n.user_id = u.user_id WHERE n.notification_viewed_at IS NOT NULL AND u.user_active = true GROUP BY u.g_is_teacher;

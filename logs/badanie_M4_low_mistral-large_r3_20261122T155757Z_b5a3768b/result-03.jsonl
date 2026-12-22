@@ -1,0 +1,3 @@
+{"columns": ["project_group", "total_projects", "projects_with_prizes", "prize_rate_percent"]}
+["With supervising teacher", 561, 123, {"type": "decimal", "value": "21.93"}]
+["Without supervising teacher", 481, 103, {"type": "decimal", "value": "21.41"}]

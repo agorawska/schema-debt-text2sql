@@ -1,0 +1,14 @@
+course_name,SUM(q.quiz_passed) / COUNT(*)
+Kurs ambasadorski,0.5828
+Kurs lidera, null
+Kurs mentora, null
+Kurs projektowy 1, null
+Kurs projektowy 10,0.5967
+Kurs projektowy 11,0.5708
+Kurs projektowy 13,0.5676
+Kurs projektowy 2,0.5803
+Kurs projektowy 3,0.5880
+Kurs projektowy 4,0.5755
+Kurs projektowy 6,0.5559
+Kurs projektowy 7,0.5830
+Kurs projektowy 8,0.6000

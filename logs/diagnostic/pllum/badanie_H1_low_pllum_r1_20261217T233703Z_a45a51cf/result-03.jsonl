@@ -1,0 +1,2 @@
+{"columns": ["COUNT(DISTINCT T3.user_id)"]}
+[7]

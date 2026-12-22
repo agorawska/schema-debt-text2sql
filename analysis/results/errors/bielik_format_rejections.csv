@@ -1,0 +1,5 @@
+Reason,Responses,"of these, first responses","of these, code fence directly after `</think>`"
+several SQL blocks,41,31,23
+no SQL (text only),7,3,0
+one block with alternative queries,1,1,1
+all,49,35,24

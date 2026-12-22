@@ -1,0 +1,3 @@
+{"columns": ["has_teacher", "completed_projects", "prized_projects", "prize_rate"]}
+[1, 561, {"type": "decimal", "value": "123"}, {"type": "decimal", "value": "0.2193"}]
+[0, 481, {"type": "decimal", "value": "103"}, {"type": "decimal", "value": "0.2141"}]

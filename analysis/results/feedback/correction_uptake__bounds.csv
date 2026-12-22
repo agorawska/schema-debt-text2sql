@@ -1,0 +1,11 @@
+Models,Uses,Taken up,Next query not executable,Lower bound,Upper bound,"Taken up, if the next query executed"
+large API,393,352,16,90%,94%,352/377 (93%)
+self-deployed,584,187,245,32%,74%,187/339 (55%)
+Claude Opus 5.5,84,83,0,99%,99%,83/84 (99%)
+Gemini 3.8 Flash,87,86,0,99%,99%,86/87 (99%)
+Devstral,119,97,12,82%,92%,97/107 (91%)
+Mistral Large,103,86,4,83%,87%,86/99 (87%)
+PLLuM,238,99,79,42%,75%,99/159 (62%)
+Bielik,159,52,51,33%,65%,52/108 (48%)
+EuroLLM,116,29,62,25%,78%,29/54 (54%)
+ALIA,71,7,53,10%,85%,7/18 (39%)

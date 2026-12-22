@@ -1,0 +1,6 @@
+Per task,E1,E2,E3,E4,M1,M2,M3,M4,H1,H2,H3,H4,rho,p
+Solved by the first response (of 48),31,11,3,9,0,12,34,11,3,12,18,11,,
+Debt forms: all forms (used in the paper),3,4,4,1,5,2,1,3,4,3,2,3,-0.67,0.020
+Debt forms: without legacy and empty tables,2,3,2,1,4,1,1,2,3,3,2,3,-0.48,0.114
+Debt forms: also without foreign keys missing in legacy tables,2,2,2,1,3,1,1,1,3,3,2,3,-0.37,0.238
+Difficulty group,0,0,0,0,1,1,1,1,2,2,2,2,0.10,0.757

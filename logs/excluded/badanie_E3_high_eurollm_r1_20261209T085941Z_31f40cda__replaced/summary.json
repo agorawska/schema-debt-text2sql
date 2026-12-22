@@ -1,0 +1,34 @@
+{
+  "trial_id": "fe939e40-2e1a-43a4-ad17-135f2ea4f3da",
+  "model": "eurollm",
+  "task": "E3_high",
+  "repetition": 1,
+  "status": "failed_budget",
+  "phase": "FINISHED",
+  "turn_count": 5,
+  "errors": {
+    "syntactic": 4,
+    "semantic": 1
+  },
+  "repeated_sql_turns": [],
+  "initial_valid_sql": true,
+  "initial_ex": false,
+  "final_ex": false,
+  "initial_compiled": true,
+  "final_compiled": null,
+  "metric_complete": true,
+  "seed": 80029262,
+  "sampling": {
+    "temperature": 0.05,
+    "top_p": 0.9
+  },
+  "expected_results": [
+    "3.csv",
+    "3_alt_1.csv",
+    "3_alt_2.csv"
+  ],
+  "final_matched_expected": null,
+  "final_auto_match": null,
+  "final_result_evaluation_source": null,
+  "generation_warnings": []
+}

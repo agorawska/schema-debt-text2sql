@@ -1,0 +1,9 @@
+model,group,trials,initial_valid_sql,initial_ex,initial_ex_low,initial_ex_high,final_ex,final_ex_low,final_ex_high,solved_after_feedback,unsolved,avg_turns,avg_turns_solved,syntactic_errors_per_trial,semantic_errors_per_trial,configs_solved_3_of_3,configs_solved_at_least_1_of_3,unsolved_on_syntactic_budget
+Claude Opus 5.5,large API,72,72,39,8,31,72,36,36,33,0,1.5278,1.5278,0.0,0.5278,24,24,0
+Gemini 3.8 Flash,large API,72,72,36,7,29,72,36,36,36,0,1.5833,1.5833,0.0,0.5833,24,24,0
+Devstral,large API,72,62,25,6,19,70,34,36,45,2,2.0972,2.0,0.2222,0.9028,22,24,0
+Mistral Large,large API,72,68,31,7,24,66,33,33,35,6,1.9583,1.7727,0.0833,0.9583,22,22,0
+PLLuM,self-deployed,72,50,11,3,8,33,18,15,22,39,3.8333,2.1515,1.2917,2.0833,8,14,15
+Bielik,self-deployed,72,22,7,3,4,31,16,15,24,41,4.125,2.9032,1.9167,1.7778,6,15,19
+EuroLLM,self-deployed,72,21,6,3,3,8,4,4,2,64,4.3333,1.5,3.1806,1.0417,2,4,53
+ALIA,self-deployed,72,13,0,0,0,0,0,0,0,72,4.2639,,3.7917,0.4722,0,0,67

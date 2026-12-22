@@ -1,0 +1,2 @@
+{"columns": ["teacher_status", "total_active_projects", "projects_with_prizes", "prize_percentage"]}
+["With teacher", 1042, 226, {"type": "decimal", "value": "21.69"}]

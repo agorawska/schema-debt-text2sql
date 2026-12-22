@@ -1,0 +1,18 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+run.lock
+# written by the tools
+.synthetic/
+logs_excluded/
+logs_export_*/
+logs_*backup*.tar.gz
+.idea/
+.DS_Store
+tools/ddl/removed_lines.txt
+paper/
+.aris/
+~$*.xlsx
+# copied from harness/simplified_ddl.sql by schema_debt/detectors/source/study_ddl.py
+schema_debt/detectors/data/compact_schema.sql

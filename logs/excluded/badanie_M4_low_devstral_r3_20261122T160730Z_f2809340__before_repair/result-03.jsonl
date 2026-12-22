@@ -1,0 +1,3 @@
+{"columns": ["teacher_supervisor_status", "total_completed_projects", "projects_with_prizes", "prize_percentage"]}
+["With teacher supervisor", 561, 123, {"type": "decimal", "value": "21.93"}]
+["Without teacher supervisor", 481, 103, {"type": "decimal", "value": "21.41"}]

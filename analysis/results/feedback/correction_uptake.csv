@@ -1,0 +1,13 @@
+models,family,uses,taken up,same context needed again,query resent unchanged,next query not executable
+large API,business filter,226,220,0,0,6
+large API,business term,55,48,4,0,3
+large API,misleading element,86,62,16,1,7
+large API,relational path,13,10,2,1,0
+large API,aggregation (wrong result),12,11,1,0,0
+large API,repeated query,1,1,0,0,0
+self-deployed,business filter,244,124,14,4,102
+self-deployed,business term,129,27,45,8,49
+self-deployed,misleading element,95,15,20,11,49
+self-deployed,relational path,57,4,20,10,23
+self-deployed,aggregation (wrong result),41,15,12,1,13
+self-deployed,repeated query,18,2,7,0,9

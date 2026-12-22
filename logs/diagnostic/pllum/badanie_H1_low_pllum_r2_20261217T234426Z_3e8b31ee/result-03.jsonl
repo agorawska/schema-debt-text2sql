@@ -1,0 +1,2 @@
+{"columns": ["COUNT(DISTINCT T1.project_owner_user_id)"]}
+[0]

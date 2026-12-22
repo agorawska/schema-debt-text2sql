@@ -1,0 +1,468 @@
+tool,rule,table,other_table,column_or_match,assessment,reason
+DbDeo,Adjacency List,projects,,project_mentor_project_id,Confirmed,The table has a foreign key to itself.
+DbDeo,Duplicate Column Names,ai_contest_school_ranking,alumn_professional_experience,position,Confirmed,The column has different base types in the two tables. Types: int here and varchar(255) in alumn_professional_experience.
+DbDeo,Duplicate Column Names,ai_contestants,article_partners,id,Confirmed,The column has different base types in the two tables. Types: varchar(26) here and int in article_partners.
+DbDeo,Duplicate Column Names,alumn_certificates,certificates,certificate_id,Confirmed,The column has different base types in the two tables. Types: int here and varchar(255) in certificates.
+DbDeo,Duplicate Column Names,alumn_info,landings,updated_at,Confirmed,The column has different base types in the two tables. Types: timestamp here and datetime in landings.
+DbDeo,Duplicate Column Names,articles,partners_page_sections,partner_id,Confirmed,The column has different base types in the two tables. Types: int here and varchar(255) in partners_page_sections.
+DbDeo,Duplicate Column Names,old_prizes,prizes,prize_level,Confirmed,The column has different base types in the two tables. Types: int here and varchar(255) in prizes.
+DbDeo,Duplicate Column Names,old_projects,projects_history,project_original_id,Confirmed,The column has different base types in the two tables. Types: int here and bigint in projects_history.
+DbDeo,Duplicate Column Names,partners,teams,header,Confirmed,The column has different base types in the two tables. Types: json here and varchar(40) in teams.
+DbDeo,Duplicate Column Names,partners_page_sections,session,data,Confirmed,The column has different base types in the two tables. Types: json here and text in session.
+DbDeo,Duplicate Column Names,project_data,project_leader,logo_image,Confirmed,The column has different base types in the two tables. Types: int here and varchar(255) in project_leader.
+DbDeo,Duplicate Column Names,project_data,projects,project_desc,Confirmed,The column has different base types in the two tables. Types: varchar(1000) here and text in projects.
+DbDeo,Duplicate Column Names,project_data,projects_history,project_format,Confirmed,The column has different base types in the two tables. Types: int here and varchar(255) in projects_history.
+DbDeo,Duplicate Column Names,project_data,projects_history,project_topic,Confirmed,The column has different base types in the two tables. Types: int here and varchar(255) in projects_history.
+DbDeo,Duplicate Column Names,project_members_removes,reason_unsubscribe,reason,Confirmed,The column has different base types in the two tables. Types: varchar(1000) here and text in reason_unsubscribe.
+DbDeo,God Table,alumn_info,,,Confirmed,The table has more than 10 columns. Number of columns: 14.
+DbDeo,God Table,articles,,,Confirmed,The table has more than 10 columns. Number of columns: 11.
+DbDeo,God Table,course,,,Confirmed,The table has more than 10 columns. Number of columns: 30.
+DbDeo,God Table,course_stage,,,Confirmed,The table has more than 10 columns. Number of columns: 11.
+DbDeo,God Table,custom_filters_tags,,,Confirmed,The table has more than 10 columns. Number of columns: 12.
+DbDeo,God Table,email,,,Confirmed,The table has more than 10 columns. Number of columns: 16.
+DbDeo,God Table,exam,,,Confirmed,The table has more than 10 columns. Number of columns: 26.
+DbDeo,God Table,landings,,,Confirmed,The table has more than 10 columns. Number of columns: 18.
+DbDeo,God Table,news,,,Confirmed,The table has more than 10 columns. Number of columns: 13.
+DbDeo,God Table,partners,,,Confirmed,The table has more than 10 columns. Number of columns: 24.
+DbDeo,God Table,payments,,,Confirmed,The table has more than 10 columns. Number of columns: 14.
+DbDeo,God Table,points_types,,,Confirmed,The table has more than 10 columns. Number of columns: 12.
+DbDeo,God Table,project_data,,,Confirmed,The table has more than 10 columns. Number of columns: 28.
+DbDeo,God Table,project_leader,,,Confirmed,The table has more than 10 columns. Number of columns: 13.
+DbDeo,God Table,projects,,,Confirmed,The table has more than 10 columns. Number of columns: 37.
+DbDeo,God Table,projects_history,,,Confirmed,The table has more than 10 columns. Number of columns: 14.
+DbDeo,God Table,projects_requests,,,Confirmed,The table has more than 10 columns. Number of columns: 13.
+DbDeo,God Table,removes,,,Confirmed,The table has more than 10 columns. Number of columns: 13.
+DbDeo,God Table,resignations,,,Confirmed,The table has more than 10 columns. Number of columns: 12.
+DbDeo,God Table,schools,,,Confirmed,The table has more than 10 columns. Number of columns: 38.
+DbDeo,God Table,users,,,Confirmed,The table has more than 10 columns. Number of columns: 46.
+DbDeo,Index Shotgun,(whole schema),,,Unclear,"The file contains no CREATE INDEX statement, but indexes may have been left out of it."
+DbDeo,Index Shotgun,alumn_info,,info_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,alumn_professional_experience_attribs,,attrib_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,article_partners,,id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,articles,,article_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,certificates,,certificate_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,communication_history,,communication_history_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,course,,course_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,course_base_type,,base_type_name,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,course_category,,category_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,course_price_tiers,,tier_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,course_stage,,course_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,course_stage,,stage_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,e_learnings,,id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,exam,,exam_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,exam_case,,case_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,exam_quiz,,quiz_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,faq_category,,category_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,feedback,,feedback_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,feedback_attributes,,attribute_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,feedback_attributes_categories,,category_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,files,,file_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,interest_industries,,industry_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,invitations,,invitation_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,news,,news_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,partners,,id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,payments,,payment_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,points_categories,,category_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,points_types,,type_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,prizes,,prize_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,project_course,,project_course_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,project_format,,format_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,project_topic,,topic_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,projects,,project_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,projects_history,,project_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,projects_stage,,project_stage_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,questions,,question_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,questions_answers,,answer_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,quiz,,quiz_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,school_subjects,,id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,schools,,school_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,users,,user_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,voivodeships,,voivodeship_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Index Shotgun,work_industries,,industry_id,False alarm,"InnoDB requires an index on a column referenced by a foreign key, so the index exists."
+DbDeo,Metadata as Data,old_projects_meta,,,False alarm,"The table has no column for values, so it does not store attributes as rows."
+DbDeo,Multicolumn Attribute,alumn_info,,,Confirmed,"The column names differ only by a number, which suggests repeated attributes. Columns: agree1, agree2, agree3, agree4."
+DbDeo,Multicolumn Attribute,payments,,,False alarm,No column names in this table differ only by a number. The rule matched a prefix with a digit.
+DbDeo,Multicolumn Attribute,pitch_contest_requests,,,Confirmed,"The column names differ only by a number, which suggests repeated attributes. Columns: user_agree1, user_agree2."
+DbDeo,Multicolumn Attribute,users,,,Confirmed,"The column names differ only by a number, which suggests repeated attributes. Columns: user_accept_1, user_accept_2, user_accept_3, user_accept_4, user_accept_5."
+DbDeo,Obsolete Column Types,alumn_professional_experience,,responsibilities,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,articles,,article_text,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,certificate_discounts,,certificate_discount_information,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,communication_history,,communication_body,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,communication_history,,communication_subject,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,course,,course_author,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,course,,course_certificate_price_desc,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,course,,course_desc,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,course,,course_long_desc,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,course,,course_recommendations,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,course,,course_requirements,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,course_stage,,stage_desc,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,custom_filters,,filter,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,email,,email_content,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,email,,email_html,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,email,,email_params,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,email,,email_text,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,email_templates,,email_template_required_fields,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,exam,,exam_case_text,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,exam_case,,case_text,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,faq,,faq_desc,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,landings,,user_comment,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,news,,news_text,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,notification,,notification_params,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,notification,,notification_subject,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,points_projects,,point_value,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,points_types,,type_badge_desc,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,prizes,,prize_desc,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,project_data,,project_desc_long,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,projects,,project_desc,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,projects,,project_points,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,projects_history,,project_desc,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,projects_members_points,,point_value,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,reason_unsubscribe,,reason,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,registration_discount_changes,,wallet_body_text,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,registration_discount_changes,,wallet_bottom_text,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,removes,,remove_reason,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,resignations,,resignation_reason,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,session,,data,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,translations,,text,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+DbDeo,Obsolete Column Types,users,,user_desc,False alarm,"This is a regular, non-deprecated type in MySQL, while the rule originates from SQL Server."
+SQLCheck,NULL Usage,ai_contest_school_ranking,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,ai_contest_school_ranking,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Multi-Valued Attribute,ai_contestants,,id varchar,False alarm,A primary or foreign key holds a single value rather than a list. Column: id.
+SQLCheck,Generic Primary Key,ai_contestants,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,ai_contestants,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,ai_contestants,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,alumn_certificates,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,alumn_certificates,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,alumn_education,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,alumn_education,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Metadata Tribbles,alumn_info,,agree4,Confirmed,"The table has numbered names, which suggest repeated attributes. Names: agree1, agree2, agree3, agree4."
+SQLCheck,NULL Usage,alumn_info,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,alumn_info,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,alumn_interest_industry,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,alumn_interest_industry,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,alumn_professional_experience,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,alumn_professional_experience,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,alumn_professional_experience_attribs,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,alumn_professional_experience_attribs,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,alumn_professional_experience_user_attribs,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,alumn_professional_experience_user_attribs,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,alumn_work_industry,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,alumn_work_industry,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,article_partners,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,article_partners,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,article_partners,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,articles,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,articles,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,articles,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,certificate_discounts,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,certificate_discounts,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Multi-Valued Attribute,certificates,,id varchar,False alarm,A primary or foreign key holds a single value rather than a list. Column: certificate_id.
+SQLCheck,NULL Usage,certificates,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,certificates,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Multi-Valued Attribute,city,,id varchar,False alarm,A primary or foreign key holds a single value rather than a list. Column: voivodeship_id.
+SQLCheck,NULL Usage,city,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,city,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,communication_history,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,communication_history,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Multi-Valued Attribute,course,,id varchar,False alarm,A primary or foreign key holds a single value rather than a list. Column: certificate_id.
+SQLCheck,Recursive Dependency,course,,references course,False alarm,"The table has no foreign key to itself. The rule matched course_base_type, course_category."
+SQLCheck,NULL Usage,course,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,course,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,course,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,course_base_type,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,course_base_type,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,course_category,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,course_category,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,course_constraint,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,course_constraint,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Recursive Dependency,course_price,,references course_price,False alarm,The table has no foreign key to itself. The rule matched course_price_tiers.
+SQLCheck,NULL Usage,course_price,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,course_price,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,course_price_tiers,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,course_price_tiers,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,course_stage,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,course_stage,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,course_stage,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,custom_filters,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,custom_filters,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,custom_filters_tags,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,custom_filters_tags,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,e_learnings,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,e_learnings,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,e_learnings,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Multi-Valued Attribute,editions,,id varchar,False alarm,A primary or foreign key holds a single value rather than a list. Column: id.
+SQLCheck,Generic Primary Key,editions,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,editions,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,editions,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,email,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,email,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,email,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,email_templates,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,email_templates,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,email_tracking,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,email_tracking,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,enea_contest,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,enea_contest,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,enea_contest,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,events_visits,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,events_visits,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Recursive Dependency,exam,,references exam,False alarm,The table has no foreign key to itself. The rule matched exam_case.
+SQLCheck,NULL Usage,exam,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,exam,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,exam,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,exam_case,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,exam_case,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,exam_quiz,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,exam_quiz,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,exam_quiz_answers,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,exam_quiz_answers,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Multi-Valued Attribute,facebook_shares,,id varchar,Unclear,"The column is not a key, so only the stored data can show whether it holds a list of values. Column: share_post_id."
+SQLCheck,NULL Usage,facebook_shares,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,facebook_shares,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,facebook_template,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,facebook_template,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Recursive Dependency,faq,,references faq,False alarm,The table has no foreign key to itself. The rule matched faq_category.
+SQLCheck,NULL Usage,faq,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,faq,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,faq_category,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,faq_category,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,feedback,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,feedback,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Recursive Dependency,feedback_attributes,,references feedback_attributes,False alarm,The table has no foreign key to itself. The rule matched feedback_attributes_categories.
+SQLCheck,Entity-Attribute-Value Pattern,feedback_attributes,,attribute,False alarm,"The table has no column for values, so it does not store attributes as rows."
+SQLCheck,NULL Usage,feedback_attributes,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,feedback_attributes,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Entity-Attribute-Value Pattern,feedback_attributes_categories,,attribute,False alarm,"The table has no column for values, so it does not store attributes as rows."
+SQLCheck,NULL Usage,feedback_attributes_categories,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,feedback_attributes_categories,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,feedback_results,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,feedback_results,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Entity-Attribute-Value Pattern,feedback_user_attributes,,attribute,False alarm,"The table has no column for values, so it does not store attributes as rows."
+SQLCheck,NULL Usage,feedback_user_attributes,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,feedback_user_attributes,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Files Are Not SQL Data Types,files,,path varchar,Confirmed,The name of this text column indicates that it holds a file path. Column: file_path.
+SQLCheck,NULL Usage,files,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,files,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,hr_favorite_alumns,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,hr_favorite_alumns,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,hr_selected_alumns,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,hr_selected_alumns,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,interest_industries,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,interest_industries,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,invitations,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,invitations,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,invitations_usage,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,invitations_usage,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,job_offers,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,job_offers,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,job_offers,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,jobs,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,jobs,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,landings,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,landings,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,landings,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,landings,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,Multi-Valued Attribute,mentors,,id varchar,Unclear,"The column is not a key, so only the stored data can show whether it holds a list of values. Column: youtube_welcome_video_id."
+SQLCheck,Generic Primary Key,mentors,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,mentors,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,mentors,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,migration_version_,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,migration_version_,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,migration_version_,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,news,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,news,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,newsletter_leads,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,newsletter_leads,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,newsletter_leads,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,notification,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,notification,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,notifications,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,notifications,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,old_projects_meta,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,old_projects_meta,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Multi-Valued Attribute,partners,,id varchar,False alarm,A primary or foreign key holds a single value rather than a list. Column: id.
+SQLCheck,Generic Primary Key,partners,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,partners,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,partners,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,partners,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,Multi-Valued Attribute,partners_page_sections,,id varchar,False alarm,A primary or foreign key holds a single value rather than a list. Column: partner_id.
+SQLCheck,Generic Primary Key,partners_page_sections,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,partners_page_sections,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,partners_page_sections,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Multi-Valued Attribute,payments,,id varchar,Unclear,"The column is not a key, so only the stored data can show whether it holds a list of values. Column: p24_order_id."
+SQLCheck,NULL Usage,payments,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,payments,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,payments,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,payments_course,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,payments_course,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,phinxlog,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,phinxlog,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Metadata Tribbles,pitch_contest_requests,,user_agree2,Confirmed,"The table has numbered names, which suggest repeated attributes. Names: user_agree1, user_agree2."
+SQLCheck,NULL Usage,pitch_contest_requests,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,pitch_contest_requests,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,points_categories,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,points_categories,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Imprecise Data Type,points_projects,,float,Confirmed,"The column has a floating point type, which stores approximate values. Column: point_value."
+SQLCheck,NULL Usage,points_projects,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,points_projects,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,points_types,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,points_types,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,points_types,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,prizes,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,prizes,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,project_ambassador,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_ambassador,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,project_course,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_course,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,project_course,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,project_course_article,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_course_article,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,project_course_card,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_course_card,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,project_data,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_data,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,project_data,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,project_format,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_format,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,project_leader,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_leader,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,project_members_invitations,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,project_members_invitations,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_members_invitations,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,project_members_join_request,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,project_members_join_request,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_members_join_request,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,project_members_removes,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,project_members_removes,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_members_removes,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,project_members_resignations,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,project_members_resignations,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_members_resignations,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,project_notes,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,project_notes,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_notes,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Multi-Valued Attribute,project_partners,,id varchar,False alarm,A primary or foreign key holds a single value rather than a list. Column: partner_id.
+SQLCheck,Generic Primary Key,project_partners,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,project_partners,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_partners,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,project_topic,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,project_topic,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Recursive Dependency,projects,,references projects,Confirmed,The table has a foreign key to itself.
+SQLCheck,Imprecise Data Type,projects,,float,Confirmed,"The column has a floating point type, which stores approximate values. Column: project_points."
+SQLCheck,JOIN Without Equality Check,projects,,"join_stage tinyint(1) not null, project_can_join",False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,projects,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,projects,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,projects,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,projects_files,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,projects_files,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Multi-Valued Attribute,projects_history,,id varchar,Unclear,"The column is not a key, so only the stored data can show whether it holds a list of values. Column: project_context_id."
+SQLCheck,NULL Usage,projects_history,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,projects_history,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,projects_history,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,projects_history_members,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,projects_history_members,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,projects_keepers,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,projects_keepers,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,projects_keepers,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Imprecise Data Type,projects_members_points,,float,Confirmed,"The column has a floating point type, which stores approximate values. Column: point_value."
+SQLCheck,NULL Usage,projects_members_points,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,projects_members_points,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,projects_prizes,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,projects_prizes,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,projects_requests,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,projects_requests,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,projects_requests,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,projects_stage,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,projects_stage,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,questions,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,questions,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,questions_answers,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,questions_answers,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,quiz,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,quiz,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,quiz_answers,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,quiz_answers,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,reason_unsubscribe,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,reason_unsubscribe,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,registration_discount_changes,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,registration_discount_changes,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,registration_discount_changes,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,removes,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,removes,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,removes,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,resignations,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,resignations,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,resignations,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,Generic Primary Key,school_subjects,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,school_subjects,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,school_subjects,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Multi-Valued Attribute,schools,,id varchar,Unclear,"The column is not a key, so only the stored data can show whether it holds a list of values. Column: school_ext_id."
+SQLCheck,Metadata Tribbles,schools,,school_students_count_2018,Confirmed,"The table has numbered names, which suggest repeated attributes. Names: school_students_count_2018."
+SQLCheck,NULL Usage,schools,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,schools,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,schools,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,schools_ambassadors_stats,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,schools_ambassadors_stats,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,session,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,session,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,session,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,shortener_links,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,shortener_links,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,shortener_links,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,stage_notes,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,stage_notes,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,system_notifications,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,system_notifications,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,teachers,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,teachers,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,teachers,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,teachers_e_learnings,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,teachers_e_learnings,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,teachers_e_learnings,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,teachers_participating_events,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,teachers_participating_events,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,teachers_participating_events,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,teachers_school_subjects,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,teachers_school_subjects,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,teachers_school_subjects,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,teachers_schools,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,teachers_schools,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,teachers_schools,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,teams,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,teams,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,teams,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,tokens,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,tokens,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,trained_teachers,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,trained_teachers,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,translations,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,translations,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,user_news,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,user_news,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Multi-Valued Attribute,user_partners,,id varchar,Unclear,"The column is not a key, so only the stored data can show whether it holds a list of values. Column: partner_id."
+SQLCheck,Generic Primary Key,user_partners,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,user_partners,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,user_partners,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,user_sso,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,user_sso,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,user_sso,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Generic Primary Key,user_tokens,,id,Confirmed,The primary key is a column with the generic name id.
+SQLCheck,NULL Usage,user_tokens,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,user_tokens,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Metadata Tribbles,users,,user_accept_5,Confirmed,"The table has numbered names, which suggest repeated attributes. Names: user_accept_1, user_accept_2, user_accept_3, user_accept_4, user_accept_5."
+SQLCheck,NULL Usage,users,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,users,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,users,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,Multi-Valued Attribute,users_certificates,,id varchar,False alarm,A primary or foreign key holds a single value rather than a list. Column: certificate_id.
+SQLCheck,NULL Usage,users_certificates,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,users_certificates,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Spaghetti Query Alert,users_certificates,,),False alarm,"The rule is designed for queries, and this statement contains none."
+SQLCheck,NULL Usage,users_history_prizes,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,users_history_prizes,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,virtual_money_history,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,virtual_money_history,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,Multi-Valued Attribute,voivodeships,,id varchar,False alarm,A primary or foreign key holds a single value rather than a list. Column: voivodeship_id.
+SQLCheck,NULL Usage,voivodeships,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,voivodeships,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NULL Usage,work_industries,,null,Not assessed,SQLCheck reports this as a hint rather than a problem.
+SQLCheck,NOT NULL Usage,work_industries,,not null,Not assessed,SQLCheck reports this as a hint rather than a problem.

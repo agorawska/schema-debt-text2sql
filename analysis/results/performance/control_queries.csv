@@ -1,0 +1,10 @@
+Model,C1,C2,C3,C4,All,Solved by the first response
+Claude Opus 5.5,6,6,6,6,24,23
+Gemini 3.8 Flash,6,6,6,6,24,24
+Devstral,6,6,6,6,24,24
+Mistral Large,6,6,6,6,24,24
+PLLuM,6,6,6,6,24,21
+Bielik,6,6,6,6,24,10
+EuroLLM,6,6,0,6,18,15
+ALIA,6,6,6,5,23,21
+All models,48,48,42,47,185,162

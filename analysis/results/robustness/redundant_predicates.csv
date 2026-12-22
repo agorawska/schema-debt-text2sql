@@ -1,0 +1,7 @@
+Task,Condition,"First responses, low",high,"Final responses, low",high,Matched automatically
+E1,`project_type = 'project'`,13,3,13,3,10
+E2,`project_type = 'project'`,0,0,0,0,0
+M3,`course_active = true`,18,3,18,3,7
+H1,`project_active = 1`,0,0,1,0,1
+H1,`project_completed_at IS NOT NULL`,0,3,14,12,26
+H3,`user_active = true`,6,0,6,0,6

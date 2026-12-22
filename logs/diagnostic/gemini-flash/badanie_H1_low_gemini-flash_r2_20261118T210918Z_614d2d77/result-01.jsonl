@@ -1,0 +1,2 @@
+{"columns": ["COUNT(DISTINCT uc.user_id)"]}
+[4]

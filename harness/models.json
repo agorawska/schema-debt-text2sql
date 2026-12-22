@@ -1,0 +1,66 @@
+{
+  "mistral-large": {
+    "name": "Mistral Large",
+    "provider": "mistral",
+    "model_id": "mistral-large-2512",
+    "api_key_env": "MISTRAL_API_KEY",
+    "generation": {
+      "max_tokens": 2048
+    }
+  },
+  "devstral": {
+    "name": "Devstral",
+    "provider": "mistral",
+    "model_id": "devstral-2512",
+    "api_key_env": "MISTRAL_API_KEY",
+    "generation": {
+      "max_tokens": 2048
+    }
+  },
+  "pllum": {
+    "name": "Llama-PLLuM-70B-chat-2512",
+    "provider": "openai_compatible",
+    "model_id": "CYFRAGOVPL/Llama-PLLuM-70B-chat-2512",
+    "api_key_env": "HF_API_KEY|HUGGINGFACE_API_KEY",
+    "base_url": "https://REPLACE_ME.endpoints.huggingface.cloud/v1/"
+  },
+  "bielik": {
+    "name": "Bielik-11B-v3.2",
+    "provider": "openai_compatible",
+    "model_id": "speakleash/Bielik-11B-v3.2-Instruct",
+    "api_key_env": "HF_API_KEY|HUGGINGFACE_API_KEY",
+    "base_url": "https://REPLACE_ME.endpoints.huggingface.cloud/v1/"
+  },
+  "eurollm": {
+    "name": "EuroLLM-22B-Instruct-2512",
+    "provider": "openai_compatible",
+    "model_id": "utter-project/EuroLLM-22B-Instruct-2512",
+    "api_key_env": "HF_API_KEY|HUGGINGFACE_API_KEY",
+    "base_url": "https://REPLACE_ME.endpoints.huggingface.cloud/v1/"
+  },
+  "alia": {
+    "name": "ALIA-40b-instruct-2606",
+    "provider": "openai_compatible",
+    "model_id": "BSC-LT/ALIA-40b-instruct-2606",
+    "api_key_env": "HF_API_KEY|HUGGINGFACE_API_KEY",
+    "base_url": "https://REPLACE_ME.endpoints.huggingface.cloud/v1/"
+  },
+  "claude": {
+    "name": "Claude Opus 5.5",
+    "provider": "anthropic",
+    "model_id": "claude-opus-5-5",
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "generation": {
+      "max_tokens": 16000
+    },
+    "cache": true,
+    "thinking": "off"
+  },
+  "gemini-flash": {
+    "name": "Gemini-3.8-Flash",
+    "provider": "google",
+    "model_id": "gemini-3.8-flash",
+    "api_key_env": "GEMINI_API_KEY",
+    "thinking": "off"
+  }
+}

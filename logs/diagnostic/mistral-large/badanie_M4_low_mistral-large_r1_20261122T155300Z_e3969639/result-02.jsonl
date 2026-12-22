@@ -1,0 +1,3 @@
+{"columns": ["has_supervising_teacher", "total_projects", "prize_winning_projects", "prize_rate"]}
+[0, 481, 103, {"type": "decimal", "value": "0.2141"}]
+[1, 561, 123, {"type": "decimal", "value": "0.2193"}]

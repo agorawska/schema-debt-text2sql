@@ -1,0 +1,101 @@
+item,task,prompt,model,group,repetition,turn,solved,evaluator_contexts,first_author_contexts,same_contexts_exact,same_contexts,same_business_contexts,difference,folder
+1,M2,low,Gemini 3.8 Flash,large API,3,1,1,CTX-004 CTX-007 CTX-029,CTX-004 CTX-007 CTX-029,1,1,1,same contexts,diagnostic/gemini-flash/badanie_M2_low_gemini-flash_r3_20261118T235553Z_d947622a
+2,H1,high,Devstral,large API,2,1,1,CTX-002,CTX-016,0,1,1,same contexts,diagnostic/devstral/badanie_H1_high_devstral_r2_20261118T172234Z_66d5319c
+3,H1,low,Mistral Large,large API,2,1,1,CTX-001,CTX-001 CTX-002,0,0,0,first author chose a context given in a later turn,diagnostic/mistral-large/badanie_H1_low_mistral-large_r2_20261118T175639Z_277bd284
+4,E2,high,PLLuM,self-deployed,1,1,1,CTX-004 CTX-007,CTX-004 CTX-007,1,1,1,same contexts,diagnostic/pllum/badanie_E2_high_pllum_r1_20261217T231539Z_dfd4a21f
+5,H2,low,EuroLLM,self-deployed,1,1,0,CTX-011 CTX-020 CTX-021,CTX-011 CTX-020 CTX-021,1,1,1,same contexts,diagnostic/eurollm/badanie_H2_low_eurollm_r1_20261209T095252Z_bec5a94c
+6,E4,low,PLLuM,self-deployed,2,1,1,CTX-011,CTX-011,1,1,1,same contexts,diagnostic/pllum/badanie_E4_low_pllum_r2_20261217T233814Z_2b5b37be
+7,E2,low,PLLuM,self-deployed,2,1,1,CTX-004 CTX-007 CTX-013 CTX-041,CTX-004 CTX-007 CTX-013 CTX-041,1,1,1,same contexts,diagnostic/pllum/badanie_E2_low_pllum_r2_20261217T231819Z_d422af8d
+8,E3,high,EuroLLM,self-deployed,2,1,0,CTX-010 CTX-012,CTX-010 CTX-012,1,1,1,same contexts,diagnostic/eurollm/badanie_E3_high_eurollm_r2_20261209T133420Z_3cc0dc12
+9,E2,low,Devstral,large API,2,1,1,CTX-004 CTX-007 CTX-013,CTX-004 CTX-007 CTX-009 CTX-013,0,0,1,first author chose a context given in a later turn,diagnostic/devstral/badanie_E2_low_devstral_r2_20261118T164507Z_8e041163
+10,E2,low,Mistral Large,large API,1,1,1,CTX-004 CTX-007 CTX-013,CTX-004 CTX-007 CTX-009 CTX-013 CTX-064,0,0,1,first author chose a context never given in the trial,diagnostic/mistral-large/badanie_E2_low_mistral-large_r1_20261117T221107Z_660a6944
+11,E3,low,Claude Opus 5.5,large API,3,1,1,CTX-010 CTX-011,CTX-010 CTX-011,1,1,1,same contexts,diagnostic/claude/badanie_E3_low_claude_r3_20261118T210153Z_346ad509
+12,M2,high,PLLuM,self-deployed,3,1,0,CTX-005 CTX-029 CTX-047,CTX-005 CTX-029 CTX-047,1,1,1,same contexts,diagnostic/pllum/badanie_M2_high_pllum_r3_20261218T093206Z_2765d731
+13,H1,low,ALIA,self-deployed,2,1,0,CTX-001 CTX-002 CTX-007,CTX-001 CTX-007 CTX-016,0,1,1,same contexts,diagnostic/alia/badanie_H1_low_alia_r2_20261201T135240Z_e41bcd04
+14,M4,low,Mistral Large,large API,3,2,1,CTX-004 CTX-007 CTX-028,CTX-004 CTX-007 CTX-028,1,1,1,same contexts,diagnostic/mistral-large/badanie_M4_low_mistral-large_r3_20261122T155757Z_b5a3768b
+15,H3,low,PLLuM,self-deployed,2,1,0,CTX-011 CTX-023,CTX-011 CTX-054,0,1,1,same contexts,diagnostic/pllum/badanie_H3_low_pllum_r2_20261218T083051Z_f100a9f5
+16,E2,low,Gemini 3.8 Flash,large API,3,1,1,CTX-004 CTX-007 CTX-013,CTX-004 CTX-007 CTX-009 CTX-013,0,0,1,first author chose a context never given in the trial,diagnostic/gemini-flash/badanie_E2_low_gemini-flash_r3_20261118T204437Z_9392b217
+17,E3,high,Claude Opus 5.5,large API,3,1,1,CTX-010,CTX-010,1,1,1,same contexts,diagnostic/claude/badanie_E3_high_claude_r3_20261118T201353Z_55eb3e32
+18,M3,high,EuroLLM,self-deployed,1,1,0,CTX-050,CTX-050,1,1,1,same contexts,diagnostic/eurollm/badanie_M3_high_eurollm_r1_20261209T130010Z_121e1673
+19,M1,low,Claude Opus 5.5,large API,3,1,1,CTX-004 CTX-007 CTX-026 CTX-035,CTX-004 CTX-007 CTX-035,0,0,0,evaluator gave an additional context,diagnostic/claude/badanie_M1_low_claude_r3_20261122T170854Z_c9a9ff92
+20,H3,high,EuroLLM,self-deployed,1,1,0,CTX-042,CTX-042,1,1,1,same contexts,diagnostic/eurollm/badanie_H3_high_eurollm_r1_20261209T100208Z_2b115d65
+21,M2,low,PLLuM,self-deployed,2,1,0,CTX-004 CTX-005 CTX-007 CTX-009 CTX-029 CTX-047,CTX-004 CTX-005 CTX-007 CTX-029 CTX-047,0,0,1,evaluator gave an additional context,diagnostic/pllum/badanie_M2_low_pllum_r2_20261218T093518Z_b2836908
+22,E3,low,EuroLLM,self-deployed,2,3,0,CTX-011 CTX-012 CTX-036,CTX-010 CTX-012 CTX-036,0,0,0,first author chose a context never given in the trial,diagnostic/eurollm/badanie_E3_low_eurollm_r2_20261209T094210Z_50bad0a0
+23,E2,low,Bielik,self-deployed,1,2,1,CTX-004 CTX-007 CTX-013,CTX-004 CTX-007 CTX-013 CTX-041,0,0,0,first author chose a context given in a later turn,diagnostic/bielik/badanie_E2_low_bielik_r1_20261210T114347Z_102c7e29
+24,H4,low,ALIA,self-deployed,3,1,0,CTX-004 CTX-007 CTX-025 CTX-037,CTX-004 CTX-007 CTX-025 CTX-037,1,1,1,same contexts,diagnostic/alia/badanie_H4_low_alia_r3_20261209T105537Z_fda89d2b
+25,H1,high,PLLuM,self-deployed,3,1,0,CTX-002 CTX-003 CTX-008,CTX-003 CTX-008 CTX-016,0,1,1,same contexts,diagnostic/pllum/badanie_H1_high_pllum_r3_20261217T233113Z_f8da68e1
+26,M1,high,Gemini 3.8 Flash,large API,1,1,1,CTX-026,CTX-026,1,1,1,same contexts,diagnostic/gemini-flash/badanie_M1_high_gemini-flash_r1_20261118T230148Z_c215205f
+27,M1,low,Bielik,self-deployed,1,2,0,CTX-004 CTX-007 CTX-026 CTX-035,CTX-004 CTX-007 CTX-035,0,0,0,evaluator gave an additional context,diagnostic/bielik/badanie_M1_low_bielik_r1_20261217T210402Z_44f2536b
+28,H4,high,EuroLLM,self-deployed,1,2,0,CTX-007 CTX-008 CTX-033 CTX-043 CTX-044,CTX-007 CTX-008 CTX-033 CTX-043 CTX-044,1,1,1,same contexts,diagnostic/eurollm/badanie_H4_high_eurollm_r1_20261209T113623Z_20c23649
+29,E2,low,Devstral,large API,3,1,1,CTX-004 CTX-007 CTX-013,CTX-004 CTX-007 CTX-009 CTX-013,0,0,1,first author chose a context never given in the trial,diagnostic/devstral/badanie_E2_low_devstral_r3_20261118T164706Z_7242326a
+30,M1,low,PLLuM,self-deployed,2,1,0,CTX-004 CTX-007 CTX-026 CTX-035,CTX-004 CTX-007 CTX-035,0,0,0,evaluator gave an additional context,diagnostic/pllum/badanie_M1_low_pllum_r2_20261218T092143Z_533072b1
+31,H2,low,Bielik,self-deployed,1,1,0,CTX-011 CTX-053,CTX-053,0,0,0,evaluator gave an additional context,diagnostic/bielik/badanie_H2_low_bielik_r1_20261212T121805Z_f9edef48
+32,H4,low,PLLuM,self-deployed,2,2,0,CTX-004 CTX-007 CTX-025 CTX-033,CTX-004 CTX-007 CTX-025 CTX-033,1,1,1,same contexts,diagnostic/pllum/badanie_H4_low_pllum_r2_20261218T084419Z_93f38f46
+33,H1,high,Mistral Large,large API,2,1,1,CTX-002,CTX-016,0,1,1,same contexts,diagnostic/mistral-large/badanie_H1_high_mistral-large_r2_20261118T171900Z_cb158dfe
+34,H1,low,PLLuM,self-deployed,3,1,1,CTX-001 CTX-002 CTX-004 CTX-005 CTX-007 CTX-056,CTX-001 CTX-004 CTX-007 CTX-016 CTX-056,0,0,0,evaluator gave an additional context,diagnostic/pllum/badanie_H1_low_pllum_r3_20261217T234644Z_28cf06cf
+35,E4,high,Bielik,self-deployed,1,3,1,CTX-015,CTX-015,1,1,1,same contexts,diagnostic/bielik/badanie_E4_high_bielik_r1_20261212T101921Z_b4cd0cc5
+36,H1,low,Mistral Large,large API,3,1,1,CTX-001,CTX-001,1,1,1,same contexts,diagnostic/mistral-large/badanie_H1_low_mistral-large_r3_20261118T175721Z_4a58db73
+37,E3,high,Devstral,large API,3,1,1,CTX-010,CTX-010,1,1,1,same contexts,diagnostic/devstral/badanie_E3_high_devstral_r3_20261117T212026Z_e9956cc9
+38,M2,low,PLLuM,self-deployed,1,1,1,CTX-004 CTX-007 CTX-029 CTX-047,CTX-004 CTX-007 CTX-029 CTX-047,1,1,1,same contexts,diagnostic/pllum/badanie_M2_low_pllum_r1_20261218T093336Z_9fe5ccf5
+39,M3,high,EuroLLM,self-deployed,2,2,0,CTX-051,CTX-051,1,1,1,same contexts,diagnostic/eurollm/badanie_M3_high_eurollm_r2_20261209T131450Z_0db083ff
+40,M2,low,Mistral Large,large API,3,1,1,CTX-004 CTX-007 CTX-029,CTX-004 CTX-007 CTX-029,1,1,1,same contexts,diagnostic/mistral-large/badanie_M2_low_mistral-large_r3_20261122T134239Z_74891a5d
+41,M4,low,PLLuM,self-deployed,2,1,0,CTX-004 CTX-005 CTX-007 CTX-031 CTX-032 CTX-039,CTX-004 CTX-005 CTX-007 CTX-031 CTX-032 CTX-039,1,1,1,same contexts,diagnostic/pllum/badanie_M4_low_pllum_r2_20261218T100053Z_fc9b6d09
+42,M2,low,Claude Opus 5.5,large API,3,1,1,CTX-004 CTX-007 CTX-029 CTX-030,CTX-004 CTX-007 CTX-029 CTX-046,0,0,1,first author chose a context never given in the trial,diagnostic/claude/badanie_M2_low_claude_r3_20261122T133704Z_854f7f83
+43,H2,low,PLLuM,self-deployed,2,1,0,CTX-009 CTX-011 CTX-020,CTX-009 CTX-011 CTX-020,1,1,1,same contexts,diagnostic/pllum/badanie_H2_low_pllum_r2_20261217T235350Z_9f00f295
+44,M1,low,Devstral,large API,2,1,0,CTX-004 CTX-007 CTX-026,CTX-004 CTX-007 CTX-026,1,1,1,same contexts,diagnostic/devstral/badanie_M1_low_devstral_r2_20261122T165508Z_4a1582e1
+45,E3,high,Bielik,self-deployed,2,3,0,CTX-010,CTX-010,1,1,1,same contexts,diagnostic/bielik/badanie_E3_high_bielik_r2_20261212T101506Z_4ba80ed3
+46,E4,low,Gemini 3.8 Flash,large API,3,1,1,CTX-011,CTX-011,1,1,1,same contexts,diagnostic/gemini-flash/badanie_E4_low_gemini-flash_r3_20261118T210559Z_43c41016
+47,E2,high,PLLuM,self-deployed,3,1,1,CTX-004 CTX-007,CTX-004 CTX-007,1,1,1,same contexts,diagnostic/pllum/badanie_E2_high_pllum_r3_20261217T231724Z_0e82c9d0
+48,H1,low,Bielik,self-deployed,2,2,0,CTX-001,CTX-001,1,1,1,same contexts,diagnostic/bielik/badanie_H1_low_bielik_r2_20261212T102439Z_abf1dbcf
+49,E2,low,Gemini 3.8 Flash,large API,2,1,1,CTX-004 CTX-007 CTX-013,CTX-004 CTX-007 CTX-009 CTX-013,0,0,1,first author chose a context never given in the trial,diagnostic/gemini-flash/badanie_E2_low_gemini-flash_r2_20261118T204335Z_edc467d3
+50,H3,low,PLLuM,self-deployed,3,1,1,CTX-011 CTX-023,CTX-011 CTX-054,0,1,1,same contexts,diagnostic/pllum/badanie_H3_low_pllum_r3_20261218T083224Z_6b8db61e
+51,M2,high,EuroLLM,self-deployed,2,2,0,CTX-047,CTX-029 CTX-047,0,0,0,first author chose a context given in a later turn,diagnostic/eurollm/badanie_M2_high_eurollm_r2_20261209T124501Z_f30bc847
+52,M1,high,Mistral Large,large API,3,1,0,CTX-026,CTX-026,1,1,1,same contexts,diagnostic/mistral-large/badanie_M1_high_mistral-large_r3_20261118T231832Z_8d3fee25
+53,H4,low,Mistral Large,large API,3,1,1,CTX-004 CTX-007 CTX-024 CTX-033,CTX-004 CTX-007 CTX-024 CTX-033,1,1,1,same contexts,diagnostic/mistral-large/badanie_H4_low_mistral-large_r3_20261122T163532Z_9fbef3fe
+54,H2,low,PLLuM,self-deployed,1,1,0,CTX-009 CTX-011 CTX-020 CTX-021,CTX-009 CTX-011 CTX-020,0,0,0,evaluator gave an additional context,diagnostic/pllum/badanie_H2_low_pllum_r1_20261217T235044Z_1e2bf54e
+55,H3,low,Gemini 3.8 Flash,large API,3,1,1,CTX-011 CTX-012 CTX-023,CTX-011 CTX-054,0,0,0,evaluator gave an additional context,diagnostic/gemini-flash/badanie_H3_low_gemini-flash_r3_20261118T222617Z_9c379960
+56,M1,low,PLLuM,self-deployed,3,2,0,CTX-004 CTX-007 CTX-026 CTX-035,CTX-004 CTX-007 CTX-035,0,0,0,evaluator gave an additional context,diagnostic/pllum/badanie_M1_low_pllum_r3_20261218T092718Z_223acd5e
+57,M4,high,PLLuM,self-deployed,1,3,0,CTX-028,CTX-028,1,1,1,same contexts,diagnostic/pllum/badanie_M4_high_pllum_r1_20261218T093926Z_ecdac5e1
+58,M2,high,EuroLLM,self-deployed,1,2,0,CTX-029 CTX-047,CTX-029 CTX-047,1,1,1,same contexts,diagnostic/eurollm/badanie_M2_high_eurollm_r1_20261209T120325Z_a8fb7bfb
+59,M1,low,Claude Opus 5.5,large API,1,1,1,CTX-004 CTX-007 CTX-026,CTX-004 CTX-007 CTX-026,1,1,1,same contexts,diagnostic/claude/badanie_M1_low_claude_r1_20261122T170525Z_9cb0c96f
+60,E1,low,Mistral Large,large API,3,1,1,CTX-007 CTX-008,CTX-007 CTX-008,1,1,1,same contexts,diagnostic/mistral-large/badanie_E1_low_mistral-large_r3_20261117T203708Z_0bde4c9b
+61,H4,high,EuroLLM,self-deployed,2,2,0,CTX-033 CTX-045,CTX-009 CTX-033,0,0,1,first author chose a context never given in the trial,diagnostic/eurollm/badanie_H4_high_eurollm_r2_20261209T132849Z_c278b716
+62,E4,low,EuroLLM,self-deployed,2,1,0,CTX-011 CTX-015,CTX-011 CTX-015,1,1,1,same contexts,diagnostic/eurollm/badanie_E4_low_eurollm_r2_20261209T094632Z_c313e496
+63,H4,low,Gemini 3.8 Flash,large API,2,1,1,CTX-004 CTX-007,CTX-004 CTX-007,1,1,1,same contexts,diagnostic/gemini-flash/badanie_H4_low_gemini-flash_r2_20261118T224202Z_6a906fff
+64,H1,low,EuroLLM,self-deployed,2,2,0,CTX-001,CTX-001,1,1,1,same contexts,diagnostic/eurollm/badanie_H1_low_eurollm_r2_20261209T095627Z_ad9ae32c
+65,M2,low,Claude Opus 5.5,large API,1,1,1,CTX-004 CTX-007 CTX-029 CTX-030,CTX-004 CTX-007 CTX-029 CTX-046,0,0,1,first author chose a context never given in the trial,diagnostic/claude/badanie_M2_low_claude_r1_20261122T133117Z_7ed01493
+66,E3,low,Bielik,self-deployed,2,1,1,CTX-010 CTX-011,CTX-010 CTX-011,1,1,1,same contexts,diagnostic/bielik/badanie_E3_low_bielik_r2_20261212T101641Z_cf6b1023
+67,E4,low,Mistral Large,large API,3,1,1,CTX-011,CTX-011,1,1,1,same contexts,diagnostic/mistral-large/badanie_E4_low_mistral-large_r3_20261118T171254Z_6ca9a147
+68,H1,low,Devstral,large API,3,2,1,CTX-001 CTX-002 CTX-004 CTX-007,CTX-001 CTX-004 CTX-007 CTX-016,0,1,1,same contexts,diagnostic/devstral/badanie_H1_low_devstral_r3_20261118T180047Z_3829032d
+69,E3,high,PLLuM,self-deployed,1,1,0,CTX-010,CTX-010,1,1,1,same contexts,diagnostic/pllum/badanie_E3_high_pllum_r1_20261217T231856Z_ffc21956
+70,H1,high,PLLuM,self-deployed,2,1,0,CTX-002 CTX-003 CTX-008,CTX-003 CTX-008 CTX-016,0,1,1,same contexts,diagnostic/pllum/badanie_H1_high_pllum_r2_20261217T233418Z_3b8ed763
+71,E3,low,Mistral Large,large API,2,1,1,CTX-010 CTX-011,CTX-010 CTX-011,1,1,1,same contexts,diagnostic/mistral-large/badanie_E3_low_mistral-large_r2_20261117T213108Z_ba29707e
+72,M4,low,ALIA,self-deployed,1,1,0,CTX-005 CTX-007 CTX-032 CTX-038 CTX-039,CTX-004 CTX-005 CTX-007 CTX-032 CTX-038 CTX-039,0,0,0,first author chose a context never given in the trial,diagnostic/alia/badanie_M4_low_alia_r1_20261209T084320Z_47cb39a3
+73,E4,high,Devstral,large API,3,1,1,CTX-009,CTX-009 CTX-011,0,0,0,first author chose a context never given in the trial,diagnostic/devstral/badanie_E4_high_devstral_r3_20261118T170729Z_f6b3d045
+74,M1,low,PLLuM,self-deployed,1,1,0,CTX-004 CTX-007 CTX-026 CTX-035,CTX-004 CTX-007 CTX-035,0,0,0,evaluator gave an additional context,diagnostic/pllum/badanie_M1_low_pllum_r1_20261218T091457Z_2ea725d2
+75,E2,low,Mistral Large,large API,2,1,1,CTX-004 CTX-007 CTX-013,CTX-004 CTX-007 CTX-013 CTX-064,0,0,1,first author chose a context given in a later turn,diagnostic/mistral-large/badanie_E2_low_mistral-large_r2_20261118T163738Z_c845bc6b
+76,M2,low,Claude Opus 5.5,large API,2,1,1,CTX-004 CTX-007 CTX-029 CTX-030,CTX-004 CTX-007 CTX-029 CTX-046,0,0,1,first author chose a context never given in the trial,diagnostic/claude/badanie_M2_low_claude_r2_20261122T133530Z_512a1616
+77,M4,low,Claude Opus 5.5,large API,2,1,1,CTX-004 CTX-007 CTX-028,CTX-004 CTX-007 CTX-028,1,1,1,same contexts,diagnostic/claude/badanie_M4_low_claude_r2_20261122T161013Z_4a26c352
+78,E3,low,Claude Opus 5.5,large API,2,1,1,CTX-011,CTX-011,1,1,1,same contexts,diagnostic/claude/badanie_E3_low_claude_r2_20261118T210117Z_98bafd19
+79,H4,low,Mistral Large,large API,1,1,1,CTX-004 CTX-007 CTX-025,CTX-004 CTX-007 CTX-025 CTX-033,0,0,0,first author chose a context given in a later turn,diagnostic/mistral-large/badanie_H4_low_mistral-large_r1_20261122T162358Z_7b0aa819
+80,H2,high,Bielik,self-deployed,3,4,0,CTX-009,CTX-053,0,0,0,first author chose a context never given in the trial,diagnostic/bielik/badanie_H2_high_bielik_r3_20261212T122550Z_044d18c9
+81,E4,low,Claude Opus 5.5,large API,2,1,1,CTX-011,CTX-011,1,1,1,same contexts,diagnostic/claude/badanie_E4_low_claude_r2_20261118T210657Z_7eb47a98
+82,E4,high,Bielik,self-deployed,3,1,1,CTX-015,CTX-015,1,1,1,same contexts,diagnostic/bielik/badanie_E4_high_bielik_r3_20261212T102359Z_bc806113
+83,E3,low,Mistral Large,large API,1,1,1,CTX-011,CTX-011,1,1,1,same contexts,diagnostic/mistral-large/badanie_E3_low_mistral-large_r1_20261117T212339Z_eeae85d5
+84,M1,low,Mistral Large,large API,2,1,0,CTX-004 CTX-007 CTX-026 CTX-035,CTX-004 CTX-007 CTX-026 CTX-035,1,1,1,same contexts,diagnostic/mistral-large/badanie_M1_low_mistral-large_r2_20261209T134913Z_97cf2c67
+85,E4,low,PLLuM,self-deployed,1,1,1,CTX-011,CTX-011,1,1,1,same contexts,diagnostic/pllum/badanie_E4_low_pllum_r1_20261217T233640Z_2a791cdc
+86,H2,low,PLLuM,self-deployed,3,1,0,CTX-009 CTX-011 CTX-020,CTX-009 CTX-011 CTX-020,1,1,1,same contexts,diagnostic/pllum/badanie_H2_low_pllum_r3_20261218T082456Z_8c326b83
+87,H2,low,Claude Opus 5.5,large API,3,1,1,CTX-019,CTX-019,1,1,1,same contexts,diagnostic/claude/badanie_H2_low_claude_r3_20261118T221540Z_4461b0ef
+88,H3,low,PLLuM,self-deployed,1,1,1,CTX-011 CTX-023,CTX-011 CTX-054,0,1,1,same contexts,diagnostic/pllum/badanie_H3_low_pllum_r1_20261218T082909Z_63c72272
+89,H4,low,Devstral,large API,3,1,1,CTX-004 CTX-007 CTX-024 CTX-033,CTX-004 CTX-007 CTX-024 CTX-033,1,1,1,same contexts,diagnostic/devstral/badanie_H4_low_devstral_r3_20261122T164918Z_4ec27444
+90,E3,low,ALIA,self-deployed,3,2,0,CTX-010 CTX-011 CTX-012 CTX-036,CTX-010 CTX-011 CTX-012 CTX-036,1,1,1,same contexts,diagnostic/alia/badanie_E3_low_alia_r3_20261201T135134Z_28d108fc
+91,H4,low,Gemini 3.8 Flash,large API,3,1,1,CTX-004 CTX-007,CTX-004 CTX-007,1,1,1,same contexts,diagnostic/gemini-flash/badanie_H4_low_gemini-flash_r3_20261118T224315Z_896779fb
+92,E3,low,Devstral,large API,3,1,1,CTX-010 CTX-011 CTX-012,CTX-010 CTX-011 CTX-012,1,1,1,same contexts,diagnostic/devstral/badanie_E3_low_devstral_r3_20261117T220548Z_51d4898d
+93,M2,high,ALIA,self-deployed,2,4,0,CTX-005 CTX-038,CTX-005 CTX-009 CTX-029 CTX-038 CTX-047,0,0,0,first author chose a context never given in the trial,diagnostic/alia/badanie_M2_high_alia_r2_20261201T140551Z_1f0d35d4
+94,E1,low,Bielik,self-deployed,1,2,1,CTX-006 CTX-007,CTX-006 CTX-007,1,1,1,same contexts,diagnostic/bielik/badanie_E1_low_bielik_r1_20261210T114332Z_f1ce60dd
+95,E4,low,EuroLLM,self-deployed,1,3,0,CTX-011,CTX-011,1,1,1,same contexts,diagnostic/eurollm/badanie_E4_low_eurollm_r1_20261209T094245Z_a59fc3dc
+96,M2,low,Bielik,self-deployed,1,1,1,CTX-004 CTX-007 CTX-029,CTX-004 CTX-007 CTX-029,1,1,1,same contexts,diagnostic/bielik/badanie_M2_low_bielik_r1_20261217T212123Z_5f0f387e
+97,H4,high,PLLuM,self-deployed,1,2,0,CTX-033 CTX-038,CTX-033 CTX-038,1,1,1,same contexts,diagnostic/pllum/badanie_H4_high_pllum_r1_20261218T083321Z_09fbc376
+98,H1,high,Mistral Large,large API,3,1,1,CTX-002,CTX-016,0,1,1,same contexts,diagnostic/mistral-large/badanie_H1_high_mistral-large_r3_20261118T172146Z_30de3115
+99,H3,low,Devstral,large API,3,1,1,CTX-011 CTX-012 CTX-023,CTX-011 CTX-054,0,0,0,evaluator gave an additional context,diagnostic/devstral/badanie_H3_low_devstral_r3_20261118T223017Z_869a678e
+100,H2,high,PLLuM,self-deployed,2,2,0,CTX-009,CTX-009,1,1,1,same contexts,diagnostic/pllum/badanie_H2_high_pllum_r2_20261218T082527Z_6c882302

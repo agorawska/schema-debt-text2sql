@@ -1,0 +1,9 @@
+name,COUNT(DISTINCT tel.teacher_id)
+Bezpieczeństwo w sieci,77
+Edukacja ekologiczna,77
+Komunikacja w projekcie,95
+Mentoring uczniów,79
+Metoda projektu w szkole,77
+Ocenianie kształtujące,84
+Praca zespołowa,72
+Przedsiębiorczość,93

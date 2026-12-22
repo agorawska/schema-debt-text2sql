@@ -1,0 +1,11 @@
+Model,Resent queries,"of these, after an engine error",Runs,Runs until the end of the trial,Trials in which a correction was repeated,with CTX-014 counted
+Claude Opus 5.5,0,0,0,0,1,1
+Gemini 3.8 Flash,0,0,0,0,1,1
+Devstral,0,0,0,0,11,11
+Mistral Large,9,0,6,1,6,6
+PLLuM,42,16,25,19,31,33
+Bielik,64,24,36,28,22,29
+EuroLLM,58,54,31,28,16,16
+ALIA,87,76,49,42,6,6
+all large API,9,0,6,1,19,19
+all self-deployed,251,170,141,117,75,84

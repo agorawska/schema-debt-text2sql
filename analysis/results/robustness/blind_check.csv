@@ -1,0 +1,90 @@
+item,task,prompt,model,repetition,agree,reason,comment,folder
+1,E3,low,Gemini 3.8 Flash,2,yes,groups encoded differently,,diagnostic/gemini-flash/badanie_E3_low_gemini-flash_r2_20261118T205807Z_a3811d36
+2,E1,low,Claude Opus 5.5,3,yes,additional groups with zero or NULL measures,,diagnostic/claude/badanie_E1_low_claude_r3_20261118T203723Z_70f77084
+3,E4,high,Bielik,2,yes,groups encoded differently,ID labels,diagnostic/bielik/badanie_E4_high_bielik_r2_20261212T102003Z_4af828fc
+4,E3,high,Gemini 3.8 Flash,3,yes,groups encoded differently,,diagnostic/gemini-flash/badanie_E3_high_gemini-flash_r3_20261118T201236Z_2dd52052
+5,M4,high,Mistral Large,2,yes,groups encoded differently,,diagnostic/mistral-large/badanie_M4_high_mistral-large_r2_20261118T233929Z_e1edd0ab
+6,E4,high,Bielik,3,yes,groups encoded differently,ID labels,diagnostic/bielik/badanie_E4_high_bielik_r3_20261212T102359Z_bc806113
+7,E3,high,Devstral,2,yes,groups encoded differently,,diagnostic/devstral/badanie_E3_high_devstral_r2_20261117T211804Z_0155f8fb
+8,E3,high,Gemini 3.8 Flash,2,yes,groups encoded differently,,diagnostic/gemini-flash/badanie_E3_high_gemini-flash_r2_20261118T201025Z_c4bcc376
+9,E4,low,PLLuM,2,yes,groups encoded differently,ID labels,diagnostic/pllum/badanie_E4_low_pllum_r2_20261217T233814Z_2b5b37be
+10,E4,low,PLLuM,1,yes,groups encoded differently,ID labels,diagnostic/pllum/badanie_E4_low_pllum_r1_20261217T233640Z_2a791cdc
+11,E2,high,Claude Opus 5.5,1,yes,additional groups with zero or NULL measures,,diagnostic/claude/badanie_E2_high_claude_r1_20261118T201902Z_7e3ec502
+12,E1,high,Mistral Large,2,yes,additional group with a NULL key,,diagnostic/mistral-large/badanie_E1_high_mistral-large_r2_20261117T205421Z_27d64efd
+13,E3,high,Claude Opus 5.5,2,yes,groups encoded differently,,diagnostic/claude/badanie_E3_high_claude_r2_20261118T201343Z_fc00f32b
+14,H4,low,Mistral Large,3,yes,H4 without the project with identical timestamps,,diagnostic/mistral-large/badanie_H4_low_mistral-large_r3_20261122T163532Z_9fbef3fe
+15,M3,low,PLLuM,3,yes,groups encoded differently,ID labels,diagnostic/pllum/badanie_M3_low_pllum_r3_20261218T093947Z_738b73cb
+16,M3,low,Devstral,3,yes,additional groups with zero or NULL measures,,diagnostic/devstral/badanie_M3_low_devstral_r3_20261118T234428Z_8185ee84
+17,E1,low,Gemini 3.8 Flash,2,yes,additional groups with zero or NULL measures,,diagnostic/gemini-flash/badanie_E1_low_gemini-flash_r2_20261118T203602Z_1a158528
+18,M4,high,Gemini 3.8 Flash,1,yes,groups encoded differently,,diagnostic/gemini-flash/badanie_M4_high_gemini-flash_r1_20261118T232938Z_6ba60566
+19,M3,high,Devstral,3,yes,additional groups with zero or NULL measures,,diagnostic/devstral/badanie_M3_high_devstral_r3_20261118T233747Z_4eb2eb86
+20,E3,high,Gemini 3.8 Flash,1,yes,groups encoded differently,,diagnostic/gemini-flash/badanie_E3_high_gemini-flash_r1_20261118T200944Z_4fd354b8
+21,E3,low,Claude Opus 5.5,2,yes,same values in one row instead of several,Proper counts in one row instead of 2.,diagnostic/claude/badanie_E3_low_claude_r2_20261118T210117Z_98bafd19
+22,M3,low,Bielik,2,yes,groups encoded differently,ID labels,diagnostic/bielik/badanie_M3_low_bielik_r2_20261217T214130Z_4ebda431
+23,E1,low,Claude Opus 5.5,1,yes,additional groups with zero or NULL measures,,diagnostic/claude/badanie_E1_low_claude_r1_20261118T203708Z_92545997
+24,M4,high,Devstral,1,yes,groups encoded differently,,diagnostic/devstral/badanie_M4_high_devstral_r1_20261118T233950Z_979d2d1d
+25,E3,high,Claude Opus 5.5,1,yes,groups encoded differently,,diagnostic/claude/badanie_E3_high_claude_r1_20261118T201303Z_c229f785
+26,M4,high,Mistral Large,3,yes,groups encoded differently,,diagnostic/mistral-large/badanie_M4_high_mistral-large_r3_20261118T233941Z_e3e85386
+27,E3,low,Devstral,2,yes,same values in one row instead of several,Proper counts in one row instead of 2.,diagnostic/devstral/badanie_E3_low_devstral_r2_20261117T220350Z_d2e24ccc
+28,M3,low,Bielik,3,yes,groups encoded differently,ID labels,diagnostic/bielik/badanie_M3_low_bielik_r3_20261217T214454Z_99820e14
+29,M3,low,Devstral,1,yes,additional groups with zero or NULL measures,,diagnostic/devstral/badanie_M3_low_devstral_r1_20261118T234413Z_b73e4173
+30,M3,low,Mistral Large,3,yes,additional groups with zero or NULL measures,,diagnostic/mistral-large/badanie_M3_low_mistral-large_r3_20261118T234405Z_819d289d
+31,M4,high,Claude Opus 5.5,3,yes,groups encoded differently,,diagnostic/claude/badanie_M4_high_claude_r3_20261118T233859Z_1db53366
+32,E2,high,Gemini 3.8 Flash,2,yes,additional groups with zero or NULL measures,,diagnostic/gemini-flash/badanie_E2_high_gemini-flash_r2_20261118T201818Z_72b7531a
+33,M4,low,Gemini 3.8 Flash,1,yes,groups encoded differently,,diagnostic/gemini-flash/badanie_M4_low_gemini-flash_r1_20261122T161134Z_4bc04c30
+34,E1,low,Claude Opus 5.5,2,yes,additional groups with zero or NULL measures,,diagnostic/claude/badanie_E1_low_claude_r2_20261118T203717Z_3f81b6f4
+35,M3,high,Devstral,2,yes,additional groups with zero or NULL measures,,diagnostic/devstral/badanie_M3_high_devstral_r2_20261118T233729Z_cb3eea5d
+36,E3,low,Bielik,1,yes,groups encoded differently,,diagnostic/bielik/badanie_E3_low_bielik_r1_20261212T101419Z_4e79c5c8
+37,E2,low,Mistral Large,1,yes,groups encoded differently,Names labels,diagnostic/mistral-large/badanie_E2_low_mistral-large_r1_20261117T221107Z_660a6944
+38,E4,low,PLLuM,3,yes,groups encoded differently,ID labels,diagnostic/pllum/badanie_E4_low_pllum_r3_20261217T233831Z_81d36afd
+39,M2,low,PLLuM,1,yes,groups encoded differently,ID labels,diagnostic/pllum/badanie_M2_low_pllum_r1_20261218T093336Z_9fe5ccf5
+40,E3,low,Gemini 3.8 Flash,1,yes,same values in one row instead of several,Proper counts in one row instead of 2.,diagnostic/gemini-flash/badanie_E3_low_gemini-flash_r1_20261118T205609Z_3935a23d
+41,H4,low,Devstral,3,yes,H4 without the project with identical timestamps,,diagnostic/devstral/badanie_H4_low_devstral_r3_20261122T164918Z_4ec27444
+42,M2,high,PLLuM,2,yes,groups encoded differently,ID labels,diagnostic/pllum/badanie_M2_high_pllum_r2_20261218T092406Z_07b943c1
+43,E2,low,Gemini 3.8 Flash,2,yes,additional groups with zero or NULL measures,,diagnostic/gemini-flash/badanie_E2_low_gemini-flash_r2_20261118T204335Z_edc467d3
+44,M3,high,PLLuM,2,yes,groups encoded differently,ID labels,diagnostic/pllum/badanie_M3_high_pllum_r2_20261218T093833Z_ca2cb353
+45,M4,high,Claude Opus 5.5,2,yes,groups encoded differently,,diagnostic/claude/badanie_M4_high_claude_r2_20261118T233849Z_8b231b52
+46,M4,low,Devstral,1,yes,groups encoded differently,,diagnostic/devstral/badanie_M4_low_devstral_r1_20261122T155850Z_cd33624f
+47,E1,high,Mistral Large,3,yes,additional group with a NULL key,,diagnostic/mistral-large/badanie_E1_high_mistral-large_r3_20261117T205511Z_06c2d4a2
+48,E2,high,Claude Opus 5.5,3,yes,additional groups with zero or NULL measures,,diagnostic/claude/badanie_E2_high_claude_r3_20261118T201924Z_34757eed
+49,M3,high,PLLuM,1,yes,groups encoded differently,ID labels,diagnostic/pllum/badanie_M3_high_pllum_r1_20261218T093722Z_943b37da
+50,M4,high,Claude Opus 5.5,1,yes,groups encoded differently,,diagnostic/claude/badanie_M4_high_claude_r1_20261118T233739Z_bb22d1b1
+51,E3,low,Devstral,3,yes,same values in one row instead of several,Proper counts in one row instead of 2.,diagnostic/devstral/badanie_E3_low_devstral_r3_20261117T220548Z_51d4898d
+52,M4,high,Gemini 3.8 Flash,2,yes,groups encoded differently,,diagnostic/gemini-flash/badanie_M4_high_gemini-flash_r2_20261118T233103Z_1a3f6514
+53,E3,high,Bielik,3,yes,groups encoded differently,,diagnostic/bielik/badanie_E3_high_bielik_r3_20261212T101717Z_0a9eecbb
+54,M3,high,Mistral Large,3,yes,additional groups with zero or NULL measures,,diagnostic/mistral-large/badanie_M3_high_mistral-large_r3_20261118T233605Z_b7ead898
+55,E3,high,Claude Opus 5.5,3,yes,groups encoded differently,,diagnostic/claude/badanie_E3_high_claude_r3_20261118T201353Z_55eb3e32
+56,E2,high,Gemini 3.8 Flash,1,yes,additional groups with zero or NULL measures,,diagnostic/gemini-flash/badanie_E2_high_gemini-flash_r1_20261118T201704Z_3c9f40b9
+57,M3,low,Devstral,2,yes,additional groups with zero or NULL measures,,diagnostic/devstral/badanie_M3_low_devstral_r2_20261118T234421Z_1aeb7484
+58,E2,high,Claude Opus 5.5,2,yes,additional groups with zero or NULL measures,,diagnostic/claude/badanie_E2_high_claude_r2_20261118T201915Z_b04712b3
+59,E3,high,Devstral,3,yes,groups encoded differently,,diagnostic/devstral/badanie_E3_high_devstral_r3_20261117T212026Z_e9956cc9
+60,E1,high,Claude Opus 5.5,2,yes,additional group with a NULL key,,diagnostic/claude/badanie_E1_high_claude_r2_20261118T200819Z_7bc9728e
+61,M4,low,Mistral Large,2,yes,groups encoded differently,,diagnostic/mistral-large/badanie_M4_low_mistral-large_r2_20261122T155421Z_3a6376a7
+62,M3,high,Mistral Large,1,yes,additional groups with zero or NULL measures,,diagnostic/mistral-large/badanie_M3_high_mistral-large_r1_20261118T233213Z_f74bc3a1
+63,E1,low,Gemini 3.8 Flash,3,yes,additional groups with zero or NULL measures,,diagnostic/gemini-flash/badanie_E1_low_gemini-flash_r3_20261118T203648Z_fa50af30
+64,M4,high,Mistral Large,1,yes,groups encoded differently,,diagnostic/mistral-large/badanie_M4_high_mistral-large_r1_20261118T233912Z_cf7ca1a2
+65,M3,low,Mistral Large,1,yes,groups encoded differently,ID labels,diagnostic/mistral-large/badanie_M3_low_mistral-large_r1_20261118T234207Z_c21734e8
+66,M4,low,Devstral,2,yes,groups encoded differently,,diagnostic/devstral/badanie_M4_low_devstral_r2_20261122T160637Z_a8e612a7
+67,E2,low,Gemini 3.8 Flash,3,yes,additional groups with zero or NULL measures,,diagnostic/gemini-flash/badanie_E2_low_gemini-flash_r3_20261118T204437Z_9392b217
+68,M3,low,PLLuM,2,yes,groups encoded differently,ID labels,diagnostic/pllum/badanie_M3_low_pllum_r2_20261218T093941Z_1335cc2c
+69,M4,high,Gemini 3.8 Flash,3,yes,groups encoded differently,,diagnostic/gemini-flash/badanie_M4_high_gemini-flash_r3_20261118T233158Z_059969bf
+70,M4,high,Devstral,2,yes,groups encoded differently,,diagnostic/devstral/badanie_M4_high_devstral_r2_20261118T234011Z_80eacd5a
+71,E4,high,Bielik,1,yes,groups encoded differently,ID labels,diagnostic/bielik/badanie_E4_high_bielik_r1_20261212T101921Z_b4cd0cc5
+72,E3,low,Claude Opus 5.5,1,yes,same values in one row instead of several,Proper counts in one row instead of 2.,diagnostic/claude/badanie_E3_low_claude_r1_20261118T210013Z_2f3d8adb
+73,M3,low,Mistral Large,2,yes,additional groups with zero or NULL measures,,diagnostic/mistral-large/badanie_M3_low_mistral-large_r2_20261118T234221Z_c2188b68
+74,M3,low,PLLuM,1,yes,groups encoded differently,ID labels,diagnostic/pllum/badanie_M3_low_pllum_r1_20261218T093913Z_572c8ccc
+75,H4,low,Devstral,2,yes,H4 without the project with identical timestamps,,diagnostic/devstral/badanie_H4_low_devstral_r2_20261122T164541Z_bdb05731
+76,M4,low,Devstral,3,yes,groups encoded differently,,diagnostic/devstral/badanie_M4_low_devstral_r3_20261122T160730Z_f2809340
+77,M4,low,Gemini 3.8 Flash,3,yes,groups encoded differently,,diagnostic/gemini-flash/badanie_M4_low_gemini-flash_r3_20261122T161419Z_bfcc9a88
+78,E2,high,Gemini 3.8 Flash,3,yes,additional groups with zero or NULL measures,,diagnostic/gemini-flash/badanie_E2_high_gemini-flash_r3_20261118T201841Z_6025150c
+79,E2,low,Gemini 3.8 Flash,1,yes,additional groups with zero or NULL measures,,diagnostic/gemini-flash/badanie_E2_low_gemini-flash_r1_20261118T203746Z_38734e35
+80,E3,high,Devstral,1,yes,groups encoded differently,,diagnostic/devstral/badanie_E3_high_devstral_r1_20261117T211626Z_48cd0edd
+81,E3,low,Gemini 3.8 Flash,3,yes,groups encoded differently,,diagnostic/gemini-flash/badanie_E3_low_gemini-flash_r3_20261118T205919Z_22f615a2
+82,M4,high,Devstral,3,yes,groups encoded differently,,diagnostic/devstral/badanie_M4_high_devstral_r3_20261118T234018Z_3a9b372d
+83,E1,low,Gemini 3.8 Flash,1,yes,additional groups with zero or NULL measures,,diagnostic/gemini-flash/badanie_E1_low_gemini-flash_r1_20261118T203529Z_e84cc68c
+84,E3,low,Claude Opus 5.5,3,yes,same values in one row instead of several,Proper counts in one row instead of 2.,diagnostic/claude/badanie_E3_low_claude_r3_20261118T210153Z_346ad509
+85,M3,high,PLLuM,3,yes,groups encoded differently,ID labels,diagnostic/pllum/badanie_M3_high_pllum_r3_20261218T093917Z_8f11a6fa
+86,E1,high,Claude Opus 5.5,3,yes,additional group with a NULL key,,diagnostic/claude/badanie_E1_high_claude_r3_20261118T200909Z_95cb8470
+87,M4,low,Gemini 3.8 Flash,2,yes,groups encoded differently,,diagnostic/gemini-flash/badanie_M4_low_gemini-flash_r2_20261122T161304Z_aa85a1f3
+88,M4,low,Mistral Large,3,yes,groups encoded differently,,diagnostic/mistral-large/badanie_M4_low_mistral-large_r3_20261122T155757Z_b5a3768b
+89,E3,low,Devstral,1,yes,same values in one row instead of several,Proper counts in one row instead of 2.,diagnostic/devstral/badanie_E3_low_devstral_r1_20261117T215934Z_11c0689a

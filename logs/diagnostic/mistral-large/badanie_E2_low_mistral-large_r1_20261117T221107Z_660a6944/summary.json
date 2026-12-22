@@ -1,0 +1,28 @@
+{
+  "trial_id": "64145784-82ea-49eb-a0d5-a304974847b2",
+  "model": "mistral-large",
+  "task": "E2_low",
+  "repetition": 1,
+  "status": "success",
+  "phase": "FINISHED",
+  "turn_count": 3,
+  "errors": {
+    "syntactic": 0,
+    "semantic": 2
+  },
+  "initial_valid_sql": true,
+  "initial_ex": false,
+  "final_ex": true,
+  "initial_compiled": true,
+  "final_compiled": true,
+  "metric_complete": true,
+  "seed": 782372542,
+  "sampling": {
+    "temperature": 0.05,
+    "top_p": 0.9
+  },
+  "expected_result": "harness/tasks_results/2.csv",
+  "final_auto_match": false,
+  "final_result_evaluation_source": "operator_after_mismatch",
+  "generation_warnings": []
+}

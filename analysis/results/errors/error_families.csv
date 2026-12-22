@@ -1,0 +1,9 @@
+Trials,schema grounding,syntax,generation,aggregation (engine error),aggregation (wrong result),relational path,misleading element,business filter,business term,repeated query,all families,unlabeled turns
+Claude Opus 5.5,0,0,0,0,6,0,12,28,11,0,57,0
+Gemini 3.8 Flash,0,0,0,0,4,0,17,29,9,0,59,0
+Devstral,7,0,7,2,0,9,30,33,23,0,111,2
+Mistral Large,3,0,0,3,2,4,31,29,12,2,86,6
+PLLuM,66,9,16,2,26,22,41,51,48,16,297,24
+Bielik,68,19,49,2,5,14,19,48,35,24,283,22
+EuroLLM,182,29,2,16,7,19,24,30,32,0,341,11
+ALIA,249,24,0,0,7,8,12,23,13,1,337,5

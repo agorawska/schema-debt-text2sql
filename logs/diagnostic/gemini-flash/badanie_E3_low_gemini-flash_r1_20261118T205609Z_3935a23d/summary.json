@@ -1,0 +1,36 @@
+{
+  "trial_id": "416b6d45-9cdb-478c-ba91-08b331e10900",
+  "model": "gemini-flash",
+  "task": "E3_low",
+  "repetition": 1,
+  "status": "success",
+  "phase": "FINISHED",
+  "turn_count": 2,
+  "errors": {
+    "syntactic": 0,
+    "semantic": 1
+  },
+  "repeated_sql_turns": [],
+  "initial_valid_sql": true,
+  "initial_ex": false,
+  "final_ex": true,
+  "initial_compiled": true,
+  "final_compiled": true,
+  "metric_complete": true,
+  "seed": 1865952035,
+  "sampling": {
+    "temperature": 0.05,
+    "top_p": 0.9
+  },
+  "expected_results": [
+    "3.csv",
+    "3_alt_1.csv"
+  ],
+  "final_matched_expected": null,
+  "final_auto_match": false,
+  "final_result_evaluation_source": "operator_after_mismatch",
+  "generation_warnings": [
+    "gemini-3.8-flash: Gemini 3.x API (Google removed these parameters) does not support the parameters temperature, top_p – omitted; the model runs with the provider's default values.",
+    "gemini-3.8-flash: Gemini 3.x does not allow disabling thinking – the lowest available level thinking_level=low was used."
+  ]
+}

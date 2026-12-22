@@ -1,0 +1,1 @@
+SELECT COUNT(DISTINCT pc.user_id) FROM projects p INNER JOIN project_course pc ON p.project_id = pc.project_id INNER JOIN editions e ON p.project_completed_at BETWEEN e.start_date AND e.end_date WHERE p.project_type = 'project' AND e.id = '2023/2024' AND p.project_completed_at IS NOT NULL AND p.project_active = 1 AND pc.member_active = 1;

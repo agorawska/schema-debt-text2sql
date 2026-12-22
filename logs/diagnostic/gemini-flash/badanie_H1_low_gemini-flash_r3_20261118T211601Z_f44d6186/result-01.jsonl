@@ -1,0 +1,2 @@
+{"columns": ["COUNT(DISTINCT pc.user_id)"]}
+[323]

@@ -1,0 +1,7 @@
+Trials,Models,Final EX,Correction uptake,Uptake if the next query executed,Schema error followed by another one
+"all trials, as reported",large API,280/288 (97%),352/393 (90%),352/377 (93%),1/10 (10%)
+"all trials, as reported",self-deployed,72/288 (25%),187/584 (32%),187/339 (55%),334/442 (76%)
+without the repaired trials,large API,274/281 (98%),327/365 (90%),327/349 (94%),1/10 (10%)
+without the repaired trials,self-deployed,50/214 (23%),108/330 (33%),108/173 (62%),294/362 (81%)
+with the original versions of 81 trials,large API,280/288 (97%),350/391 (90%),350/375 (93%),1/10 (10%)
+with the original versions of 81 trials,self-deployed,67/288 (23%),173/536 (32%),173/290 (60%),336/445 (76%)

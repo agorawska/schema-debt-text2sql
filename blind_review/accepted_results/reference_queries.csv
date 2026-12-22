@@ -1,0 +1,13 @@
+task,correct,comment
+E1,yes,
+E2,yes,Redundant filter: only projects of type project have partners
+E3,yes,
+E4,yes,
+M1,yes,
+M2,yes,
+M3,yes,
+M4,yes,
+H1,yes,Project completion filter is already implied by the join on the edition dates.
+H2,yes,
+H3,yes,
+H4,yes,

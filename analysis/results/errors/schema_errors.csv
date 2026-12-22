@@ -1,0 +1,10 @@
+Model,"existing column, wrong table or alias",non-existent column,non-existent table,all
+Claude Opus 5.5,0,0,0,0
+Gemini 3.8 Flash,0,0,0,0
+Devstral,3,4,0,7
+Mistral Large,2,1,0,3
+PLLuM,28,30,8,66
+Bielik,24,40,4,68
+EuroLLM,112,42,28,182
+ALIA,170,63,16,249
+All models,339,180,56,575

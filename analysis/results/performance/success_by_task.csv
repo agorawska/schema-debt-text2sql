@@ -1,0 +1,193 @@
+model,task,variant,trials,solved_by_first_response,solved
+Claude Opus 5.5,E1,low,3,3,3
+Claude Opus 5.5,E1,high,3,3,3
+Claude Opus 5.5,E2,low,3,0,3
+Claude Opus 5.5,E2,high,3,3,3
+Claude Opus 5.5,E3,low,3,0,3
+Claude Opus 5.5,E3,high,3,1,3
+Claude Opus 5.5,E4,low,3,0,3
+Claude Opus 5.5,E4,high,3,3,3
+Claude Opus 5.5,M1,low,3,0,3
+Claude Opus 5.5,M1,high,3,0,3
+Claude Opus 5.5,M2,low,3,0,3
+Claude Opus 5.5,M2,high,3,3,3
+Claude Opus 5.5,M3,low,3,3,3
+Claude Opus 5.5,M3,high,3,3,3
+Claude Opus 5.5,M4,low,3,0,3
+Claude Opus 5.5,M4,high,3,3,3
+Claude Opus 5.5,H1,low,3,0,3
+Claude Opus 5.5,H1,high,3,3,3
+Claude Opus 5.5,H2,low,3,0,3
+Claude Opus 5.5,H2,high,3,3,3
+Claude Opus 5.5,H3,low,3,2,3
+Claude Opus 5.5,H3,high,3,3,3
+Claude Opus 5.5,H4,low,3,0,3
+Claude Opus 5.5,H4,high,3,3,3
+Gemini 3.8 Flash,E1,low,3,3,3
+Gemini 3.8 Flash,E1,high,3,3,3
+Gemini 3.8 Flash,E2,low,3,0,3
+Gemini 3.8 Flash,E2,high,3,3,3
+Gemini 3.8 Flash,E3,low,3,0,3
+Gemini 3.8 Flash,E3,high,3,2,3
+Gemini 3.8 Flash,E4,low,3,0,3
+Gemini 3.8 Flash,E4,high,3,3,3
+Gemini 3.8 Flash,M1,low,3,0,3
+Gemini 3.8 Flash,M1,high,3,0,3
+Gemini 3.8 Flash,M2,low,3,0,3
+Gemini 3.8 Flash,M2,high,3,3,3
+Gemini 3.8 Flash,M3,low,3,3,3
+Gemini 3.8 Flash,M3,high,3,3,3
+Gemini 3.8 Flash,M4,low,3,0,3
+Gemini 3.8 Flash,M4,high,3,3,3
+Gemini 3.8 Flash,H1,low,3,0,3
+Gemini 3.8 Flash,H1,high,3,0,3
+Gemini 3.8 Flash,H2,low,3,0,3
+Gemini 3.8 Flash,H2,high,3,3,3
+Gemini 3.8 Flash,H3,low,3,1,3
+Gemini 3.8 Flash,H3,high,3,3,3
+Gemini 3.8 Flash,H4,low,3,0,3
+Gemini 3.8 Flash,H4,high,3,3,3
+Devstral,E1,low,3,3,3
+Devstral,E1,high,3,3,3
+Devstral,E2,low,3,0,3
+Devstral,E2,high,3,2,3
+Devstral,E3,low,3,0,3
+Devstral,E3,high,3,0,3
+Devstral,E4,low,3,0,3
+Devstral,E4,high,3,1,3
+Devstral,M1,low,3,0,2
+Devstral,M1,high,3,0,3
+Devstral,M2,low,3,0,3
+Devstral,M2,high,3,3,3
+Devstral,M3,low,3,3,3
+Devstral,M3,high,3,3,3
+Devstral,M4,low,3,0,3
+Devstral,M4,high,3,3,3
+Devstral,H1,low,3,0,3
+Devstral,H1,high,3,0,3
+Devstral,H2,low,3,0,3
+Devstral,H2,high,3,3,3
+Devstral,H3,low,3,0,3
+Devstral,H3,high,3,1,3
+Devstral,H4,low,3,0,2
+Devstral,H4,high,3,0,3
+Mistral Large,E1,low,3,1,3
+Mistral Large,E1,high,3,3,3
+Mistral Large,E2,low,3,0,3
+Mistral Large,E2,high,3,3,3
+Mistral Large,E3,low,3,0,3
+Mistral Large,E3,high,3,0,3
+Mistral Large,E4,low,3,0,3
+Mistral Large,E4,high,3,2,3
+Mistral Large,M1,low,3,0,0
+Mistral Large,M1,high,3,0,0
+Mistral Large,M2,low,3,0,3
+Mistral Large,M2,high,3,3,3
+Mistral Large,M3,low,3,3,3
+Mistral Large,M3,high,3,2,3
+Mistral Large,M4,low,3,0,3
+Mistral Large,M4,high,3,2,3
+Mistral Large,H1,low,3,0,3
+Mistral Large,H1,high,3,0,3
+Mistral Large,H2,low,3,0,3
+Mistral Large,H2,high,3,3,3
+Mistral Large,H3,low,3,3,3
+Mistral Large,H3,high,3,3,3
+Mistral Large,H4,low,3,0,3
+Mistral Large,H4,high,3,3,3
+PLLuM,E1,low,3,0,3
+PLLuM,E1,high,3,3,3
+PLLuM,E2,low,3,0,3
+PLLuM,E2,high,3,0,3
+PLLuM,E3,low,3,0,1
+PLLuM,E3,high,3,0,2
+PLLuM,E4,low,3,0,3
+PLLuM,E4,high,3,0,0
+PLLuM,M1,low,3,0,0
+PLLuM,M1,high,3,0,0
+PLLuM,M2,low,3,0,1
+PLLuM,M2,high,3,0,1
+PLLuM,M3,low,3,3,3
+PLLuM,M3,high,3,3,3
+PLLuM,M4,low,3,0,0
+PLLuM,M4,high,3,0,0
+PLLuM,H1,low,3,0,2
+PLLuM,H1,high,3,0,0
+PLLuM,H2,low,3,0,0
+PLLuM,H2,high,3,0,0
+PLLuM,H3,low,3,0,2
+PLLuM,H3,high,3,2,3
+PLLuM,H4,low,3,0,0
+PLLuM,H4,high,3,0,0
+Bielik,E1,low,3,0,3
+Bielik,E1,high,3,0,3
+Bielik,E2,low,3,0,2
+Bielik,E2,high,3,0,1
+Bielik,E3,low,3,0,2
+Bielik,E3,high,3,0,1
+Bielik,E4,low,3,0,3
+Bielik,E4,high,3,0,3
+Bielik,M1,low,3,0,0
+Bielik,M1,high,3,0,0
+Bielik,M2,low,3,0,3
+Bielik,M2,high,3,0,1
+Bielik,M3,low,3,3,3
+Bielik,M3,high,3,2,2
+Bielik,M4,low,3,0,0
+Bielik,M4,high,3,0,0
+Bielik,H1,low,3,0,0
+Bielik,H1,high,3,0,0
+Bielik,H2,low,3,0,0
+Bielik,H2,high,3,0,1
+Bielik,H3,low,3,0,0
+Bielik,H3,high,3,0,1
+Bielik,H4,low,3,0,0
+Bielik,H4,high,3,2,2
+EuroLLM,E1,low,3,3,3
+EuroLLM,E1,high,3,3,3
+EuroLLM,E2,low,3,0,0
+EuroLLM,E2,high,3,0,0
+EuroLLM,E3,low,3,0,0
+EuroLLM,E3,high,3,0,0
+EuroLLM,E4,low,3,0,0
+EuroLLM,E4,high,3,0,0
+EuroLLM,M1,low,3,0,0
+EuroLLM,M1,high,3,0,0
+EuroLLM,M2,low,3,0,0
+EuroLLM,M2,high,3,0,0
+EuroLLM,M3,low,3,0,0
+EuroLLM,M3,high,3,0,0
+EuroLLM,M4,low,3,0,0
+EuroLLM,M4,high,3,0,0
+EuroLLM,H1,low,3,0,0
+EuroLLM,H1,high,3,0,0
+EuroLLM,H2,low,3,0,0
+EuroLLM,H2,high,3,0,0
+EuroLLM,H3,low,3,0,1
+EuroLLM,H3,high,3,0,1
+EuroLLM,H4,low,3,0,0
+EuroLLM,H4,high,3,0,0
+ALIA,E1,low,3,0,0
+ALIA,E1,high,3,0,0
+ALIA,E2,low,3,0,0
+ALIA,E2,high,3,0,0
+ALIA,E3,low,3,0,0
+ALIA,E3,high,3,0,0
+ALIA,E4,low,3,0,0
+ALIA,E4,high,3,0,0
+ALIA,M1,low,3,0,0
+ALIA,M1,high,3,0,0
+ALIA,M2,low,3,0,0
+ALIA,M2,high,3,0,0
+ALIA,M3,low,3,0,0
+ALIA,M3,high,3,0,0
+ALIA,M4,low,3,0,0
+ALIA,M4,high,3,0,0
+ALIA,H1,low,3,0,0
+ALIA,H1,high,3,0,0
+ALIA,H2,low,3,0,0
+ALIA,H2,high,3,0,0
+ALIA,H3,low,3,0,0
+ALIA,H3,high,3,0,0
+ALIA,H4,low,3,0,0
+ALIA,H4,high,3,0,0

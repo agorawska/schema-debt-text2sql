@@ -1,0 +1,21 @@
+{
+  "ddl": {
+    "compact_schema.sql": {
+      "sha256": "fdfc23310e9607a3081f516757632d22f046ca6487e2f730282c0ba6a6a9c8c2",
+      "summary": {
+        "All Anti-Patterns and Hints": 292,
+        "High Risk": 2,
+        "Medium Risk": 6,
+        "Low Risk": 28,
+        "Hints": 256
+      }
+    }
+  },
+  "outputs": {
+    "compact_schema/no_backticks/no_backticks_compact_schema.sql": "1060e2f5c5f57e096a96f84f362970e00f63e35e93f90522489d66107a2faf82",
+    "compact_schema/no_backticks/report_compact_schema_no_backticks.xlsx": "49a87e4ecfea6153b6f04b257224e98bbe337112a7b47d30017c8e63a770897b",
+    "compact_schema/no_backticks/sqlcheck_output_no_backticks.txt": "0424d0236375c262e6a5ead53f2529e7bb216c9586ebf4dd8097b1a48de7acbf",
+    "compact_schema/report_compact_schema.xlsx": "6d2e1505ad87d04dae95aaa5421636a1aa8eade17670a2e510303a8ff6aef451",
+    "compact_schema/sqlcheck_output.txt": "c9910c89c2aa27fc2b7b72f829040bd6ee4e276a631e1345c5ca8e213c33e399"
+  }
+}

@@ -1,0 +1,10 @@
+Model,Same first-attempt outcome,Same final outcome,Same number of turns,Same error families in the first response,of configurations with a failed first response
+Claude Opus 5.5,22,24,20,6,12
+Gemini 3.8 Flash,22,24,19,10,13
+Devstral,21,22,10,10,17
+Mistral Large,20,24,14,6,16
+PLLuM,23,18,11,16,21
+Bielik,22,15,3,9,23
+EuroLLM,24,22,13,13,22
+ALIA,24,24,21,22,24
+All models (192),178,173,111,92,148

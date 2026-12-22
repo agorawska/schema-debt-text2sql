@@ -1,0 +1,6 @@
+# Exact versions used for the published results (Python 3.13).
+# Installed offline from ../../vendor/python_libs. The hashes make pip reject any other file.
+# DbDeo's results depend on how sqlparse tokenises SQL, so do not upgrade it casually.
+sqlparse==0.6.1 --hash=sha256:3be5a72d04c873d690d7c6dedd33d6fae2ef82759881ceec02fc2efd0cba564f
+openpyxl==3.1.5 --hash=sha256:5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2
+et_xmlfile==2.0.0 --hash=sha256:7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa

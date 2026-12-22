@@ -1,0 +1,12 @@
+models,first_solved_low,first_solved_high,solved_low,solved_high,avg_turns_low,avg_turns_high
+Claude Opus 5.5,8,31,36,36,1.92,1.14
+Gemini 3.8 Flash,7,29,36,36,1.97,1.19
+Devstral,6,19,34,36,2.58,1.61
+Mistral Large,7,24,33,33,2.36,1.56
+PLLuM,3,8,18,15,3.78,3.89
+Bielik,3,4,16,15,4.31,3.94
+EuroLLM,3,3,4,4,4.39,4.28
+ALIA,0,0,0,0,4.50,4.03
+large API,28,103,139,141,2.21,1.38
+self-deployed,9,15,38,34,4.24,4.03
+all models,37,118,177,175,3.23,2.70

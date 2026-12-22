@@ -1,0 +1,18 @@
+task,pair,first_correction,first_contexts,second_correction,second_contexts,earlier_contexts
+H2,same model,H2_low PLLuM r1 turn 1,"CTX-009, CTX-011, CTX-020, CTX-021",H2_low PLLuM r2 turn 1,"CTX-009, CTX-011, CTX-020",
+H2,same model,H2_low PLLuM r1 turn 1,"CTX-009, CTX-011, CTX-020, CTX-021",H2_low PLLuM r3 turn 1,"CTX-009, CTX-011, CTX-020",
+H2,same model,H2_low PLLuM r2 turn 2,CTX-009,H2_low PLLuM r3 turn 3,CTX-014,"CTX-009, CTX-011, CTX-020"
+H2,same model,H2_low PLLuM r2 turn 3,CTX-014,H2_low PLLuM r3 turn 2,CTX-009,"CTX-009, CTX-011, CTX-020"
+H3,same model,H3_low Bielik r2 turn 3,CTX-054,H3_low Bielik r3 turn 4,CTX-023,"CTX-011, CTX-023"
+H4,same model,H4_high PLLuM r1 turn 2,"CTX-033, CTX-038",H4_high PLLuM r2 turn 2,CTX-033,
+H4,same model,H4_high PLLuM r2 turn 2,CTX-033,H4_high PLLuM r3 turn 2,"CTX-033, CTX-038",
+H4,same model,H4_low PLLuM r1 turn 2,"CTX-004, CTX-007, CTX-025",H4_low PLLuM r2 turn 2,"CTX-004, CTX-007, CTX-025, CTX-033",
+H4,same model,H4_low PLLuM r1 turn 2,"CTX-004, CTX-007, CTX-025",H4_low PLLuM r3 turn 2,"CTX-004, CTX-007, CTX-025, CTX-033",
+M1,same model,M1_high PLLuM r1 turn 5,CTX-026,M1_high PLLuM r2 turn 6,CTX-014,"CTX-026, CTX-061"
+M1,same model,M1_high PLLuM r1 turn 5,CTX-026,M1_high PLLuM r3 turn 5,CTX-014,"CTX-026, CTX-061"
+M1,same model,M1_high PLLuM r1 turn 6,CTX-014,M1_high PLLuM r2 turn 5,CTX-026,"CTX-026, CTX-061"
+M1,same model,M1_high PLLuM r1 turn 6,CTX-014,M1_high PLLuM r3 turn 4,CTX-026,"CTX-026, CTX-061"
+M1,same model,M1_high PLLuM r2 turn 5,CTX-026,M1_high PLLuM r3 turn 5,CTX-014,"CTX-026, CTX-061"
+M1,same model,M1_high PLLuM r2 turn 6,CTX-014,M1_high PLLuM r3 turn 4,CTX-026,"CTX-026, CTX-061"
+M2,same model,M2_high EuroLLM r1 turn 2,"CTX-029, CTX-047",M2_high EuroLLM r2 turn 2,CTX-047,
+M2,same model,M2_high EuroLLM r1 turn 2,"CTX-029, CTX-047",M2_high EuroLLM r3 turn 2,CTX-047,

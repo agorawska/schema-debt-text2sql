@@ -1,0 +1,72 @@
+models,context,trial,turn,tried,matching_conditions,log
+large API,CTX-004,H4_low Devstral r1,3,yes,p.project_active = 1,badanie_H4_low_devstral_r1_20261122T163806Z_94f2ee9e
+large API,CTX-004,H4_low Mistral Large r2,2,yes,p.project_active = 1,badanie_H4_low_mistral-large_r2_20261122T163135Z_cbb8f115
+large API,CTX-007,H4_low Devstral r1,3,yes,p.project_type = 'project',badanie_H4_low_devstral_r1_20261122T163806Z_94f2ee9e
+large API,CTX-007,H4_low Mistral Large r2,2,yes,p.project_type = 'project',badanie_H4_low_mistral-large_r2_20261122T163135Z_cbb8f115
+large API,CTX-011,E3_low Devstral r1,2,yes,users.user_active = 1,badanie_E3_low_devstral_r1_20261117T215934Z_11c0689a
+large API,CTX-011,H2_low Devstral r1,2,yes,u.user_active = 1,badanie_H2_low_devstral_r1_20261118T221917Z_92fdaa85
+self-deployed,CTX-004,M2_low Bielik r2,2,no,,badanie_M2_low_bielik_r2_20261217T212506Z_eacc194b
+self-deployed,CTX-004,E2_low EuroLLM r2,3,yes,p.project_active = 1,badanie_E2_low_eurollm_r2_20261209T092424Z_6e306356
+self-deployed,CTX-004,H1_low PLLuM r1,2,yes,T1.project_active = 1,badanie_H1_low_pllum_r1_20261217T233703Z_a45a51cf
+self-deployed,CTX-004,H1_low PLLuM r2,2,yes,T1.project_active = 1,badanie_H1_low_pllum_r2_20261217T234426Z_3e8b31ee
+self-deployed,CTX-004,H4_low ALIA r1,2,yes,project_active = 1,badanie_H4_low_alia_r1_20261209T105257Z_7bab4622
+self-deployed,CTX-004,H4_low ALIA r2,2,yes,project_active = 1,badanie_H4_low_alia_r2_20261209T105446Z_7d33ede4
+self-deployed,CTX-004,H4_low ALIA r3,2,yes,projects.project_active = 1,badanie_H4_low_alia_r3_20261209T105537Z_fda89d2b
+self-deployed,CTX-004,M1_low Bielik r1,3,yes,p.`project_active` = 1,badanie_M1_low_bielik_r1_20261217T210402Z_44f2536b
+self-deployed,CTX-004,M1_low Bielik r3,3,yes,p.`project_active` = 1,badanie_M1_low_bielik_r3_20261217T211728Z_b15fe6c3
+self-deployed,CTX-004,M1_low PLLuM r3,3,yes,T3.project_active = 1,badanie_M1_low_pllum_r3_20261218T092718Z_223acd5e
+self-deployed,CTX-004,M2_low Bielik r1,2,yes,pr.`project_active` = 1,badanie_M2_low_bielik_r1_20261217T212123Z_5f0f387e
+self-deployed,CTX-004,M2_low Bielik r3,3,yes,p.project_active = 1,badanie_M2_low_bielik_r3_20261217T213453Z_23d1ff6f
+self-deployed,CTX-004,M2_low PLLuM r2,2,yes,T4.project_active = 1,badanie_M2_low_pllum_r2_20261218T093518Z_b2836908
+self-deployed,CTX-004,M2_low PLLuM r3,2,yes,T5.project_active = 1,badanie_M2_low_pllum_r3_20261218T093717Z_8e98a03e
+self-deployed,CTX-004,M4_low Bielik r1,4,yes,p.project_active = 1,badanie_M4_low_bielik_r1_20261217T215158Z_46cb4aed
+self-deployed,CTX-005,M2_high ALIA r2,5,no,,badanie_M2_high_alia_r2_20261201T140551Z_1f0d35d4
+self-deployed,CTX-005,M2_low PLLuM r2,2,no,,badanie_M2_low_pllum_r2_20261218T093518Z_b2836908
+self-deployed,CTX-005,M2_low PLLuM r3,2,no,,badanie_M2_low_pllum_r3_20261218T093717Z_8e98a03e
+self-deployed,CTX-005,M4_low ALIA r1,2,no,,badanie_M4_low_alia_r1_20261209T084320Z_47cb39a3
+self-deployed,CTX-005,H1_low PLLuM r1,2,yes,T1.project_completed = 1; T1.project_completed_at BETWEEN '2023,badanie_H1_low_pllum_r1_20261217T233703Z_a45a51cf
+self-deployed,CTX-005,H1_low PLLuM r2,2,yes,T1.project_completed = 1,badanie_H1_low_pllum_r2_20261217T234426Z_3e8b31ee
+self-deployed,CTX-005,M1_low PLLuM r1,3,yes,T2.project_completed = 1,badanie_M1_low_pllum_r1_20261218T091457Z_2ea725d2
+self-deployed,CTX-005,M2_high PLLuM r1,2,yes,t2.project_completed = 1,badanie_M2_high_pllum_r1_20261218T091502Z_9f41d50e
+self-deployed,CTX-007,E2_low EuroLLM r2,3,yes,p.project_type = 'project',badanie_E2_low_eurollm_r2_20261209T092424Z_6e306356
+self-deployed,CTX-007,H1_low ALIA r1,2,yes,projects.project_type = 'project',badanie_H1_low_alia_r1_20261201T135153Z_87ce87de
+self-deployed,CTX-007,H1_low ALIA r2,2,yes,project_type = 'project',badanie_H1_low_alia_r2_20261201T135240Z_e41bcd04
+self-deployed,CTX-007,H1_low ALIA r3,2,yes,project_type = 'project',badanie_H1_low_alia_r3_20261201T135304Z_a2faa9f2
+self-deployed,CTX-007,H1_low PLLuM r1,2,yes,T1.project_type = 'project',badanie_H1_low_pllum_r1_20261217T233703Z_a45a51cf
+self-deployed,CTX-007,H1_low PLLuM r2,2,yes,T1.project_type = 'project',badanie_H1_low_pllum_r2_20261217T234426Z_3e8b31ee
+self-deployed,CTX-007,H4_low ALIA r1,2,yes,project_type = 'project',badanie_H4_low_alia_r1_20261209T105257Z_7bab4622
+self-deployed,CTX-007,H4_low ALIA r2,2,yes,project_type = 'project',badanie_H4_low_alia_r2_20261209T105446Z_7d33ede4
+self-deployed,CTX-007,H4_low ALIA r3,2,yes,projects.project_type = 'project',badanie_H4_low_alia_r3_20261209T105537Z_fda89d2b
+self-deployed,CTX-007,M1_low Bielik r1,3,yes,p.`project_type` = 'project',badanie_M1_low_bielik_r1_20261217T210402Z_44f2536b
+self-deployed,CTX-007,M1_low Bielik r3,3,yes,p.`project_type` = 'project',badanie_M1_low_bielik_r3_20261217T211728Z_b15fe6c3
+self-deployed,CTX-007,M1_low PLLuM r3,3,yes,T3.project_type = 'project',badanie_M1_low_pllum_r3_20261218T092718Z_223acd5e
+self-deployed,CTX-007,M2_low Bielik r1,2,yes,pr.`project_type` = 'project',badanie_M2_low_bielik_r1_20261217T212123Z_5f0f387e
+self-deployed,CTX-007,M2_low Bielik r2,2,yes,p.project_type = 'project',badanie_M2_low_bielik_r2_20261217T212506Z_eacc194b
+self-deployed,CTX-007,M2_low Bielik r3,3,yes,p.project_type = 'project',badanie_M2_low_bielik_r3_20261217T213453Z_23d1ff6f
+self-deployed,CTX-007,M2_low PLLuM r2,2,yes,T4.project_type = 'project',badanie_M2_low_pllum_r2_20261218T093518Z_b2836908
+self-deployed,CTX-007,M2_low PLLuM r3,2,yes,T5.project_type = 'project',badanie_M2_low_pllum_r3_20261218T093717Z_8e98a03e
+self-deployed,CTX-007,M4_low ALIA r1,2,yes,p.project_type = 'project',badanie_M4_low_alia_r1_20261209T084320Z_47cb39a3
+self-deployed,CTX-007,M4_low Bielik r1,4,yes,p.project_type = 'project',badanie_M4_low_bielik_r1_20261217T215158Z_46cb4aed
+self-deployed,CTX-011,E3_low ALIA r3,3,no,,badanie_E3_low_alia_r3_20261201T135134Z_28d108fc
+self-deployed,CTX-011,E3_low EuroLLM r1,4,no,`user_active` = 1,badanie_E3_low_eurollm_r1_20261209T092155Z_57b7d3fc
+self-deployed,CTX-011,E3_low EuroLLM r2,4,no,,badanie_E3_low_eurollm_r2_20261209T094210Z_50bad0a0
+self-deployed,CTX-011,E4_low Bielik r3,2,no,,badanie_E4_low_bielik_r3_20261212T102240Z_0d6f6ab4
+self-deployed,CTX-011,E4_low EuroLLM r2,2,no,,badanie_E4_low_eurollm_r2_20261209T094632Z_c313e496
+self-deployed,CTX-011,E3_low ALIA r1,3,yes,user_active = 1,badanie_E3_low_alia_r1_20261201T134806Z_78a4c63a
+self-deployed,CTX-011,E3_low ALIA r3,5,yes,user_active = 1,badanie_E3_low_alia_r3_20261201T135134Z_28d108fc
+self-deployed,CTX-011,E3_low ALIA r3,7,yes,user_active = 1,badanie_E3_low_alia_r3_20261201T135134Z_28d108fc
+self-deployed,CTX-011,E3_low EuroLLM r1,2,yes,`user_active` = 1,badanie_E3_low_eurollm_r1_20261209T092155Z_57b7d3fc
+self-deployed,CTX-011,E3_low PLLuM r1,3,yes,u.user_active = 1,badanie_E3_low_pllum_r1_20261217T232156Z_0569e5e0
+self-deployed,CTX-011,E3_low PLLuM r2,3,yes,u.user_active = 1,badanie_E3_low_pllum_r2_20261217T232412Z_2acaa0df
+self-deployed,CTX-011,E3_low PLLuM r3,3,yes,u.user_active = 1,badanie_E3_low_pllum_r3_20261217T233207Z_e3b104b1
+self-deployed,CTX-011,E4_low Bielik r1,2,yes,t.user_active = 1,badanie_E4_low_bielik_r1_20261212T101944Z_ec46a35f
+self-deployed,CTX-011,E4_low EuroLLM r1,4,yes,t.user_active = 1,badanie_E4_low_eurollm_r1_20261209T094245Z_a59fc3dc
+self-deployed,CTX-011,E4_low EuroLLM r3,2,yes,t.user_active = 1,badanie_E4_low_eurollm_r3_20261209T094930Z_c4d9dc37
+self-deployed,CTX-011,H2_low Bielik r1,2,yes,user_active = 1,badanie_H2_low_bielik_r1_20261212T121805Z_f9edef48
+self-deployed,CTX-011,H2_low Bielik r2,2,yes,u.user_active = 1,badanie_H2_low_bielik_r2_20261218T101232Z_afeb9dbd
+self-deployed,CTX-011,H2_low EuroLLM r1,2,yes,u.user_active = 1,badanie_H2_low_eurollm_r1_20261209T095252Z_bec5a94c
+self-deployed,CTX-011,H2_low EuroLLM r2,2,yes,u.user_active = 1,badanie_H2_low_eurollm_r2_20261209T095502Z_417e8582
+self-deployed,CTX-011,H2_low EuroLLM r3,2,yes,u.user_active = 1,badanie_H2_low_eurollm_r3_20261209T100043Z_4fc39ffb
+self-deployed,CTX-011,H3_low ALIA r1,2,yes,user_active = 1,badanie_H3_low_alia_r1_20261201T135404Z_e906688c
+self-deployed,CTX-011,H3_low ALIA r2,2,yes,user_active = 1,badanie_H3_low_alia_r2_20261201T135639Z_6901d881
+self-deployed,CTX-011,H3_low ALIA r3,2,yes,u.user_active = 1,badanie_H3_low_alia_r3_20261201T135746Z_5c20631c

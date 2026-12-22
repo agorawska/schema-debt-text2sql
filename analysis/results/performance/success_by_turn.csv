@@ -1,0 +1,9 @@
+Model,Turn 1,Turn 2,Turn 3,Turn 4,Turn 5,Turn 6,Turn 7
+Claude Opus 5.5,39,67,72,72,72,72,72
+Gemini 3.8 Flash,36,66,72,72,72,72,72
+Devstral,25,52,64,69,70,70,70
+Mistral Large,31,53,63,66,66,66,66
+PLLuM,11,24,29,31,32,33,33
+Bielik,7,11,17,30,31,31,31
+EuroLLM,6,6,8,8,8,8,8
+ALIA,0,0,0,0,0,0,0

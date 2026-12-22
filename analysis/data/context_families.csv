@@ -1,0 +1,64 @@
+context_id,family,rationale
+CTX-001,business term,definition of a finalist
+CTX-002,misleading element,edition taken from completion dates instead of project_edition
+CTX-003,business term,population: all members instead of owners
+CTX-004,business filter,project activity flag
+CTX-005,business filter,project completion condition
+CTX-006,business filter,project non-completion condition
+CTX-007,business filter,project type 'project'
+CTX-008,misleading element,visibility confused with activity
+CTX-009,relational path,wrong table join
+CTX-010,business term,'saw' vs 'viewed' in notifications
+CTX-011,business filter,user activity flag
+CTX-012,misleading element,teacher status from a flag instead of role names
+CTX-013,business filter,active participation in a partner programme
+CTX-014,repeated query,query identical to the previous one
+CTX-015,business filter,e-learning completion condition
+CTX-016,misleading element,project edition only from the completion date
+CTX-017,relational path,membership via project_course
+CTX-018,aggregation (wrong result),counting distinct entities
+CTX-019,business term,population: users assigned to a school
+CTX-020,business term,population: students only
+CTX-021,misleading element,student city from the school city instead of user_city
+CTX-022,business term,programme participation independent of the project
+CTX-023,business term,several SSO methods per user
+CTX-024,business term,Polish stage names vs English slugs
+CTX-025,business term,four project stages
+CTX-026,misleading element,duplicated data: project_data is more reliable
+CTX-027,business term,'all quizzes' = created
+CTX-028,business filter,mentor accepted by the team
+CTX-029,business filter,only active point categories
+CTX-030,aggregation (wrong result),repeated points in categories (duplicates)
+CTX-031,aggregation (wrong result),count projects rather than prizes
+CTX-032,business term,three independent roles in a project
+CTX-033,misleading element,first entry into a stage instead of repeated entries
+CTX-034,relational path,project stage is not linked to a course
+CTX-035,aggregation (wrong result),missing metrics in the result
+CTX-036,business filter,superfluous notification-type filter
+CTX-037,business filter,superfluous completion filter
+CTX-038,aggregation (wrong result),aggregation instead of rows per entity
+CTX-039,business term,awarded compared with all
+CTX-040,aggregation (wrong result),separate groups for teachers and students
+CTX-041,business filter,acceptance by a moderator
+CTX-042,business term,population: teachers only
+CTX-043,misleading element,historical records
+CTX-044,misleading element,a single current stage (stage_current)
+CTX-045,aggregation (wrong result),exact result from dates without approximation
+CTX-046,aggregation (wrong result),average instead of another aggregation
+CTX-047,relational path,point categories via point types
+CTX-048,business term,denominator: all quizzes
+CTX-049,business filter,only active courses
+CTX-050,relational path,a quiz belongs to a course stage
+CTX-051,business term,statistics from quizzes rather than questions
+CTX-052,relational path,programme participation not via the user
+CTX-053,business term,participants = registered students
+CTX-054,business term,Facebook as one of several login methods
+CTX-055,business filter,2023/2024 edition filter
+CTX-056,business term,finalist independent of the competition
+CTX-057,misleading element,edition dates from the database rather than assumed
+CTX-058,business term,finalist only through project participation
+CTX-059,business filter,active project membership
+CTX-060,aggregation (wrong result),excluding duplicates
+CTX-061,aggregation (wrong result),metrics separately rather than summed
+CTX-062,aggregation (wrong result),breakdown by voivodeship
+CTX-064,aggregation (wrong result),identifiers instead of names

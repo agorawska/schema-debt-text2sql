@@ -1,0 +1,35 @@
+{
+  "trial_id": "006562f2-aeb3-42aa-9121-e0823b091601",
+  "model": "claude",
+  "task": "H2_low",
+  "repetition": 1,
+  "status": "success",
+  "phase": "FINISHED",
+  "turn_count": 2,
+  "errors": {
+    "syntactic": 0,
+    "semantic": 1
+  },
+  "repeated_sql_turns": [],
+  "initial_valid_sql": true,
+  "initial_ex": false,
+  "final_ex": true,
+  "initial_compiled": true,
+  "final_compiled": true,
+  "metric_complete": true,
+  "seed": 702545865,
+  "sampling": {
+    "temperature": 0.05,
+    "top_p": 0.9
+  },
+  "expected_results": [
+    "6.csv"
+  ],
+  "final_matched_expected": "6.csv",
+  "final_auto_match": true,
+  "final_result_evaluation_source": "expected_result",
+  "generation_warnings": [
+    "claude-opus-5-5: Anthropic API does not support the parameters temperature, top_p, seed – omitted; the model runs with the provider's default values.",
+    "claude-opus-5-5: the Anthropic API does not allow disabling thinking for this model – the lowest level effort=low was used."
+  ]
+}

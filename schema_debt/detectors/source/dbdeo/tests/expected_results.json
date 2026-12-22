@@ -1,0 +1,28 @@
+{
+  "ddl": {
+    "compact_schema.sql": {
+      "sha256": "fdfc23310e9607a3081f516757632d22f046ca6487e2f730282c0ba6a6a9c8c2",
+      "smells": {
+        "GodTable": 21,
+        "ObsoleteColumnTypes": 41,
+        "DuplicateColumnNames": 14,
+        "MulticolumnAttribute": 4,
+        "AdjacencyList": 1,
+        "MetadataAsData": 1,
+        "CloneTables": 0,
+        "ValuesInColDef": 0,
+        "IndexShotgun1": 1,
+        "IndexShotgun2": 43,
+        "IndexShotgun3": 0
+      }
+    }
+  },
+  "outputs": {
+    "compact_schema/ablation.xlsx": "17375d3b79c96b4c39228c19b9d45098fee6bed3f7937fb98c5013c18a10417e",
+    "compact_schema/dbSmellsData/aggregated_results.csv": "b07fd3b70c710efa9a266985e0ee20be4c0235540b2aa5c3a7835d6d4ca84387",
+    "compact_schema/dbSmellsData/dbdeo_log.txt": "5b8caed909497be65cfc2577529bd8cba0020e2c9d09ef3df77a244c98b00319",
+    "compact_schema/dbSmellsData/ddl.txt": "cf4e6eabae0fd4fd1547f73d7e0c7cdcfcfed348567afbf593ac25c45b877132",
+    "compact_schema/flatten_compact_schema.sql": "d59017d1c5d1d5b7ee976a0786f72b5b1ba552cfcc21e35b8b7a6fe6826fa756",
+    "compact_schema/report_compact_schema.xlsx": "52ed0ea584fc215f26d9ce6de2357a5c285dc6e5b2411fefcb6b21970019cd1b"
+  }
+}

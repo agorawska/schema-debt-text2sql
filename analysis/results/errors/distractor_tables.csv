@@ -1,0 +1,10 @@
+Model,Queries,with a legacy table,with an empty table,with a superseded table,with any of them
+Claude Opus 5.5,110,0 (0 trials),0 (0 trials),0 (0 trials),0
+Gemini 3.8 Flash,114,0 (0 trials),1 (1 trials),0 (0 trials),1
+Devstral,144,1 (1 trials),0 (0 trials),0 (0 trials),1
+Mistral Large,141,0 (0 trials),0 (0 trials),0 (0 trials),0
+PLLuM,276,2 (1 trials),0 (0 trials),0 (0 trials),2
+Bielik,255,0 (0 trials),0 (0 trials),0 (0 trials),0
+EuroLLM,310,38 (11 trials),0 (0 trials),0 (0 trials),38
+ALIA,307,4 (1 trials),0 (0 trials),0 (0 trials),4
+All models,1657,45,1,0,46

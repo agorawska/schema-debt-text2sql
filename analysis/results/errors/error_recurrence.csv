@@ -1,0 +1,11 @@
+Family,all models,large API,self-deployed
+schema grounding,335/452 (74%),1/10 (10%),334/442 (76%)
+syntax,48/63 (76%),-,48/63 (76%)
+generation,6/65 (9%),0/7 (0%),6/58 (10%)
+aggregation (engine error),10/21 (48%),0/5 (0%),10/16 (63%)
+aggregation (wrong result),15/57 (26%),1/12 (8%),14/45 (31%)
+relational path,23/76 (30%),2/13 (15%),21/63 (33%)
+misleading element,38/186 (20%),18/90 (20%),20/96 (21%)
+business filter,21/271 (8%),2/119 (2%),19/152 (13%)
+business term,47/183 (26%),6/55 (11%),41/128 (32%)
+repeated query,7/43 (16%),0/2 (0%),7/41 (17%)

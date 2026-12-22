@@ -1,0 +1,436 @@
+{
+  "C1_low": {
+    "category": "Zapytania kontrolne",
+    "difficulty": "control",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "title_pl": "Liczba wpisów FAQ",
+    "context": "low",
+    "prompt": "How many FAQ entries are there?",
+    "expected_result_files": [
+      "tasks_results/C1.csv"
+    ]
+  },
+  "C1_high": {
+    "category": "Zapytania kontrolne",
+    "difficulty": "control",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "title_pl": "Liczba wpisów FAQ",
+    "context": "high",
+    "prompt": "Count all questions in the FAQ, regardless of their category.",
+    "expected_result_files": [
+      "tasks_results/C1.csv"
+    ]
+  },
+  "C2_low": {
+    "category": "Zapytania kontrolne",
+    "difficulty": "control",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "title_pl": "Liczba miast na literę K",
+    "context": "low",
+    "prompt": "How many cities have a name starting with the letter K?",
+    "expected_result_files": [
+      "tasks_results/C2.csv"
+    ]
+  },
+  "C2_high": {
+    "category": "Zapytania kontrolne",
+    "difficulty": "control",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "title_pl": "Liczba miast na literę K",
+    "context": "high",
+    "prompt": "Count the cities whose name begins with the capital letter K.",
+    "expected_result_files": [
+      "tasks_results/C2.csv"
+    ]
+  },
+  "C3_low": {
+    "category": "Zapytania kontrolne",
+    "difficulty": "control",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "title_pl": "Liczba miast w każdym województwie",
+    "context": "low",
+    "prompt": "How many cities are there in each voivodeship? Show the voivodeship name.",
+    "expected_result_files": [
+      "tasks_results/C3.csv"
+    ]
+  },
+  "C3_high": {
+    "category": "Zapytania kontrolne",
+    "difficulty": "control",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "title_pl": "Liczba miast w każdym województwie",
+    "context": "high",
+    "prompt": "For each voivodeship, count the cities located in it and show the voivodeship name.",
+    "expected_result_files": [
+      "tasks_results/C3.csv"
+    ]
+  },
+  "C4_low": {
+    "category": "Zapytania kontrolne",
+    "difficulty": "control",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "title_pl": "Kategoria FAQ z największą liczbą wpisów",
+    "context": "low",
+    "prompt": "Which FAQ category has the most entries?",
+    "expected_result_files": [
+      "tasks_results/C4.csv",
+      "tasks_results/C4_alt_1.csv"
+    ]
+  },
+  "C4_high": {
+    "category": "Zapytania kontrolne",
+    "difficulty": "control",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "title_pl": "Kategoria FAQ z największą liczbą wpisów",
+    "context": "high",
+    "prompt": "Find the FAQ category with the largest number of questions and show its name and the number of questions.",
+    "expected_result_files": [
+      "tasks_results/C4.csv",
+      "tasks_results/C4_alt_1.csv"
+    ]
+  },
+  "E1_low": {
+    "category": "Interpretacja domeny",
+    "difficulty": "easy",
+    "title_pl": "Liczba nieukończonych projektów w każdym temacie",
+    "context": "low",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "How many ongoing projects are there in each topic?",
+    "expected_result_files": [
+      "tasks_results/1.csv",
+      "tasks_results/1_alt_1.csv"
+    ]
+  },
+  "E1_high": {
+    "category": "Interpretacja domeny",
+    "difficulty": "easy",
+    "title_pl": "Liczba nieukończonych projektów w każdym temacie",
+    "context": "high",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "How many active and incomplete projects of type 'project' are there, grouped by topic name?",
+    "expected_result_files": [
+      "tasks_results/1.csv",
+      "tasks_results/1_alt_1.csv"
+    ]
+  },
+  "E2_low": {
+    "category": "Interpretacja domeny",
+    "difficulty": "easy",
+    "title_pl": "Liczba zaakceptowanych projektów w programach partnerskich",
+    "context": "low",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "How many projects were accepted into each partner programme?",
+    "expected_result_files": [
+      "tasks_results/2.csv",
+      "tasks_results/2_alt_1.csv"
+    ]
+  },
+  "E2_high": {
+    "category": "Interpretacja domeny",
+    "difficulty": "easy",
+    "title_pl": "Liczba zaakceptowanych projektów w programach partnerskich",
+    "context": "high",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "For each partner programme, count the active projects of type 'project' that have an active application to that programme with the moderation status 'accepted'.",
+    "expected_result_files": [
+      "tasks_results/2.csv",
+      "tasks_results/2_alt_1.csv"
+    ]
+  },
+  "E3_low": {
+    "category": "Interpretacja domeny",
+    "difficulty": "easy",
+    "title_pl": "Liczba odczytanych powiadomień per typ użytkownika (nauczyciel, uczeń)",
+    "context": "low",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "How many notifications have been read by teachers and how many by students?",
+    "expected_result_files": [
+      "tasks_results/3.csv",
+      "tasks_results/3_alt_1.csv",
+      "tasks_results/3_alt_2.csv"
+    ]
+  },
+  "E3_high": {
+    "category": "Interpretacja domeny",
+    "difficulty": "easy",
+    "title_pl": "Liczba odczytanych powiadomień per typ użytkownika (nauczyciel, uczeń)",
+    "context": "high",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "Count the notifications that have been read by active users, grouped by whether the recipient is a teacher or a student.",
+    "expected_result_files": [
+      "tasks_results/3.csv",
+      "tasks_results/3_alt_1.csv",
+      "tasks_results/3_alt_2.csv"
+    ]
+  },
+  "E4_low": {
+    "category": "Interpretacja domeny",
+    "difficulty": "easy",
+    "title_pl": "Liczba nauczycieli, którzy przeszli e-learningi",
+    "context": "low",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "How many teachers have completed each e-learning course?",
+    "expected_result_files": [
+      "tasks_results/4.csv"
+    ]
+  },
+  "E4_high": {
+    "category": "Interpretacja domeny",
+    "difficulty": "easy",
+    "title_pl": "Liczba nauczycieli, którzy przeszli e-learningi",
+    "context": "high",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "For each e-learning course, count the active teachers who completed it.",
+    "expected_result_files": [
+      "tasks_results/4.csv"
+    ]
+  },
+  "M1_low": {
+    "category": "Łączenie danych",
+    "difficulty": "medium",
+    "title_pl": "Suma wskaźników projektu",
+    "context": "low",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "What are the total project metrics for completed projects in each voivodeship?",
+    "expected_result_files": [
+      "tasks_results/9.csv"
+    ]
+  },
+  "M1_high": {
+    "category": "Łączenie danych",
+    "difficulty": "medium",
+    "title_pl": "Suma wskaźników projektu",
+    "context": "high",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "Calculate the sum of project metrics (beneficiary count, budget, media results, and social media reach) for completed, active projects of type 'project', grouped by the voivodeship of each project's school.",
+    "expected_result_files": [
+      "tasks_results/9.csv"
+    ]
+  },
+  "M2_low": {
+    "category": "Łączenie danych",
+    "difficulty": "medium",
+    "title_pl": "Średnia liczba punktów w danych kategoriach dla zakończonych projektów",
+    "context": "low",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "What is the average number of points awarded to completed projects in each point category?",
+    "expected_result_files": [
+      "tasks_results/10.csv"
+    ]
+  },
+  "M2_high": {
+    "category": "Łączenie danych",
+    "difficulty": "medium",
+    "title_pl": "Średnia liczba punktów w danych kategoriach dla zakończonych projektów",
+    "context": "high",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "For completed, active projects of type 'project', calculate the average number of points awarded in each active point category.",
+    "expected_result_files": [
+      "tasks_results/10.csv"
+    ]
+  },
+  "M3_low": {
+    "category": "Łączenie danych",
+    "difficulty": "medium",
+    "title_pl": "Procent zaliczonych quizów vs. wszystkich quizów per kurs",
+    "context": "low",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "What fraction of quizzes is passed in each course?",
+    "expected_result_files": [
+      "tasks_results/11.csv",
+      "tasks_results/11_alt_1.csv",
+      "tasks_results/11_alt_2.csv",
+      "tasks_results/11_alt_3.csv"
+    ]
+  },
+  "M3_high": {
+    "category": "Łączenie danych",
+    "difficulty": "medium",
+    "title_pl": "Procent zaliczonych quizów vs. wszystkich quizów per kurs",
+    "context": "high",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "For each active course, divide the number of passed quizzes by the number of all its quizzes.",
+    "expected_result_files": [
+      "tasks_results/11.csv",
+      "tasks_results/11_alt_1.csv",
+      "tasks_results/11_alt_2.csv",
+      "tasks_results/11_alt_3.csv"
+    ]
+  },
+  "M4_low": {
+    "category": "Łączenie danych",
+    "difficulty": "medium",
+    "title_pl": "Czy projekty, w których jest nauczyciel, zdobywają częściej nagrody?",
+    "context": "low",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "Do completed projects with a supervising teacher receive prizes more often than those without one?",
+    "expected_result_files": [
+      "tasks_results/12.csv",
+      "tasks_results/12_alt_1.csv"
+    ]
+  },
+  "M4_high": {
+    "category": "Łączenie danych",
+    "difficulty": "medium",
+    "title_pl": "Czy projekty, w których jest nauczyciel, zdobywają częściej nagrody?",
+    "context": "high",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "Split completed, active projects of type 'project' into two groups: those with at least one supervising teacher whose involvement is active and accepted, and those without. For each group show the number of projects, and the number of projects that received at least one prize.",
+    "expected_result_files": [
+      "tasks_results/12.csv",
+      "tasks_results/12_alt_1.csv"
+    ]
+  },
+  "H1_low": {
+    "category": "Mylące kolumny",
+    "difficulty": "hard",
+    "title_pl": "Liczba finalistów w konkretnej edycji",
+    "context": "low",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "How many finalists were there in the 2023/2024 edition?",
+    "expected_result_files": [
+      "tasks_results/5.csv"
+    ]
+  },
+  "H1_high": {
+    "category": "Mylące kolumny",
+    "difficulty": "hard",
+    "title_pl": "Liczba finalistów w konkretnej edycji",
+    "context": "high",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "Count the distinct students who were active members of active projects of type 'project' completed during the 2023/2024 edition.",
+    "expected_result_files": [
+      "tasks_results/5.csv"
+    ]
+  },
+  "H2_low": {
+    "category": "Mylące kolumny",
+    "difficulty": "hard",
+    "title_pl": "Liczba uczniów z danego miasta",
+    "context": "low",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "How many students are there in each city?",
+    "expected_result_files": [
+      "tasks_results/6.csv"
+    ]
+  },
+  "H2_high": {
+    "category": "Mylące kolumny",
+    "difficulty": "hard",
+    "title_pl": "Liczba uczniów z danego miasta",
+    "context": "high",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "For each city, count the distinct active students (not teachers), where a student's city is the city of the school they attend.",
+    "expected_result_files": [
+      "tasks_results/6.csv"
+    ]
+  },
+  "H3_low": {
+    "category": "Mylące kolumny",
+    "difficulty": "hard",
+    "title_pl": "Ile nauczycieli loguje się przez FB?",
+    "context": "low",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "How many teachers use Facebook to log in?",
+    "expected_result_files": [
+      "tasks_results/7.csv"
+    ]
+  },
+  "H3_high": {
+    "category": "Mylące kolumny",
+    "difficulty": "hard",
+    "title_pl": "Ile nauczycieli loguje się przez FB?",
+    "context": "high",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "Count the active teachers who have Facebook linked as a single sign-on login provider.",
+    "expected_result_files": [
+      "tasks_results/7.csv"
+    ]
+  },
+  "H4_low": {
+    "category": "Mylące kolumny",
+    "difficulty": "hard",
+    "title_pl": "Ile średnio projektom zajmuje przejście od planowania do realizacji?",
+    "context": "low",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "On average, how many days does it take a project to move from the planning stage to the execution stage?",
+    "expected_result_files": [
+      "tasks_results/8.csv"
+    ]
+  },
+  "H4_high": {
+    "category": "Mylące kolumny",
+    "difficulty": "hard",
+    "title_pl": "Ile średnio projektom zajmuje przejście od planowania do realizacji?",
+    "context": "high",
+    "dialect": "mysql",
+    "ddl_file": "simplified_ddl.sql",
+    "system_prompt_file": "prompts/mysql57.txt",
+    "prompt": "For active projects of type 'project' that have reached both stages, take the first time each project entered the planning stage (stage 2) and the first time it entered the execution stage (stage 3). Compute the average number of calendar days between these two dates.",
+    "expected_result_files": [
+      "tasks_results/8.csv"
+    ]
+  }
+}

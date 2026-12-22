@@ -1,0 +1,2 @@
+"AVG(DATEDIFF(r.real_date, pl.plan_date))"
+38.4445
